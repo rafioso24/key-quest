@@ -1,0 +1,9 @@
+// drives the real page in Chromium
+const{chromium}=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})(),path=require('path');
+const URL_='file://'+path.join(__dirname,'../docs/index.html');
+exports.open=async(o={})=>{const b=o.browser||await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:o.size||{width:1200,height:760},hasTouch:!!o.touch});const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(String(e)));p.on('console',m=>{if(m.type()=='error'&&!/fonts\.g|ERR_|voice/.test(m.text()+m.location().url))p.errs.push(m.text())});
+ if(o.save)await p.addInitScript(s=>{if(!localStorage.getItem('keyquest.v2'))localStorage.setItem('keyquest.v2',JSON.stringify(s));localStorage.setItem('kq.hands.p0','1')},o.save);
+ await p.goto(URL_);await p.evaluate(m=>{KQG.ms=m;KQA.quiet=true},o.ms||.25);return{b,c,p}};
+// press the key the game asks for. bad = share of wrong keys first. Runs until the result card shows
+exports.finish=async(p,o={})=>p.evaluate(async o=>{const w=ms=>new Promise(r=>setTimeout(r,ms));let k=0;const t0=performance.now();while(!document.querySelector('.ov.res')){if(performance.now()-t0>(o.max||50000))return'timeout '+JSON.stringify(KQG.state().B);if(KQG.busy()){const on=document.querySelector('.su h1')?.textContent||'';const b=document.querySelectorAll('.su .bk.on');KQG.press(/Press a home/.test(on)||b.length!=1?'f':b[0].dataset.k);await w(20);continue}const c=KQG.want();if(c&&KQG.isPlaying()&&!o.sleep){k++;if(o.bad&&k%o.bad==0)KQG.press(c=='q'?'z':'q');KQG.press(c)}await w(o.wait||15)}return{pct:document.querySelector('.res .pct').textContent,h:document.querySelector('.res h2').textContent}},o);
+exports.full=(C,n,mode='girl',pct=100)=>{const pl=C.newPlayer('p0','Test','c0');pl.mode=mode;for(let i=0;i<n;i++)C.steps(i).forEach((_,s)=>pl.best[i+'.'+s]=pct);return{v:2,cur:0,players:[pl]}};

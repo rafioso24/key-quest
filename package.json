@@ -1,0 +1,1 @@
+{"name":"key-quest","version":"1.0.0","private":true,"description":"A typing game for young kids","license":"MIT","scripts":{"test":"node --test test/unit.test.js","test:ui":"node --test test/ui.test.js","test:perf":"node --test test/perf.test.js","test:all":"npm test && npm run test:ui && npm run test:perf"},"devDependencies":{"playwright":"^1.48.0"}}
