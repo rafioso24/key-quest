@@ -128,3 +128,4 @@ input[type=text]{font:800 20px var(--ui);color:var(--k);border:4px solid var(--k
 @media(max-width:700px){#ln{left:3%;right:3%}.lt.qo{min-width:0;width:21vw;padding:6px 3px}.lt.qo img{height:60px;max-width:100%;object-fit:contain}.ops{gap:8px}}
 @media(max-width:700px){.page .who:empty+.talk{right:5%;translate:none}.bigp .talk{width:auto!important}.ph1{top:3%;height:auto;max-height:52%}}
 @media(max-width:900px) and (min-width:561px){#lv{max-width:30vw}}
+.ht h1{font-size:clamp(28px,4vw,46px)}.ht .pb{font-size:17px}.ht .md button{font-size:16px}
