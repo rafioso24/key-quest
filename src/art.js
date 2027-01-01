@@ -9,12 +9,12 @@ const DEFS=`<defs>${clayF}<filter id="p" x="-20%" y="-20%" width="140%" height="
 const paper=(...a)=>a.map(s=>`<g filter="url(#p)">${s}</g>`).join('');
 const each=(s,f)=>s.replace(/<(ellipse|path|rect) ([^>]*?)\/>/g,(m,t,a)=>/fill="rgba/.test(a)?m:`<${t} ${a} filter="url(#${f})"/>`);
 const clay=(...a)=>a.map(s=>each(s,'y')).join(''),big=(...a)=>a.map(s=>each(s,'z')).join('');
-// felt and stitches: wool texture, soft shadow, a dashed seam inside each shape
+// felt: wool texture and a soft shadow. Only the biggest shape of a hero or thing gets one quiet seam (w>0)
 const rgb=c=>{c=c.slice(1);if(c.length==3)c=[...c].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))};
-const seam=(s,w)=>s.replace(/<(ellipse|path|rect) ([^>]*?)\/>/g,(m,t,a)=>{const f=(/fill="(#[0-9a-fA-F]{3,6})"/.exec(a)||[])[1];if(!f||/stroke=|opacity/.test(a))return m;
- if(t=='ellipse'&&+/rx="([\d.]+)"/.exec(a)[1]<13||t=='rect'&&Math.min(+/width="([\d.]+)"/.exec(a)[1],+/height="([\d.]+)"/.exec(a)[1])<15)return m;
- const c=rgb(f),l=(c[0]*.3+c[1]*.59+c[2]*.11)/255,q=l>.72?[120,70,50]:[255,255,255];return m+`<${t} ${a.replace(/fill="[^"]*"/,'fill="none"')} stroke="rgb(${c.map((x,i)=>Math.round(x*.45+q[i]*.55))})" stroke-width="${w}" stroke-dasharray="${w*3.3} ${w*2.4}" stroke-linecap="round"/>`});
-const felt=(s,w=2)=>`<g filter="url(#ft)">${seam(s,w)}</g>`,ink=s=>felt(s,2.1),line=ink;
+const size=(t,a)=>{const n=k=>+(new RegExp('(?:^| )'+k+'="([\\d.]+)"').exec(a)||[])[1]||0;if(t=='ellipse')return 4*n('rx')*n('ry');if(t=='rect')return n('width')*n('height');const d=/ d="([^"]*)"/.exec(' '+a)?.[1]||'';if(/[a-y]/.test(d))return 0;const v=(d.replace(/[HV][^A-Z]*/g,'').match(/-?[\d.]+/g)||[]).map(Number),X=v.filter((_,i)=>!(i%2)),Y=v.filter((_,i)=>i%2);return(Math.max(...X)-Math.min(...X))*(Math.max(...Y)-Math.min(...Y))||0};
+const seam=(s,w)=>{if(!w)return s;const ok=a=>/fill="#[0-9a-fA-F]{3,6}"/.test(a)&&!/stroke=|opacity/.test(a);let best=0;s.replace(/<(ellipse|path|rect) ([^>]*?)\/>/g,(m,t,a)=>{if(ok(a))best=Math.max(best,size(t,a))});let done=0;return s.replace(/<(ellipse|path|rect) ([^>]*?)\/>/g,(m,t,a)=>{if(done||!ok(a)||size(t,a)<best)return m;done=1;
+ const c=rgb(/fill="(#[0-9a-fA-F]{3,6})"/.exec(a)[1]),l=(c[0]*.3+c[1]*.59+c[2]*.11)/255,q=l>.72?[120,70,50]:[255,255,255];return m+`<${t} ${a.replace(/fill="[^"]*"/,'fill="none"')} stroke="rgb(${c.map((x,i)=>Math.round(x*.6+q[i]*.4))})" stroke-width="${w}" stroke-dasharray="${w*3.3} ${w*2.4}" stroke-linecap="round"/>`})};
+const felt=(s,w=0)=>`<g filter="url(#ft)">${seam(s,w)}</g>`,ink=s=>felt(s,1.8),line=ink;
 const starP=(x,y,r,f,o='')=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.48:r;d+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}return P(d+'Z',f,o)};
 /* ---- shared bits ---- */
 const wheel=(x,y,r,h='#e9eef4')=>E(x,y,r,r,'#3b3550')+E(x,y,r*.55,r*.55,h)+E(x,y,r*.18,r*.18,'#3b3550',NS);
@@ -75,7 +75,7 @@ const scal=(y,c,n,r)=>P(`M-20 ${y}`+Array.from({length:n+1},()=>`a${T/n/2} ${r} 
 const rays=(cx,cy,c)=>Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,b=a+Math.PI/16;return P(`M${cx} ${cy}L${(cx+1400*Math.cos(a)).toFixed()} ${(cy+1400*Math.sin(a)).toFixed()}L${(cx+1400*Math.cos(b)).toFixed()} ${(cy+1400*Math.sin(b)).toFixed()}Z`,c)}).join('');
 const cl0=(x,y,s,c='#fff')=>big(G(x,y,s,P('M-96 30C-120 30 -124 -10 -92 -14C-92 -50 -46 -60 -28 -38C-10 -70 50 -64 52 -26C90 -40 116 0 92 24C84 34 60 30 50 30Z',c)));
 const old=(w,f)=>{const s=w.deco();return bg(w.sky[1])+G(0,56,.8534,s.replace(/(<(?:g|path|ellipse) )/g,'\u0001$1')).replace(/\u0001/g,'')};
-const inkG=s=>felt(s,3);
+const inkG=s=>felt(s);
 const fly=(x,y,q,a,b)=>paper(G(x,y,q,P('M0 0C-20 -46 -66 -44 -60 -12C-58 6 -30 10 0 4Z',a)+P('M0 0C20 -46 66 -44 60 -12C58 6 30 10 0 4Z',a)+P('M0 4C-26 8 -48 20 -38 38C-26 52 -6 28 0 8Z',b)+P('M0 4C26 8 48 20 38 38C26 52 6 28 0 8Z',b)+E(0,6,5,20,INK)));
 const sea=(y,c)=>P(`M-20 ${y}`+Array.from({length:9},()=>'q33 -24 66 0t66 0').join('')+`V${H+20}H-20Z`,c);
 const pship=(x,y,s,h1='#8a4f2b',sl='#fff')=>G(x,y,s,P('M-130 -40H130L96 34H-92Z',h1)+R(-136,-54,272,18,5,'#b56b38')+R(-14,-250,10,200,0,'#6b3c20')+R(66,-200,10,150,0,'#6b3c20')+P('M0 -230Q70 -180 0 -90Z',sl)+P('M-20 -230Q-100 -180 -20 -90Z',sl)+P('M78 -180Q124 -140 78 -84Z',sl)+P('M-10 -276L-62 -262L-10 -248Z',INK)+[-70,-10,50].map(a=>E(a,-8,10,10,'#3b2a2a')).join(''));
@@ -113,13 +113,13 @@ const isFelt=st=>st!=paper&&st!=C,feltBack=b=>{const i=b.indexOf('<g filter="url
 const out={};const S=(w,h,b,vb)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${DEFS}${b}</svg>`;
 for(const[n,[st,it,...hs]]of Object.entries(T2)){
  let sb=SC[n]();if(isFelt(st))sb=feltBack(sb);out['s-'+n]=[1434,795,S(1434,795,sb,'0 0 1024 568')];
- const ist=st==paper?paper:st==C?C:x=>ink(x).replace('#ft','#fi');out['i-'+n]=[220,220,S(220,220,ist(ITEM[it]),'-10 -10 120 120')];
+ const ist=st==paper?paper:st==C?C:x=>felt(x).replace('#ft','#fi');out['i-'+n]=[220,220,S(220,220,ist(ITEM[it]),'-10 -10 120 120')];
  hs.forEach(([b,w=200,h=220],i)=>{const W2=w+24,H2=h+30;out[n+i]=[Math.round(W2*2),Math.round(H2*2),S(W2*2,H2*2,st(b),`-12 -18 ${W2} ${H2}`)]})}
 out['s-saints']=[1434,795,S(1434,795,SC.saints(),'0 0 1024 568')];out['i-saints']=[220,220,S(220,220,ITEM.rose,'-10 -10 120 120')];
 out.saints0=[420,720,S(420,720,win(ther,13,['#1f6fb5','#2f8fc9','#16538f']),'22 76 286 500')];out.saints1=[420,720,S(420,720,win(kat,-625,['#1c8a86','#2fa89a','#146a6c']),'22 76 286 500')];
 for(const[n,[g,c]]of Object.entries(GL)){out['s-'+n]=[1434,795,S(1434,795,SC[n](),'0 0 1024 568')];if(g)out[n+'0']=[420,720,S(420,720,win(g,13,c),'22 76 286 500')];const it=ITEM[{guad:'rose',lucy:'candle',george:'gshield',seb:'laurel',kateri:'lily'}[n]];out['i-'+n]=[220,220,S(220,220,it,'-10 -10 120 120')]}
 out.babyboy=[448,500,S(448,500,paper(strip(beast('#ff8a5c','#fff0b8','#a33b12','#31c3c0',1))),'-12 -18 224 250')];out.babygirl=[448,500,S(448,500,clay(strip(bun())),'-12 -18 224 250')];
-[['#7a4a2e','#2a1e22','#8f6fd0','#d9ccff'],['#ffdcc0','#d9622a','#2fa9a6','#c4f0ea'],['#f3c49c','#6b3c20','#f5a52a','#ffe3a0']].forEach(([skin,hair,dress,dress2],i)=>out['c'+i]=[448,500,S(448,500,felt(strip(girl({kind:'x',skin,hair,dress,dress2,trim:'#ffc53d'}))),'-12 -18 224 250')]);
+[['#7a4a2e','#2a1e22','#8f6fd0','#d9ccff'],['#ffdcc0','#d9622a','#2fa9a6','#c4f0ea'],['#f3c49c','#6b3c20','#f5a52a','#ffe3a0']].forEach(([skin,hair,dress,dress2],i)=>out['c'+i]=[448,500,S(448,500,felt(strip(girl({kind:'x',skin,hair,dress,dress2,trim:'#ffc53d'})),1.8),'-12 -18 224 250')]);
 eval(fs.readFileSync(path.join(__dirname,'art3.js'),'utf8'));
 module.exports=out;
 if(require.main===module)(async()=>{const{chromium}=require('/opt/node-tools/node_modules/playwright');const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1434,height:900}});const f=new RegExp(process.argv[2]||'.');const dir=path.join(__dirname,'../game/art');
