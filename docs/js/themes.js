@@ -34,7 +34,13 @@ Ladybugs and bees|bugs|bugs|bugs0 bugs1|pop slide|petal
 Our Lady of Guadalupe|guad|guad|guad0|rain pop|petal
 St. Lucy|lucy|lucy|lucy0|pop rain|spark
 Princess ball|ballet|princess|queen0 princess0|rain slide|spark
-Rainbow party|unicorn|cupcake|unicorn0 fairy0|pop rain|star`,
+Rainbow party|unicorn|cupcake|unicorn0 fairy0|pop rain|star
+Library|library|book|c1 c2|rain peek|star
+The Tortoise and the Hare|farm|flag|tort0 hare0|rain pop|leaf
+The Crow and the Pitcher|horse|stone|crow0|rain pop|leaf
+Poets|library|mail|c0 c1|rain pop|star
+The first flag|town|unicorn|bird0|rain pop|star
+The big party|unicorn|cupcake|bird0 unicorn0|pop rain|bit`,
 boy: `Dragons|dragon|dragon|dragon0 dragon1 dragon2|rain slide|spark
 Construction trucks|build|build|build0 build1 build2|slide rain|bit
 Racecars|race|race|race0 race1 race2|slide rain|bit
@@ -68,7 +74,15 @@ Farm tractors|farm|farm|farm0 horse0|rain peek|leaf
 Safari|safari|safari|safari0 safari1|peek slide|leaf
 Treasure cave|cave|cave|cave0 pirate1|rain pop|spark
 St. George|george|george|george0|rain pop|spark
-St. Sebastian|seb|seb|seb0|rain pop|leaf`};
+St. Sebastian|seb|seb|seb0|rain pop|leaf
+Library|library|book|robot0 c2|rain peek|star
+The Tortoise and the Hare|farm|flag|tort0 hare0|rain pop|leaf
+The Crow and the Pitcher|horse|stone|crow0|rain pop|leaf
+Poets|library|mail|robot1 knight0|rain pop|star
+The first flag|town|unicorn|babyboy|rain pop|star
+The big party|balloon|cupcake|babyboy dragon0|pop rain|bit`};
 const TH = {}; for (const m in T) TH[m] = T[m].split('\n').map(x => { const [name, scene, item, h, g, amb] = x.split('|'); return {name, scene, item, heroes: h.split(' '), games: g.split(' '), amb, glass: /^(saints|kateri|guad|lucy|george|seb)$/.test(scene)}; });
+const S = typeof module !== 'undefined' && module.exports ? require('./story.js') : root.KQS;
+for (const m in S.GOALS) S.GOALS[m].forEach((g, i) => { TH[m][i].goal = g; TH[m][i].gv = 'g-' + m + '-' + i; if (g.item) TH[m][i].item = g.item; });
 if (typeof module !== 'undefined' && module.exports) module.exports = TH; else root.KQT = TH;
 })(typeof window === 'undefined' ? globalThis : window);

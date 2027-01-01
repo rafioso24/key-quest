@@ -114,6 +114,7 @@ out['s-saints']=[1434,795,S(1434,795,SC.saints(),'0 0 1024 568')];out['i-saints'
 out.saints0=[420,720,S(420,720,win(ther,13,['#1f6fb5','#2f8fc9','#16538f']),'22 76 286 500')];out.saints1=[420,720,S(420,720,win(kat,-625,['#1c8a86','#2fa89a','#146a6c']),'22 76 286 500')];
 for(const[n,[g,c]]of Object.entries(GL)){out['s-'+n]=[1434,795,S(1434,795,SC[n](),'0 0 1024 568')];if(g)out[n+'0']=[420,720,S(420,720,win(g,13,c),'22 76 286 500')];const it=ITEM[{guad:'rose',lucy:'candle',george:'gshield',seb:'laurel',kateri:'lily'}[n]];out['i-'+n]=[220,220,S(220,220,it,'-10 -10 120 120')]}
 out.babyboy=[448,500,S(448,500,paper(strip(beast('#ff8a5c','#fff0b8','#a33b12','#31c3c0',1))),'-12 -18 224 250')];out.babygirl=[448,500,S(448,500,clay(strip(bun())),'-12 -18 224 250')];
+eval(fs.readFileSync(path.join(__dirname,'art3.js'),'utf8'));
 module.exports=out;
 if(require.main===module)(async()=>{const{chromium}=require('/opt/node-tools/node_modules/playwright');const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1434,height:900}});const f=new RegExp(process.argv[2]||'.');const dir=path.join(__dirname,'../game/art');
  let tot=0;for(const[n,[w,h,s]]of Object.entries(out)){if(!f.test(n))continue;await pg.setContent(`<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@700&display=block"><style>*{margin:0}body{background:transparent}svg{display:block}</style>${s}`);await pg.evaluate(()=>document.fonts.ready);
@@ -123,5 +124,5 @@ if(require.main===module)(async()=>{const{chromium}=require('/opt/node-tools/nod
  // contact sheets
  const g=(l,w)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;background:#dfe6ea;width:1430px">${l.map(n=>`<div style="font:12px sans-serif">${n}<br><img src="data:image/webp;base64,${fs.readFileSync(path.join(dir,n+'.webp')).toString('base64')}" style="${w}"></div>`).join('')}</div>`;
  const ks=Object.keys(out).filter(n=>f.test(n)&&fs.existsSync(path.join(dir,n+'.webp')));
- for(const[nm,l,w]of[['scenes',ks.filter(n=>/^s-/.test(n)),'width:350px'],['heroes',ks.filter(n=>!/^s-/.test(n)),'height:165px']]){if(!l.length)continue;await pg.setContent(g(l,w));await pg.waitForTimeout(300);await pg.screenshot({path:`/home/user/kq/${nm}.png`,fullPage:true})}
+ for(const[nm,l,w]of[['scenes',ks.filter(n=>/^s-/.test(n)),'width:350px'],['heroes',ks.filter(n=>!/^s-/.test(n)),'height:165px']]){if(!l.length)continue;await pg.setContent(g(l,w));await pg.waitForTimeout(300);await pg.screenshot({path:`/tmp/${nm}.png`,fullPage:true})}
  console.log(ks.length,'pictures',tot/1e6|0,'MB',tot);await b.close()})();
