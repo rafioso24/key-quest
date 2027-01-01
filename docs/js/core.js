@@ -88,19 +88,21 @@ function buildStep(i, s, hard, r) {
   const l = LEVELS[i], st = steps(i)[s], known = learned(i); hard = hard || []; r = r || Math.random;
   const fresh = l.mix ? known : l.n || '', old = l.mix ? '' : known, b = {...st, level: i, step: s, pool: known, glow: 1200};
   if (st.g === 'learn') {
-    const ks = [...l.n]; b.prompts = []; const rep = ks.length > 3 ? 2 : 3;
-    ks.forEach(k => b.prompts.push(...Array(rep).fill(k))); b.prompts.push(...shuffle(ks, r), ...shuffle(ks, r)); b.pool = l.n; b.glow = 0;
+    const ks = [...l.n]; b.prompts = []; const rep = ks.length > 3 ? 2 : ks.length > 1 ? 5 : 3;
+    ks.forEach(k => b.prompts.push(...Array(rep).fill(k))); b.prompts.push(...shuffle(ks, r), ...shuffle(ks, r), ...(ks.length < 3 ? shuffle(ks, r) : [])); b.pool = l.n; b.glow = 0;
   } else if (st.g === 'row') {
-    if (st.d === 0) { const [a, c] = [l.n[0], l.n[1]], e = l.n[2] || a, f = l.n[3] || c; b.prompts = [a.repeat(4), c.repeat(4), ...(l.n.length > 2 ? [e.repeat(4)] : []), ...(l.n.length > 3 ? [f.repeat(4)] : []), a + a + c + c, a + c + a + c, c + a + e + f]; b.pool = l.n; b.glow = 0; }
-    else { const n = i < 4 ? 25 : 30; b.prompts = chunk(keyList(n, fresh, i === 0 ? '' : old, hard, r, st.d === 1 ? .7 : .45), 5); b.glow = st.d === 1 ? 400 : 1200; }
-  } else if (st.g === 'word') { b.prompts = st.d ? shuffle(l.w, r) : [...l.w]; if (!st.d && !l.pairs) b.prompts = b.prompts.flatMap(w => w.length < 5 && l.w.length < 9 ? [w, w] : [w]); b.glow = st.d ? 2200 : 900; }
+    if (st.d === 0) { const [a, c] = [l.n[0], l.n[1]], e = l.n[2] || a, f = l.n[3] || c; b.prompts = [a.repeat(4), c.repeat(4), ...(l.n.length > 2 ? [e.repeat(4)] : []), ...(l.n.length > 3 ? [f.repeat(4)] : []), a + a + c + c, a + c + a + c, c + a + e + f, c + c + a + a, e + f + e + f, a + c + c + a, f + e + c + a]; b.pool = l.n; b.glow = 0; }
+    else { const n = 45; b.prompts = chunk(keyList(n, fresh, i === 0 ? '' : old, hard, r, st.d === 1 ? .7 : .45), 5); b.glow = st.d === 1 ? 400 : 1200; }
+  } else if (st.g === 'word') { b.prompts = st.d ? again(l.w, Math.max(16, l.w.length), r) : [...l.w]; if (!st.d && !l.pairs) b.prompts = b.prompts.flatMap(w => w.length < 5 && l.w.length < 9 ? [w, w] : [w]); b.glow = st.d ? 2200 : 900; }
   else if (st.g === 'sent') { b.prompts = st.d ? shuffle(l.s, r) : [...l.s]; if (l.ord) b.prompts = [...l.s]; b.glow = st.d ? 2500 : 1200; }
-  else if (st.g === 'listen') { b.rounds = listenRounds(12, fresh, known, hard, r); b.glow = 4000; b.t = Math.round(11000 - 120 * i); }
-  else if (st.g === 'race') { b.prompts = l.s ? shuffle(l.s, r).slice(0, i > 33 ? 1 : 2) : shuffle(l.w, r).slice(0, 6); b.per = Math.round((i < 13 ? 3300 : 2900 - 35 * (i - 13)) * (st.d ? 1 : 1.1)); b.glow = 1800; }
-  else if (l.w) { Object.assign(b, speed(i, st.d, Math.max(...l.w.map(w => w.length)))); b.tokens = shuffle(l.w, r).slice(0, 8); }
-  else { Object.assign(b, speed(i, st.d, 1)); b.tokens = keyList(st.d ? 18 : 14, fresh, i === 0 ? '' : old, hard, r, .6); }
+  else if (st.g === 'listen') { b.rounds = listenRounds(18, fresh, known, hard, r); b.glow = 4000; b.t = Math.round(11000 - 120 * i); }
+  else if (st.g === 'race') { b.prompts = l.s ? shuffle(l.s, r).slice(0, i > 33 ? 2 : 4) : again(l.w, 12, r); b.per = Math.round((i < 13 ? 3300 : 2900 - 35 * (i - 13)) * (st.d ? 1 : 1.1)); b.glow = 1800; }
+  else if (l.w) { Object.assign(b, speed(i, st.d, Math.max(...l.w.map(w => w.length)))); b.tokens = again(l.w, 14, r); }
+  else { Object.assign(b, speed(i, st.d, 1)); b.tokens = keyList(st.d ? 36 : 28, fresh, i === 0 ? '' : old, hard, r, .6); }
   return b;
 }
+// n words, going round the list again when it runs out
+const again = (w, n, r) => { let a = []; while (a.length < n) { const q = shuffle(w, r); if (a.length && w.length > 1 && q[0] === a[a.length - 1]) q.push(q.shift()); a = a.concat(q); } return a.slice(0, n); };
 function listenRounds(n, fresh, known, hard, r) {
   return keyList(n, fresh, known, hard, r, .6).map(c => { const o = shuffle([...known].filter(x => x !== c && isLetterish(x)), r).slice(0, 2); return {c, opts: shuffle([c, ...o], r)}; });
 }
@@ -108,9 +110,9 @@ function listenRounds(n, fresh, known, hard, r) {
 const FREE = ['rain', 'cone', 'pop', 'slide', 'peek', 'race', 'listen'];
 function buildFree(g, top, hard, r) {
   r = r || Math.random; const known = learned(top), b = {g, free: 1, level: -1, step: 0, pool: known, d: 1, name: 'Free play'}, sp = speed(Math.min(top, 24), 0, 1), ks = n => keyList(n, known, '', hard || [], r, 1);
-  if (g === 'race') return {...b, prompts: chunk(ks(24), 6), per: Math.round(2900 - 30 * top), glow: 1800};
-  if (g === 'listen') return {...b, rounds: listenRounds(12, known, known, hard || [], r), t: 9500 - 80 * top, glow: 4000};
-  return {...b, ...sp, play: g, g: 'play', glow: 1500, tokens: ks(g === 'cone' ? 14 : 20)};
+  if (g === 'race') return {...b, prompts: chunk(ks(42), 6), per: Math.round(2900 - 30 * top), glow: 1800};
+  if (g === 'listen') return {...b, rounds: listenRounds(18, known, known, hard || [], r), t: 9500 - 80 * top, glow: 4000};
+  return {...b, ...sp, play: g, g: 'play', glow: 1500, tokens: ks(g === 'cone' ? 24 : 36)};
 }
 // extra practice: mostly the hard keys, mixed with easy ones
 function buildTricky(hard, top, r) { r = r || Math.random; const known = learned(top); const a = []; for (let i = 0; i < 5; i++) { const h = hard[i % hard.length]; a.push(h.repeat(3) + pick([...known].filter(isLetterish), r) + h); } return {g: 'row', level: -2, step: 0, d: 0, name: 'Tricky keys', pool: uniq(known), prompts: [...a, ...chunk(keyList(10, hard, known, [], r, .7), 5)], glow: 0}; }
@@ -119,18 +121,18 @@ const STOPS = ['job', 'bonus', 'pic'];
 function buildStop(Y, k, kind, x, r) { r = r || Math.random; const L = Y.LANDS[k], J = L[kind], known = learned(L.to - 1), xi = x === 'es' ? 0 : 1, abc = known.replace(/[^a-z]/g, '');
   const b = {level: -3, step: 0, land: k, stop: kind, pool: known, d: 1, glow: 1800, name: kind, goal: J.goal}, text = J.w || J.s;
   const quiz = (n, f) => ({...b, g: 'listen', quiz: 1, t: 15000, glow: 7000, rounds: Array.from({length: n}, f)}), ltr = n => shuffle(abc, r).slice(0, n);
-  if (kind === 'pic') return {...b, g: 'row', goal: {k: 'tiles', p: J[0]}, prompts: chunk(keyList(24, known, '', [], r, 1), 4)};
+  if (kind === 'pic') return {...b, g: 'row', goal: {k: 'tiles', p: J[0]}, prompts: chunk(keyList(36, known, '', [], r, 1), 4)};
   if (kind === 'job') {
-    if (k === 0) return {...b, g: 'race', letters: 1, tempt: 1, prompts: chunk(keyList(30, known, '', [], r, 1), 5), per: 3000};
-    if (k === 1) { const bag = shuffle(Y.OWN, r); return quiz(10, (_, i) => { const t = bag[i % bag.length], o = shuffle([t, ...shuffle(Y.OWN.filter(y => y !== t), r).slice(0, 2)], r), c = ltr(3); return {c: c[o.indexOf(t)], opts: c, show: o.map(y => y[0]), ask: t[1]}; }); }
-    if (k === 3) return {...b, g: 'play', play: 'goose', max: 1, t: 7000, gap: 900, tokens: keyList(14, known, '', [], r, 1)};
+    if (k === 0) return {...b, g: 'race', letters: 1, tempt: 1, prompts: chunk(keyList(50, known, '', [], r, 1), 5), per: 3000};
+    if (k === 1) { const bag = shuffle(Y.OWN, r); return quiz(16, (_, i) => { const t = bag[i % bag.length], o = shuffle([t, ...shuffle(Y.OWN.filter(y => y !== t), r).slice(0, 2)], r), c = ltr(3); return {c: c[o.indexOf(t)], opts: c, show: o.map(y => y[0]), ask: t[1]}; }); }
+    if (k === 3) return {...b, g: 'play', play: 'goose', max: 1, t: 7000, gap: 900, tokens: keyList(22, known, '', [], r, 1)};
     return {...b, g: L.job.s ? 'sent' : k === 4 ? 'word' : 'race', prompts: [...text[xi]], per: 2900};
   }
   if (J.k === 'build') return {...b, g: 'word', goal: {k: 'build', p: J.p}, prompts: [...J.w[xi]]};
   if (J.k === 'stars') { const n = Y.FIG[J.fig].s.length, m = n < 10 ? n * 3 : n * 2; return {...b, g: 'row', goal: {k: 'stars', fig: J.fig}, prompts: chunk(keyList(m, known, '', [], r, 1), 4)}; }
-  if (J.k === 'odd') { const q = shuffle(Y.ODD, r); return quiz(8, (_, i) => { const e = [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(q[i])].map(y => y.segment), o = shuffle(e, r), c = ltr(4); return {c: c[o.indexOf(e[3])], opts: c, show: o}; }); }
-  if (J.k === 'next') { const q = shuffle(Y.NEXT, r), all = [...new Set(Y.NEXT.map(y => y.split('|')[1]))]; return quiz(8, (_, i) => { const [row, a] = q[i].split('|'), e = [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(row)].map(y => y.segment), o = shuffle([...new Set([a, ...e, ...shuffle(all, r)])].slice(0, 3), r), c = ltr(3); return {c: c[o.indexOf(a)], opts: c, show: o, row: [...e, '❓']}; }); }
-  let was = 0; return quiz(8, () => { let n; do n = 1 + Math.floor(r() * 9); while (n === was); was = n; const o = new Set([n]); while (o.size < 3) o.add(Math.max(1, Math.min(9, n + Math.floor(r() * 5) - 2)) === n ? 1 + Math.floor(r() * 9) : Math.max(1, Math.min(9, n + Math.floor(r() * 5) - 2))); return {c: String(n), opts: [...o].sort().map(String), row: Array(n).fill(pick(Y.COUNT, r))}; });
+  if (J.k === 'odd') { const q = shuffle(Y.ODD, r); return quiz(12, (_, i) => { const e = [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(q[i])].map(y => y.segment), o = shuffle(e, r), c = ltr(4); return {c: c[o.indexOf(e[3])], opts: c, show: o}; }); }
+  if (J.k === 'next') { const q = shuffle(Y.NEXT, r), all = [...new Set(Y.NEXT.map(y => y.split('|')[1]))]; return quiz(12, (_, i) => { const [row, a] = q[i % q.length].split('|'), e = [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(row)].map(y => y.segment), o = shuffle([...new Set([a, ...e, ...shuffle(all, r)])].slice(0, 3), r), c = ltr(3); return {c: c[o.indexOf(a)], opts: c, show: o, row: [...e, '❓']}; }); }
+  let was = 0; return quiz(12, () => { let n; do n = 1 + Math.floor(r() * 9); while (n === was); was = n; const o = new Set([n]); while (o.size < 3) o.add(Math.max(1, Math.min(9, n + Math.floor(r() * 5) - 2)) === n ? 1 + Math.floor(r() * 9) : Math.max(1, Math.min(9, n + Math.floor(r() * 5) - 2))); return {c: String(n), opts: [...o].sort().map(String), row: Array(n).fill(pick(Y.COUNT, r))}; });
 }
 /* ---- scoring ---- */
 // words a minute: five keys make a word
