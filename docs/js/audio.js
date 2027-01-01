@@ -1,7 +1,7 @@
 // recorded voice, sound effects and music
 (function(){
-const VO={es:{dora:'Dora',alex:'Alex'},en:{heart:'Hannah',bella:'Bella',michael:'Michael'}},NM={';':'semi','.':'dot',' ':'space'};
-const A=window.KQA={VO,voice:'heart',music:true,quiet:false,said:[]};
+const VO={es:{alex:'Alex',dora:'Dora'},en:{michael:'Michael',bella:'Bella',heart:'Hannah'}},NM={';':'semi','.':'dot',' ':'space'};
+const A=window.KQA={VO,voice:'es-alex',music:true,quiet:false,said:[]};
 A.key=c=>NM[c]||c.toLowerCase();A.word=w=>'w-'+w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');A.theme=n=>'t-'+n.toLowerCase().replace(/[^a-z]+/g,'-');
 const clips={};const clip=k=>{const d=window.KQV?.[A.voice]?.[k],u=A.voice+k;if(!d)return null;if(!clips[u]){const a=new Audio('data:audio/mpeg;base64,'+d);a.preload='auto';clips[u]=a}return clips[u]};
 let now=null,turn=0;
