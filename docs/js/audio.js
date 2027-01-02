@@ -22,7 +22,7 @@ let hiss;const drum=(k,g,t=0)=>{if(A.quiet)return;const a=au();if(!a)return;if(k
 let beat=0,solo=null,was=-1,next=0,to=null;A.tune=0;A.playing=()=>false;
 // until the real instruments are here, the same notes as simple tones
 const TY={tune:'triangle'},plain=(l,at)=>{for(const n of l){if(n.m==null){if(/kick|mbass|conga|bongol/.test(n.i))drum(1,n.g*.02,at);else if(/snare|brush|msoft|tamb|clap|hat|shaker/.test(n.i))drum(2,n.g*.016,at);continue}tone(Hz(n.m),{t:at+(n.o||0),d:Math.max(.16,Math.min(1.5,n.d)),ty:/bass|tuba|contra/.test(n.i)?'sine':'triangle',g:.034*n.g})}};
-const Q=()=>TUNES[solo==null?A.tune%TUNES.length:solo],LOUD={game:.5,solo:1};
+const Q=()=>TUNES[solo==null?A.tune%TUNES.length:solo],LOUD={game:.2,solo:.5};
 // notes are handed to the sound card a little early, so the beat stays steady even when the page is busy
 const tick=()=>{setTimeout(tick,60);const a=ac,t=Q();if(!a||A.quiet||solo==null&&(!A.music||document.hidden||!A.playing())){next=0;return}
  if(!to)to=BD.bus(a);to.out.gain.value=solo!=null?LOUD.solo:LOUD.game;if(!next||next<a.currentTime-.3)next=a.currentTime+.06;const real=BD.ready(t);if(!real&&!t.asked&&a.state=='running'){t.asked=1;BD.fetch(a,t).then(ok=>{if(!ok)setTimeout(()=>t.asked=0,15000)})}

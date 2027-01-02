@@ -1,0 +1,12 @@
+X: 28
+T:The White Cockade
+Z:Jack Campin  *  May 2000  *  http://www.campin.me.uk/
+M:2/4
+L:1/8
+S:music21 corpus, miscFolk/americanfifeopus.abc
+%song El lazo blanco | marcha de Escocia | 130 | 8 | 2 | 4 | fife
+%pick 2
+K:G
+G/A/|BB BA/G/|BB Bg   |dB BA/G/|FA AG/A/|BB BA/G/|Bd g>(a|b)g e/f/g/e/|   dB B:|
+B/c/|dB gB   |dB BB/c/|dB gf/g/|aA AG/A/|BB BA/G/|Bd g>(a|b)g e/f/g/e/|[1 dB B:|
+                                                                       [2 df g|]
