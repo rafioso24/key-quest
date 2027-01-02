@@ -254,6 +254,7 @@ for(const n of['dragon0','dragon1','dragon2','babyboy'])addTo(n,'fire',flame(176
 const drops=l=>l.map(([x,y])=>P(`M${x} ${y-11}Q${x+10} ${y+2} ${x} ${y+9}Q${x-10} ${y+2} ${x} ${y-11}Z`,'#4fb8f0')).join('');
 addTo('fire0','hose',L('M206 22Q262 -24 312 34','#8fd6f7',11)+L('M206 22Q262 -24 312 34','#dff5ff',4)+drops([[318,56],[304,72],[326,84]]),80,40);
 
+HISTMV.forEach(f=>f());
 // a low moment for everyone who can be redrawn
 for(const n in REG)if(!/^m-/.test(n))mv(n,'sad',{l:[72,152,78,186],r:[128,152,122,186],y:3,sad:1,pr:60,...(REG[n].o.prop?{prop:''}:{}),...(n=='skate0'?{foot:iceT.foot}:{}),...(n=='rodeo0'?{o:{back:''}}:{})}),MV[n]=MV[n].filter(x=>x!='sad');
 // standing still, everyone blinks and looks around: the same drawing with other eyes

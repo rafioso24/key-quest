@@ -1,0 +1,1156 @@
+{
+ "pages": {
+  "opening": [
+   [
+    "En una tierra mágica hay un libro con todos los cuentos del mundo.",
+    "In a magic land, there is a book with every story in the world."
+   ],
+   [
+    "Un vientecito pasó las páginas muy rápido. ¡Las letras salieron volando!",
+    "A little wind turned the pages too fast. All the letters blew away!"
+   ],
+   [
+    "Sin letras, los cuentos se ponen grises y nadie llega al final.",
+    "Without letters, the stories turn gray, and no one gets to the end."
+   ]
+  ],
+  "guide": {
+   "girl": [
+    "Soy Pío, y también perdí mi canción. ¿Me ayudas?",
+    "I am Pip, and I lost my song, too. Will you help me?"
+   ],
+   "boy": [
+    "Soy Chispa, y se me apagó el fuego. ¿Me ayudas?",
+    "I am Blaze, and my fire went out. Will you help me?"
+   ]
+  },
+  "puff": [
+   [
+    "Alguien se rió en las nubes. ¿Quién será?",
+    "Someone giggled up in the clouds. Who could it be?"
+   ],
+   [
+    "¡Era Soplito, el vientecito! Lo revolvió todo por jugar.",
+    "It was Puff, the little wind! He mixed everything up to play."
+   ],
+   [
+    "El gigante solo quería un amigo. ¿Y Soplito?",
+    "The giant only wanted a friend. What about Puff?"
+   ],
+   [
+    "Soplito probó a soplar despacito. ¡Devolvió una letra!",
+    "Puff tried to blow softly. He gave one letter back!"
+   ],
+   [
+    "Soplito vio las rosas y se quedó muy quieto.",
+    "Puff saw the roses, and he was very, very quiet."
+   ],
+   [
+    "Ya pasó la tormenta. Pero ¿dónde está Soplito?",
+    "The storm is over. But where is Puff?"
+   ],
+   [
+    "¡Es Soplito, y está llorando! «Yo solo quería que me leyeran un cuento».",
+    "It is Puff, and he is crying! \"I only wanted someone to read me a story.\""
+   ],
+   [
+    "Soplito sopló despacito, ¡y sonó la campana!",
+    "Puff blew very softly, and the bell rang!"
+   ]
+  ],
+  "ending": [
+   [
+    "¡Escribiste la última página! Todos los cuentos tienen color.",
+    "You wrote the last page! Every story has its color back."
+   ],
+   {
+    "girl": [
+     "Pío cantó su canción completa, ¡y Soplito la silbó!",
+     "Pip sang the whole song, and Puff whistled along!"
+    ],
+    "boy": [
+     "¡Chispa prendió todos los faroles, y Soplito no apagó ninguno!",
+     "Blaze lit every lantern, and Puff did not blow out even one!"
+    ]
+   },
+   [
+    "Y le leyeron el libro a Soplito, de la primera página a la última.",
+    "And they read the book to Puff, from the first page to the last."
+   ]
+  ]
+ },
+ "stops": [
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level2",
+   "name": "Pyramids",
+   "arrive": "A gift box holds a toy pyramid with no top",
+   "hook": [
+    "El río está alto y los barcos traen piedras. ¡Rápido, antes de que baje!",
+    "The river is high, so boats can bring stones. Hurry, before it drops!"
+   ],
+   "miss": "The boats float away and the top stays bare",
+   "win": [
+    "¡La pirámide está lista! Todavía sigue en pie.",
+    "The pyramid is done! It is still standing today."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level3",
+   "name": "Trojan Horse",
+   "arrive": "The last stone rolls down to a big wall",
+   "hook": [
+    "El muro es muy alto y los griegos quieren volver a casa. ¡Hagan un caballo gigante!",
+    "The wall is too tall, and the Greeks want to go home. Build a giant horse!"
+   ],
+   "miss": "The Greeks sit in the cold, far from home",
+   "win": [
+    "¡Sorpresa! Los soldados estaban adentro.",
+    "Surprise! The soldiers were hiding inside."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level5",
+   "name": "Odysseus",
+   "arrive": "A little boat is tied up beside the path",
+   "hook": [
+    "Ulises lleva muchos años lejos. ¡Su familia lo espera! Llévalo a casa.",
+    "Odysseus has been gone for years. His family is waiting! Get him home."
+   ],
+   "miss": "A storm blows his boat back out to sea",
+   "win": [
+    "¡Llegó! Su viejo perro lo reconoció primero.",
+    "He made it! His old dog knew him first."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door1",
+   "name": "Romulus and Remus",
+   "arrive": "The old dog hears a baby crying",
+   "hook": [
+    "Hay dos bebés solos junto al río. ¡Ayuda a la loba a encontrarlos!",
+    "Two babies are all alone by the river. Help the mother wolf find them!"
+   ],
+   "miss": "The babies cry as the sun goes down",
+   "win": [
+    "Cuentan que Rómulo creció y fundó una ciudad: ¡Roma!",
+    "They say Romulus grew up and started a city: Rome!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level7",
+   "name": "Marathon",
+   "arrive": "A messenger drops a sandal on the path",
+   "hook": [
+    "¡Grecia ganó! Pero en casa nadie lo sabe. ¡Corre a avisarles!",
+    "Greece won! But nobody at home knows. Run and tell them!"
+   ],
+   "miss": "The town stays awake all night, worried",
+   "win": [
+    "«¡Ganamos!» Por él hoy corremos maratones.",
+    "\"We won!\" People run marathons because of him."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level8",
+   "name": "The 300 Spartans",
+   "arrive": "The crowd points to a narrow mountain pass",
+   "hook": [
+    "Viene un ejército enorme. ¡Cuida el paso para que tus amigos se salven!",
+    "A huge army is coming. Guard the pass so your friends can get away!"
+   ],
+   "miss": "Their friends are still packing when the army comes",
+   "win": [
+    "Sus amigos se salvaron. Nadie olvidó a los valientes.",
+    "Their friends got away. No one forgot how brave they were."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level10",
+   "name": "Cincinnatus",
+   "arrive": "A helmet is lying in a farm field",
+   "hook": [
+    "¡Roma necesita ayuda! Cincinato deja su arado y va.",
+    "Rome needs help! Cincinnatus leaves his plow and goes."
+   ],
+   "miss": "The soldiers are still trapped on the hill",
+   "win": [
+    "Salvó a Roma y luego volvió a su granja.",
+    "He saved Rome, and then he went home to his farm."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door2",
+   "name": "Alexander the Great",
+   "arrive": "A wild horse jumps over the farm fence",
+   "hook": [
+    "Este caballo le teme a su sombra y se lo van a llevar. ¡Ayuda a Alejandro!",
+    "This horse is scared of his shadow, and they will send him away. Help Alexander!"
+   ],
+   "miss": "The horse is led away with its head down",
+   "win": [
+    "¡Ya son amigos! Juntos vieron medio mundo.",
+    "Now they are friends! They saw half the world together."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level12",
+   "name": "Hannibal's elephants",
+   "arrive": "Huge round footprints go up the mountain",
+   "hook": [
+    "¡Los elefantes de Aníbal tienen frío! Cruza la nieve antes de la noche.",
+    "Hannibal's elephants are cold! Cross the snow before night comes."
+   ],
+   "miss": "The elephants shiver in the dark",
+   "win": [
+    "¡Elefantes en la nieve! Nadie lo podía creer.",
+    "Elephants in the snow! Nobody could believe it."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level13",
+   "name": "Archimedes",
+   "arrive": "A crown is sitting in a bathtub",
+   "hook": [
+    "¿La corona es de oro de verdad? ¡Ayuda a Arquímedes a atrapar al tramposo!",
+    "Is the crown real gold? Help Archimedes catch the cheater!"
+   ],
+   "miss": "The cheater runs off laughing with the gold",
+   "win": [
+    "¡Eureka! Encontró la respuesta en la tina.",
+    "Eureka! He found the answer in the bathtub."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level15",
+   "name": "Julius Caesar",
+   "arrive": "Calendar pages blow across the path",
+   "hook": [
+    "¡El calendario está revuelto! La fiesta de la cosecha llega sin cosecha. Ayuda a César.",
+    "The calendar is all mixed up! It is harvest day, and nothing has grown. Help Caesar!"
+   ],
+   "miss": "Snow falls on the harvest party",
+   "win": [
+    "Cada día está en su lugar. ¡Julio lleva su nombre!",
+    "Every day is in its place. July is named after him!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door3",
+   "name": "Roman builders",
+   "arrive": "The July sun is hot, and a cup is empty",
+   "hook": [
+    "¡La ciudad tiene sed! Haz un puente para traer el agua.",
+    "The city is thirsty! Build a bridge that carries water."
+   ],
+   "miss": "The fountain is dry and the flowers droop",
+   "win": [
+    "¡Splash! Hay agua limpia para todos.",
+    "Splash! Clean water for everyone."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level17",
+   "name": "Charlemagne",
+   "arrive": "A wet book dries in the sun, all scribbles",
+   "hook": [
+    "¡Nadie entiende estos libros! Ayuda a Carlomagno a hacer letras claras.",
+    "No one can read these messy books! Help Charlemagne make clear letters."
+   ],
+   "miss": "The children frown at a page of scribbles",
+   "win": [
+    "¡Ahora sí se lee! Nuestras letras se parecen a esas.",
+    "Now we can read it! Our letters look a lot like those."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level18",
+   "name": "El Cid",
+   "arrive": "A letter with a royal seal falls out of the book",
+   "hook": [
+    "El rey echó al Cid de su casa. ¡Cabalga con Babieca y gana su confianza!",
+    "The king sent El Cid away. Ride with Babieca and win back his trust!"
+   ],
+   "miss": "The castle gate stays shut",
+   "win": [
+    "El rey abrió la puerta: «Bienvenido, amigo».",
+    "The king opened the gate. \"Welcome back, my friend.\""
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level20",
+   "name": "Marco Polo",
+   "arrive": "A camel is waiting, with a silk scarf",
+   "hook": [
+    "¡China está lejísimos! Cruza el desierto antes de que se acabe el agua.",
+    "China is so far away! Cross the desert before the water runs out."
+   ],
+   "miss": "The camels stop, and the water bag is empty",
+   "win": [
+    "¡Llegó! Y volvió con historias increíbles.",
+    "He made it! And he came home with amazing stories."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door4",
+   "name": "Joan of Arc",
+   "arrive": "A white flag flaps at the end of the road",
+   "hook": [
+    "La ciudad está rodeada y ya no tiene esperanza. ¡Cabalga con Juana!",
+    "The city is trapped and has lost hope. Ride with Joan!"
+   ],
+   "miss": "The city gate stays shut, and lights go out",
+   "win": [
+    "¡La ciudad es libre! La guio una muchacha del campo.",
+    "The city is free! A farm girl led the way."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level22",
+   "name": "Columbus",
+   "arrive": "A seabird lands with a green twig",
+   "hook": [
+    "Nadie ve tierra y los marineros quieren regresar. ¡Sigue navegando!",
+    "No one can see land, and the sailors want to turn back. Keep sailing!"
+   ],
+   "miss": "The ships turn around in the fog",
+   "win": [
+    "¡Tierra! Dos mundos se encontraron y todo cambió.",
+    "Land! Two worlds met, and everything changed."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level23",
+   "name": "Leonardo da Vinci",
+   "arrive": "Drawings of wings float down from a window",
+   "hook": [
+    "¡A Leonardo se le escapan las ideas! Atrápalas en su cuaderno.",
+    "Leonardo's ideas are getting away! Catch them in his notebook."
+   ],
+   "miss": "The pages blow away, all blank",
+   "win": [
+    "¡Pintó la Mona Lisa y dibujó una máquina para volar!",
+    "He painted the Mona Lisa, and he drew a flying machine!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level25",
+   "name": "Galileo",
+   "arrive": "A drawing turns into a spyglass",
+   "hook": [
+    "¿Hay algo junto a Júpiter? ¡Mira con Galileo antes de que se nuble!",
+    "Is something next to Jupiter? Look with Galileo before the clouds come!"
+   ],
+   "miss": "Clouds cover the sky, and no one believes him",
+   "win": [
+    "¡Cuatro lunas! Nadie las había visto.",
+    "Four moons! Nobody had ever seen them."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door5",
+   "name": "Mayflower",
+   "arrive": "The spyglass finds a ship in the snow",
+   "hook": [
+    "Llega el invierno y las familias no tienen casa. ¡Ayúdalas!",
+    "Winter is here, and the families have no homes. Help them build!"
+   ],
+   "miss": "The families huddle with no roof",
+   "win": [
+    "Los wampanoag les mostraron cómo sembrar maíz. ¡Y comieron juntos!",
+    "The Wampanoag showed them how to plant corn. They ate together!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level27",
+   "name": "Paul Revere",
+   "arrive": "Two lanterns shine in a church tower",
+   "hook": [
+    "¡Ya vienen los soldados! Despierta a todos, casa por casa.",
+    "The soldiers are coming! Wake up everyone, house by house."
+   ],
+   "miss": "The houses stay dark and sleepy",
+   "win": [
+    "¡Todos despertaron a tiempo!",
+    "Everyone woke up in time!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level28",
+   "name": "Betsy Ross",
+   "arrive": "A basket of red, white and blue cloth sits on a step",
+   "hook": [
+    "Los soldados no tienen bandera. ¡Cose trece estrellas con Betsy Ross!",
+    "The soldiers have no flag. Sew thirteen stars with Betsy Ross!"
+   ],
+   "miss": "The soldiers march with no flag and get lost",
+   "win": [
+    "Cuentan que Betsy hizo la primera. ¡Mira cómo ondea!",
+    "They say Betsy made the first one. Look at it wave!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level30",
+   "name": "Washington",
+   "arrive": "The new flag waves beside an icy river",
+   "hook": [
+    "Hace frío y el ejército se rinde. ¡Cruza el río antes del amanecer!",
+    "It is freezing, and the army may give up. Cross the river before sunrise!"
+   ],
+   "miss": "The sun comes up with the boats still on shore",
+   "win": [
+    "¡Cruzaron! Después fue el primer presidente.",
+    "They made it! Later he was the first president."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door6a",
+   "name": "John Paul Jones",
+   "arrive": "The river runs out to sea, to a ship with patches",
+   "hook": [
+    "Su barco tiene hoyos y le piden que se rinda. ¡Él no! ¡Tapa los hoyos!",
+    "His ship has holes, and they tell him to give up. Not him! Plug the holes!"
+   ],
+   "miss": "The ship drifts away into the smoke",
+   "win": [
+    "Dijo: «¡Apenas empiezo a pelear!». ¡Y ganó!",
+    "He said, \"I have not yet begun to fight!\" And he won!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door6b",
+   "name": "Lewis and Clark",
+   "arrive": "A map with an empty half washes up on shore",
+   "hook": [
+    "Sin caballos no pueden cruzar las montañas. ¡Sacagawea sabe a quién buscar!",
+    "They cannot cross the mountains without horses. Sacagawea knows who to ask!"
+   ],
+   "miss": "The travelers sit tired at the foot of the mountain",
+   "win": [
+    "¡El jefe era su hermano! Consiguieron los caballos.",
+    "The chief was her brother! They got the horses."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door6c",
+   "name": "Oregon Trail",
+   "arrive": "Wagon tracks cross the new map",
+   "hook": [
+    "¡Falta mucho para la casa nueva! Que la carreta llegue antes del invierno.",
+    "The new home is far away! Get the wagon there before winter."
+   ],
+   "miss": "The wheel sinks in mud as snow starts",
+   "win": [
+    "¡Por fin en casa! Ya prendieron la chimenea.",
+    "Home at last! The fire is already warm."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level32",
+   "name": "Lincoln",
+   "arrive": "A boy reads by the fire in a log cabin",
+   "hook": [
+    "El país se parte en dos y hay gente que no es libre. ¡Ayuda a Lincoln!",
+    "The country is splitting in two, and some people are not free. Help Lincoln!"
+   ],
+   "miss": "The house is split down the middle",
+   "win": [
+    "Lincoln ayudó a terminar con la esclavitud.",
+    "Lincoln helped bring an end to slavery."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level33",
+   "name": "The golden spike",
+   "arrive": "A railroad track ends in the grass",
+   "hook": [
+    "Dos trenes no se pueden encontrar. ¡Termina la vía!",
+    "Two trains cannot meet. Finish the track!"
+   ],
+   "miss": "The two trains sit far apart",
+   "win": [
+    "¡Chu, chu! Ahora se cruza el país en una semana.",
+    "Choo choo! Now you can cross the country in a week."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "level35",
+   "name": "John Henry",
+   "arrive": "The track stops at a mountain, and a hammer rings",
+   "hook": [
+    "«Mi máquina es más rápida», dice el jefe. ¡Martilla con John Henry!",
+    "\"My machine is faster,\" says the boss. Swing the hammer with John Henry!"
+   ],
+   "miss": "The workers go home with their heads down",
+   "win": [
+    "Cuentan que John Henry le ganó a la máquina.",
+    "They say John Henry beat the machine."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door7a",
+   "name": "Paul Bunyan",
+   "arrive": "A giant blue ox looks through the tunnel",
+   "hook": [
+    "¡Los troncos taparon el río! Jala fuerte con Paul Bunyan y su buey azul.",
+    "Logs are blocking the river! Pull hard with Paul Bunyan and his blue ox."
+   ],
+   "miss": "The river stops, and the mill wheel stands still",
+   "win": [
+    "¡Listo! Cuentan que sus pisadas se hicieron lagos.",
+    "Done! They say their footprints turned into lakes."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door7b",
+   "name": "José Martí",
+   "arrive": "A white rose floats down the river to the sea",
+   "hook": [
+    "Cuba quiere ser libre. ¡Ayuda a José Martí a mandar sus palabras!",
+    "Cuba wants to be free. Help José Martí send his words!"
+   ],
+   "miss": "The letters float in the sea, not delivered",
+   "win": [
+    "Sus versos todavía se cantan en Guantanamera.",
+    "People still sing his poems, in Guantanamera."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door7c",
+   "name": "Theodore Roosevelt",
+   "arrive": "A letter from Cuba lands on a cowboy hat",
+   "hook": [
+    "¡Están cortando los bosques! Ayuda a Theodore Roosevelt a cuidarlos.",
+    "The forests are being cut down! Help Theodore Roosevelt save them."
+   ],
+   "miss": "The last tree falls, and the bear has no home",
+   "win": [
+    "Cuidó los bosques para los osos, ¡y para ti!",
+    "He saved forests for the bears, and for you!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door8a",
+   "name": "The Wright brothers",
+   "arrive": "A bicycle grows paper wings",
+   "hook": [
+    "Todos dicen que nadie puede volar. ¡Ayuda a los hermanos Wright a intentarlo otra vez!",
+    "Everyone says people cannot fly. Help the Wright brothers try again!"
+   ],
+   "miss": "The plane sits in the sand, and people go home",
+   "win": [
+    "¡Doce segundos en el aire! Lo lograron.",
+    "Twelve seconds in the air! They did it."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": true,
+   "at": "door8b",
+   "name": "Moon landing",
+   "arrive": "The plane climbs until the sky turns black",
+   "hook": [
+    "¡Queda poquito combustible! Baja despacio hasta la Luna.",
+    "There is only a little fuel left! Land softly on the Moon."
+   ],
+   "miss": "The ship flies back up without landing",
+   "win": [
+    "¡Caminaron en la Luna! Desde ahí la Tierra se ve chiquita.",
+    "They walked on the Moon! Earth looks tiny from there."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level1",
+   "name": "Ice cream shop",
+   "arrive": "Bunny holds a party hat",
+   "hook": [
+    "Hoy es la fiesta del conejito, ¡pero el viento se llevó el pastel! Haz helados.",
+    "It is Bunny's party, but the wind blew the cake away! Make ice cream."
+   ],
+   "miss": "Bunny sits at an empty party table",
+   "win": [
+    "¡El conejito sí tuvo su fiesta!",
+    "Bunny got a party after all!"
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level4",
+   "name": "Flowers",
+   "arrive": "A get-well card with no flowers",
+   "hook": [
+    "La abuelita hormiga está enferma. ¡Hazle un ramo para alegrarla!",
+    "Grandma Ant is sick in bed. Make her a bouquet to cheer her up!"
+   ],
+   "miss": "The sick grandma ant looks at an empty vase",
+   "win": [
+    "¡Sonrió! Ya se siente mejor.",
+    "She smiled! She feels better already."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level6",
+   "name": "Butterflies",
+   "arrive": "A tiny caterpillar sits on the sign to the castle",
+   "hook": [
+    "La oruguita tiene hambre y sin comer no le salen alas. ¡Dale hojas!",
+    "The little caterpillar is hungry. She cannot grow wings until she eats!"
+   ],
+   "miss": "The caterpillar falls asleep hungry",
+   "win": [
+    "¡Mira, ya puede volar!",
+    "Look, now she can fly!"
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level9",
+   "name": "St. Therese",
+   "arrive": "A rose petal drifts by",
+   "hook": [
+    "Una hermana está triste. Teresita quiere darle una rosa. ¡Ayúdala!",
+    "A sister is sad today. Help Therese bring her roses!"
+   ],
+   "miss": "The sad sister sits alone",
+   "win": [
+    "Cosas chiquitas, hechas con mucho amor.",
+    "Little things, done with big love."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level11",
+   "name": "Baking cookies",
+   "arrive": "The ground is rumbling",
+   "hook": [
+    "¡Le gruñe la panza al gigante y todo tiembla! Hazle galletas.",
+    "The giant's tummy is growling, and it shakes the whole valley! Bake cookies."
+   ],
+   "miss": "The valley shakes, and pots fall down",
+   "win": [
+    "¡Ya está lleno! El valle está tranquilo.",
+    "He is full! The valley is quiet."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level14",
+   "name": "Ice skating",
+   "arrive": "The valley lake is frozen, and the lights go out",
+   "hook": [
+    "¡Se apagaron las luces del lago! Enciéndelas para que todos vuelvan a casa.",
+    "The lake lights went out! Light them so everyone can get home."
+   ],
+   "miss": "The skaters hold hands in the dark",
+   "win": [
+    "Todos llegaron a casa, sanos y salvos.",
+    "Everyone got home safe."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level16",
+   "name": "Horse riding",
+   "arrive": "A farm horse looks over the fence",
+   "hook": [
+    "Va a llover y la yegua tiene hambre. ¡Dale de comer para que jale la carreta!",
+    "Rain is coming, and the horse is too hungry to pull the cart. Feed her!"
+   ],
+   "miss": "Rain falls on the cart full of food",
+   "win": [
+    "¡Con fuerza! Salvó toda la cosecha.",
+    "She is strong again! She saved the harvest."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level19",
+   "name": "Puppies and kittens",
+   "arrive": "Small paw prints lead to a box",
+   "hook": [
+    "¡Los cachorritos no encuentran a su mamá! Dales de comer mientras llega.",
+    "The puppies cannot find their mom! Feed them until she comes."
+   ],
+   "miss": "The puppies cry by the door",
+   "win": [
+    "¡Volvió mamá! Hay besos para todos.",
+    "Mom is back! Kisses for everyone."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level21",
+   "name": "Gymnastics",
+   "arrive": "A poster shows an empty mat",
+   "hook": [
+    "¡Ya empieza la función y falta una gimnasta! Te toca a ti.",
+    "The show is starting, and one gymnast is missing! It is your turn."
+   ],
+   "miss": "The crowd goes home",
+   "win": [
+    "¡Todos se pararon a aplaudir!",
+    "Everyone stood up and clapped!"
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level24",
+   "name": "Our Lady of Guadalupe",
+   "arrive": "A man in a cloak runs up the cold hill",
+   "hook": [
+    "El tío de Juan Diego está muy enfermo. ¡Corre con él por el cerro!",
+    "Juan Diego's uncle is very sick. Hurry over the hill with him!"
+   ],
+   "miss": "Juan Diego sits worried by the sick man's bed",
+   "win": [
+    "La Virgen le dijo: «¿No estoy yo aquí, que soy tu madre?».",
+    "Our Lady told him, \"Am I not here, who am your mother?\""
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level26",
+   "name": "Princesses",
+   "arrive": "A toy crown floats down the river",
+   "hook": [
+    "¡El río sube y su hermanito está del otro lado! Salta las piedras.",
+    "The river is rising, and her little brother is on the other side! Hop across."
+   ],
+   "miss": "The little brother waves from the far side",
+   "win": [
+    "¡Lo alcanzó! Un abrazo para los dos.",
+    "She got to him! A big hug for both."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level29",
+   "name": "St. Kateri",
+   "arrive": "Two sticks tied with grass mark the path",
+   "hook": [
+    "Kateri camina muy lejos por el bosque. ¡Pon cruces para marcar el camino!",
+    "Kateri is walking far through the forest. Set up crosses to mark the way!"
+   ],
+   "miss": "The path is dark, with no crosses",
+   "win": [
+    "¡Llegó! Encontró un lugar para rezar en paz.",
+    "She made it! She found a place to pray in peace."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level31",
+   "name": "Ballerinas",
+   "arrive": "A torn ticket lies on the road",
+   "hook": [
+    "Si nadie baila hoy, el teatrito va a cerrar. ¡Baila en cada luz!",
+    "If nobody dances tonight, the little theater will close. Dance in every light!"
+   ],
+   "miss": "The theater lights go out",
+   "win": [
+    "¡No cabe nadie más! El teatro se salvó.",
+    "Every seat is full! The theater is saved."
+   ]
+  },
+  {
+   "mode": "girl",
+   "history": false,
+   "at": "level34",
+   "name": "St. Lucy",
+   "arrive": "One candle glows at the end of the road",
+   "hook": [
+    "Hay gente con hambre en un lugar oscuro. ¡Lucía les lleva pan y luz!",
+    "Hungry people are waiting in the dark. Help Lucy bring bread and light!"
+   ],
+   "miss": "The hungry people wait in the dark",
+   "win": [
+    "¡Hay pan y luz para todos!",
+    "There is bread and light for everyone!"
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level1",
+   "name": "Dragons",
+   "arrive": "An empty nest",
+   "hook": [
+    "¡El viento se llevó los huevos del dragón! Tráelos antes de que se enfríen.",
+    "The wind blew the dragon's eggs away! Bring them back before they get cold."
+   ],
+   "miss": "The eggs turn cold and blue",
+   "win": [
+    "¡Crac! Ya nacieron los dragoncitos.",
+    "Crack! The baby dragons are here."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level4",
+   "name": "Pirates",
+   "arrive": "A map with a big X",
+   "hook": [
+    "Aquí está el oro para el pan del pueblo. ¡Búscalo antes de que suba el mar!",
+    "The gold for the town's bread is buried here. Dig before the tide comes in!"
+   ],
+   "miss": "The water covers the sand and the chest",
+   "win": [
+    "¡Hay pan para todo el pueblo!",
+    "Bread for the whole town!"
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level6",
+   "name": "Captain Zip",
+   "arrive": "A strand of web hangs from the castle sign",
+   "hook": [
+    "¡Unos robots tramposos robaron la corona! Detenlos, Capitán Zip.",
+    "Sneaky robots stole the crown! Stop them, Captain Zip."
+   ],
+   "miss": "The robots zoom away with the crown",
+   "win": [
+    "¡La corona volvió a su lugar!",
+    "The crown is back where it belongs!"
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level9",
+   "name": "Sea creatures",
+   "arrive": "A sad song comes from the castle pond",
+   "hook": [
+    "La ballena está perdida y tiene hambre. ¡Dale peces para que llegue a casa!",
+    "The whale is lost and hungry. Feed her so she can swim home!"
+   ],
+   "miss": "The whale sinks down, too tired to swim",
+   "win": [
+    "¡Su familia la recibió cantando!",
+    "Her family sang when they saw her!"
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level11",
+   "name": "Racecars",
+   "arrive": "The ground is rumbling",
+   "hook": [
+    "¡Al gigante le duele una muela y todo tiembla! Lleva al doctor, rápido.",
+    "The giant has a toothache, and he is stomping! Race the doctor to him."
+   ],
+   "miss": "The giant stomps, and rocks roll down",
+   "win": [
+    "¡Ya no le duele! El valle está tranquilo.",
+    "No more ouch! The valley is quiet."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level14",
+   "name": "Construction trucks",
+   "arrive": "A roof is lying across the road",
+   "hook": [
+    "La tormenta tiró la casa de una familia. ¡Haz otra antes de la noche!",
+    "A storm knocked down a family's house. Build a new one before dark!"
+   ],
+   "miss": "The family stands in the rain",
+   "win": [
+    "¡Ya tienen casa! Y hasta una ventana nueva.",
+    "They have a home! It even has a new window."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level16",
+   "name": "Dinosaurs",
+   "arrive": "The farm plow hits a giant bone",
+   "hook": [
+    "¡Hoy abre el museo y al dinosaurio le faltan huesos! Búscalos.",
+    "The museum opens today, and the dinosaur is missing his bones! Find them."
+   ],
+   "miss": "The kids leave, and the room is empty",
+   "win": [
+    "¡Grrr! A todos les encantó.",
+    "Roar! Everyone loves him."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level19",
+   "name": "Knights",
+   "arrive": "A torch is left on the road",
+   "hook": [
+    "Se apagó el fuego del castillo y hace frío. ¡Salta y lleva la antorcha!",
+    "The castle fire went out, and everyone is cold. Hop across with the torch!"
+   ],
+   "miss": "Everyone in the castle shivers",
+   "win": [
+    "¡Qué calentito! El castillo brilla otra vez.",
+    "Warm at last! The castle is glowing again."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level21",
+   "name": "Fire trucks",
+   "arrive": "Smoke rises over the snow",
+   "hook": [
+    "¡Fuego! Hay un gatito en el techo. ¡Apágalo rápido!",
+    "Fire! There is a kitten on the roof. Put it out fast!"
+   ],
+   "miss": "The kitten meows on the roof",
+   "win": [
+    "¡Miau! El gatito está a salvo.",
+    "Meow! The kitten is safe."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level24",
+   "name": "Soccer",
+   "arrive": "A ball rolls down the snowy hill",
+   "hook": [
+    "¡Van empatados y se acaba el tiempo! Mete gol por tu equipo.",
+    "The game is tied, and time is running out! Score for your team."
+   ],
+   "miss": "The whistle blows, and the team looks down",
+   "win": [
+    "¡Gol! Te llevan en hombros.",
+    "Goal! They carried you on their shoulders."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level26",
+   "name": "Trains",
+   "arrive": "A train whistle calls from the harbor",
+   "hook": [
+    "¡El agua sube y los animales no llegan al barco! Arma el tren.",
+    "The water is rising, and the animals are far from the boat! Hook up the train."
+   ],
+   "miss": "The animals wait at the station in the rain",
+   "win": [
+    "¡Chu, chu! Llegaron al barco a tiempo.",
+    "Choo choo! They got to the boat in time."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level29",
+   "name": "Robots",
+   "arrive": "The lighthouse is dark",
+   "hook": [
+    "Se rompió el robot del faro y los barcos no ven. ¡Arréglalo!",
+    "The lighthouse robot broke, and the ships cannot see. Fix him!"
+   ],
+   "miss": "The ships drift in the dark",
+   "win": [
+    "¡Se prendió la luz! Los barcos llegaron bien.",
+    "The light is on! The ships are safe."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level31",
+   "name": "St. George",
+   "arrive": "A burned sign points to a town",
+   "hook": [
+    "El dragón asusta a todo el pueblo. ¡Cabalga con San Jorge!",
+    "The dragon is scaring the whole town. Ride with St. George!"
+   ],
+   "miss": "The town hides behind its doors",
+   "win": [
+    "¡El pueblo está a salvo! Todos cantan.",
+    "The town is safe! Everyone is singing."
+   ]
+  },
+  {
+   "mode": "boy",
+   "history": false,
+   "at": "level34",
+   "name": "St. Sebastian",
+   "arrive": "A ring of keys lies on the road",
+   "hook": [
+    "Encerraron a sus amigos por rezar. ¡Ayuda a San Sebastián a darles ánimo!",
+    "His friends are locked up for praying. Help St. Sebastian bring them hope!"
+   ],
+   "miss": "The friends sit behind the bars",
+   "win": [
+    "Ya no tienen miedo. ¡Su amigo está con ellos!",
+    "They are not afraid now. Their friend is with them!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": false,
+   "at": "level36",
+   "name": "The Tortoise and the Hare",
+   "arrive": "A race ribbon hangs across the path",
+   "hook": [
+    "La liebre se ríe de la tortuga. ¡No pares y llévala a la meta!",
+    "Hare is laughing at Tortoise. Do not stop, and help him get to the finish!"
+   ],
+   "miss": "Tortoise stops, and the flag is far away",
+   "win": [
+    "¡Despacio y sin parar, llegó primero!",
+    "Slow and steady, he got there first!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": false,
+   "at": "level37",
+   "name": "The Crow and the Pitcher",
+   "arrive": "A black feather lies by a jar",
+   "hook": [
+    "El cuervo tiene sed y el agua está muy abajo. ¡Echa piedras!",
+    "Crow is so thirsty, but the water is too low. Drop in stones!"
+   ],
+   "miss": "Crow sits by the jar with a dry beak",
+   "win": [
+    "¡Glu, glu! Qué buena idea tuvo el cuervo.",
+    "Glug, glug! Crow had a good idea."
+   ]
+  },
+  {
+   "mode": "both",
+   "history": false,
+   "at": "level38",
+   "name": "Poets",
+   "arrive": "Crow carries a letter",
+   "hook": [
+    "La abuela está lejos y se siente sola. ¡Mándale un poema!",
+    "Grandma is far away, and she feels alone. Send her a poem!"
+   ],
+   "miss": "Grandma checks an empty mailbox",
+   "win": [
+    "¡Lo leyó tres veces!",
+    "She read it three times!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": false,
+   "at": "level39",
+   "name": "The big promise",
+   "arrive": "Grandma writes back, and her letter has a feather pen",
+   "hook": [
+    "El pueblo todavía no tiene reglas justas. ¡Escribe la gran promesa!",
+    "The town has no fair rules yet. Write the big promise!"
+   ],
+   "miss": "Two neighbors argue in the square",
+   "win": [
+    "Todos firmaron. ¡La promesa es para todos!",
+    "Everyone signed it. The promise is for all of us!"
+   ]
+  },
+  {
+   "mode": "both",
+   "history": false,
+   "at": "level40",
+   "name": "The big party",
+   "arrive": "The same party hat from Bunny's party",
+   "hook": [
+    "¡Ya vienen los invitados y no hay pastel! Haz uno enorme.",
+    "The guests are coming, and there is no cake! Make a giant one."
+   ],
+   "miss": "The guests find an empty table",
+   "win": [
+    "¡Es el pastel más grande de todo el libro!",
+    "It is the biggest cake in the whole book!"
+   ]
+  }
+ ]
+}
