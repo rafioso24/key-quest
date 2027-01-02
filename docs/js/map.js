@@ -86,7 +86,7 @@ const stand=()=>{const t=q('#tok');t.style.left=ST[at].x+'px';t.style.top=ST[at]
 /* ---- looking around ---- k = a land, -1 = the whole world */
 function set(ms){w.style.transitionDuration=(calm?0:ms)+'ms';w.style.transform=`translate(${X}px,${Yy}px) scale(${Sc})`}
 function look(k,ms=1100){view=k;const W=box.clientWidth,H=box.clientHeight,top=box.dataset.top?+box.dataset.top:80,bot=100;if(!W)return;
- if(k<0){Sc=Math.min(W/3360,(H-top-bot+30)/1660);X=(W-W0*Sc)/2;Yy=top+Math.max(0,(H-top-bot-H0*Sc)/2)}
+ if(k<0){Sc=Math.min(W/3360,(H-top-bot)/1660);X=(W-W0*Sc)/2;Yy=top+Math.max(0,(H-top-bot-H0*Sc)/2)}
  else{const r=R[k],bw=r.x1-r.x0+70,bh=r.y1-r.y0+120;if(W>700){Sc=Math.min(1.5,W/bw,(H-top-bot)/bh);X=W/2-(r.x+(r.x0+r.x1)/2)*Sc;Yy=top+(H-top-bot)/2-(r.y+(r.y0+r.y1)/2+12)*Sc}
   else{Sc=Math.min(1,(H-top-bot)/bh)*.9;const s=S[at].k==k?ST[at]:ST[S.findIndex(s=>s.k==k)];X=W/2-s.x*Sc;Yy=top+(H-top-bot)/2-(r.y+(r.y0+r.y1)/2)*Sc}}
  box.classList.toggle('all',k<0);set(ms);box.dispatchEvent(new CustomEvent('look',{detail:k}))}

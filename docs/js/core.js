@@ -195,6 +195,7 @@ const topDone = p => { let t = -1; for (let i = 0; i < LEVELS.length && levelInf
 const totalStars = p => LEVELS.reduce((a, _, i) => a + levelInfo(p, i).stars, 0);
 // every star won anywhere: levels, stops and doors. This fills the star jar
 const allStars = p => totalStars(p) + Object.values(p.stops).reduce((a, v) => a + stars(v), 0), MAXSTARS = 3 * (LEVELS.length + 24 + DL.length);
+const doneLands = p => [0, 1, 2, 3, 4, 5, 6, 7].filter(k => landDone(p, k)).length;
 // the next thing to do. It starts at the furthest land the child has played in, so new doors in old lands never pull anyone back
 function nextUp(p) { let k = 7; while (k > 0 && !(LEVELS.slice(k * 5, k * 5 + 5).some((_, j) => levelInfo(p, k * 5 + j).count) || stopsIn(k).some(q => p.stops[/\d/.test(q) ? q : q + k] != null))) k--;
   for (; k < 8; k++) { for (let i = k * 5; i < k * 5 + 5; i++) if (!levelInfo(p, i).done) return {l: i}; for (const q of stopsIn(k)) if (!(p.stops[/\d/.test(q) ? q : q + k] >= PASS)) return {k, q}; } return {l: LEVELS.length - 1}; }
@@ -225,6 +226,6 @@ function record(p, a) {
   return {p: pc, stars: st, pass: st > 0, badges, levelDone: !!now && now.done && !was, level: now || null, stopDone: firstTime, better: !!now && now.pct > before};
 }
 setLang('es');
-const api = {chunk, choose, played, ESW, ESS, BY, STOPS, DL, doorsIn, stopsIn, buildDoor, rowsOf, share, allStars, MAXSTARS, nextUp, setLang, landDone, stopOpen, PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, buildStop, wpm, accuracy, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
+const api = {chunk, choose, played, ESW, ESS, BY, STOPS, DL, doorsIn, stopsIn, buildDoor, rowsOf, share, allStars, doneLands, MAXSTARS, nextUp, setLang, landDone, stopOpen, PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, buildStop, wpm, accuracy, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KQ = api;
 })(typeof window === 'undefined' ? globalThis : window);

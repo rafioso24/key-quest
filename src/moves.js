@@ -263,5 +263,5 @@ const IDLE=[];for(const n in REG)if(!/^m-/.test(n)){const g=REG[n],a=g.f(g.o);if
 {const vb=n=>/viewBox="([^"]+)"/.exec(out[n][2])[1].split(' ').map(Number),q=(b,n)=>{const[x,y,w,h]=vb(b),[X,Y,W,H]=vb(n);return[H/h,(Y+H-y-h)/h,(X+W/2-x-w/2)/h].map(v=>+v.toFixed(3))},KM={};
 MV.ballet0=['plie','passe','arab','fifth','att','second','jete'].map(x=>'bal-'+x);
 for(const n in MV){const f=m=>/^bal-/.test(m)?m:`m-${n}-${m}`,e=KM[n]={};if(MV[n].length){e.g=q(n,f(MV[n][0]));e.m=MV[n]}if(out[`m-${n}-sad`])e.s=q(n,`m-${n}-sad`);if(IDLE.includes(n))e.i=1}
-const HE=new Set(JSON.parse(JSON.stringify([...T.girl,...T.boy])).flatMap(t=>[...t.heroes,t.me,t.eater]));HE.add('c1').add('babyboy');
+const allT=[...T.girl,...T.boy,...T.doors].flatMap(t=>[t,...(t.scenes||[])]),HE=new Set(allT.flatMap(t=>[...(t.heroes||[]),t.me,t.eater,t.mover,...(t.who||[])]));HE.add('c1').add('babyboy');
 fs.writeFileSync(path.join(__dirname,'../docs/js/moves.js'),"// made by src/moves.js: every character's own moves\nwindow.KQM={\n"+Object.entries(KM).filter(([n])=>HE.has(n)).map(([n,e])=>JSON.stringify(n)+':'+JSON.stringify(e)).join(',\n')+'\n};\n')}

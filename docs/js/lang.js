@@ -1,6 +1,7 @@
 // Spanish first (Latin American), English as a setting. Text in the code is English; this finds the Spanish.
 (function (root) {
 const ES = {
+'See the whole land': 'Ver todo el mapa', 'Back to my stop': 'Volver a mi lugar', 'Honest words': 'Palabras honestas', 
 'Key Quest': 'Letras Viajeras', 'Player': 'Jugador', 'Player {0}': 'Jugador {0}', 'Change player': 'Cambiar jugador', 'My museum': 'Mi museo', '{0} stars': '{0} estrellas', 'Mode': 'Modo', 'Girl mode': 'Modo niña', 'Boy mode': 'Modo niño',
 'Play': 'Jugar', 'Level {0}: {1}': 'Nivel {0}: {1}', 'Level {0}, {1}': 'Nivel {0}, {1}', ', locked': ', cerrado', 'Free play': 'Juego libre', 'Tricky keys': 'Letras difíciles', 'Your letters': 'Tus letras', 'After level 1': 'Después del nivel 1', '{0} of {1}': '{0} de {1}',
 'Letter rain': 'Lluvia de letras', 'Ice cream': 'Helado', 'Pop': 'Burbujas', 'Here they come': '¡Ahí vienen!', 'Peekaboo': '¿Dónde está?', 'Ice cream orders': 'Pedidos de helado', 'Memory': 'Memoria', 'Treasure hunt': 'Busca el tesoro', 'Make each ice cream in order, before the customer leaves.': 'Arma cada helado en orden, antes de que se vaya el cliente.', 'Look at the letters. Then type them from memory.': 'Mira las letras. Luego escríbelas de memoria.', 'Press a letter next to you to walk. Get the stars, then the chest. Run from the robber!': 'Presiona una letra a tu lado para caminar. Junta las estrellas y abre el cofre. ¡Que no te atrape el ladrón!', 'Race': 'Carrera', 'Listen': 'Escucha',
