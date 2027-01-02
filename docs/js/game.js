@@ -137,7 +137,7 @@ function stage(){st=$('#st');const kind=AMB[TM.amb],num=kind=='cloud'?2:4;st.cla
 const KIND={learn:'k-learn',row:'k-row',word:'k-word',sent:'k-sent',race:'k-race',listen:'k-listen'};
 const TELL={learn:'Press the glowing key.',row:'Press the keys in order.',word:'Type the word.',sent:'Type the sentence.',race:'Type fast to win the race!',listen:'Press the letter you hear.',rain:'Press each letter before it lands.',pop:'Pop each letter before it floats away.',slide:'Press each letter to stop it.',peek:'Press each letter before it hides.',rush:'Finish each row before the time runs out!',cone:'Press each letter before it falls.',order:'Make each ice cream in order, before the customer leaves.',memo:'Look at the letters. Then type them from memory.',path:'Press a letter next to you to walk. Get the stars, then the chest. Run from the robber!'};
 G.TELL=TELL;const goalOf=()=>TM.goal?.n;
-const top7=()=>Math.floor(Math.random()*7);
+
 // a level's own way to play takes over its practice rows and its Play game. Big play is one of the big games
 function dress(b,th){if(b.level>=0&&!b.stop){const w=th.way,cap=w=='order';
   if(w&&/^(row|word)$/.test(b.g))Object.assign(b,cap?{x:'order',play:'cone',orders:b.prompts,who:th.who,wait:0}:{x:'way',way:w});
@@ -145,7 +145,7 @@ function dress(b,th){if(b.level>=0&&!b.stop){const w=th.way,cap=w=='order';
   else if(b.g=='play'&&b.d==1&&/^(memo|path|race)$/.test(th.games[1])){const{level,step,name}=b;b={...C.buildFree(th.games[1],level,[]),level,step,name}}}
  if(!b.x)b.x=b.way?'way':KQX[b.g]&&b.g!='way'?b.g:'';return b}
 G.run=async(b,theme,title,cb,opt={})=>{stop();const my=over={};if(window.KQPR){await KQPR;if(over!==my)return}B=dress({...b},theme);TM=theme;done=cb;if(B.g=='play'&&!B.play)B.play=TM.games[B.d]||'rain';if(B.play=='cone'&&B.tokens?.[0].length>1)B.play='rain';
- R={on:true,hit:0,bad:0,lost:0,pts:0,run:0,best:0,keys:{}};pi=ci=typed=slots=0;G.slip=false;lane=-1;left=B.tokens?[...B.tokens]:[];n=left.length;A.wake();A.tune=B.stop?[0,3,4,2,6,5,1,7][B.land]:B.level<0?top7():A.pickTune(B.level);stage();setGoal();keys();score();bar(0);mark();$('#lv').textContent=title;
+ R={on:true,hit:0,bad:0,lost:0,pts:0,run:0,best:0,keys:{}};pi=ci=typed=slots=0;G.slip=false;lane=-1;left=B.tokens?[...B.tokens]:[];n=left.length;A.wake();A.tune=A.pickTune(B.level,document.body.className,B.stop,B.land);A.restart();stage();setGoal();keys();score();bar(0);mark();$('#lv').textContent=title;
  const im=[...st.querySelectorAll('img')].map(i=>i.decode?.().catch(()=>{}));
  if(opt.teach){await place(opt.taught);if(over!==my)return}
  await ready(title,opt);if(over!==my)return;await Promise.race([Promise.all(im),wait(1500)]);if(over!==my)return;
