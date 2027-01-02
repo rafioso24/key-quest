@@ -8,6 +8,7 @@ window.KQM={
 "unicorn0":{"g":[1.129,0,0.006],"m":["walk","trot","gallop","jump","rear"],"s":[1.129,0,0.006]},
 "soccer0":{"g":[1.178,0,0],"m":["drib","kick","head","goal"],"s":[1.178,0,0],"i":1},
 "base0":{"g":[1.178,0,0],"m":["ready","swing","run","slide"],"s":[1.178,0,0],"i":1},
+"jack0":{"g":[1.178,0,0],"m":["ready","swing","run","slide"],"s":[1.178,0,0],"i":1},
 "pirate0":{"g":[1.178,0,0],"m":["spy","lunge","dig","loot"],"s":[1.178,0,0],"i":1},
 "knight0":{"g":[1.178,0,0],"m":["guard","swing","high","bow"],"s":[1.178,0,0],"i":1},
 "space1":{"g":[1.178,0,0],"m":["float","hop","flag","rock"],"s":[1.178,0,0],"i":1},

@@ -122,8 +122,8 @@ function buildFree(g, top, hard, r) {
 function buildTricky(hard, top, r) { r = r || Math.random; const known = learned(top); const a = []; for (let i = 0; i < 5; i++) { const h = hard[i % hard.length]; a.push(h.repeat(3) + pick([...known].filter(isLetterish), r) + h); } return {g: 'row', level: -2, step: 0, d: 0, name: 'Tricky keys', pool: uniq(known), prompts: [...a, ...chunk(keyList(10, hard, known, [], r, .7), 5)], glow: 0}; }
 // the stops that end a land: the big job, a bonus and the hidden photo. Y = the story, x = language
 const STOPS = ['job', 'bonus', 'pic'];
-// Time Doors: 13 history games between the levels and the big job. A door keeps its number for good, so its stars stay safe. DL = the land of each door
-const DL = [0, 1, 2, 3, 4, 5, 5, 5, 6, 6, 6, 7, 7], doorsIn = k => DL.flatMap((l, n) => l === k ? ['door' + n] : []), stopsIn = k => [...doorsIn(k), ...STOPS];
+// Time Doors: 14 history games between the levels and the big job. A door keeps its number for good, so its stars stay safe. DL = the land of each door
+const DL = [0, 1, 2, 3, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7], doorsIn = k => DL.flatMap((l, n) => l === k ? ['door' + n] : []), stopsIn = k => [...doorsIn(k), ...STOPS];
 // one door is a few short scenes in a row. scenes = [{w: [Spanish words, English words]}]; the early lands use letters
 function buildDoor(n, scenes, x, r) { r = r || Math.random; const k = DL[n], known = learned(k * 5 + 4), sh = scenes.length, xi = x === 'es' ? 0 : 1;
   return scenes.map(c => { const b = {level: -3, step: 0, land: k, stop: 'door', pool: known, d: 1, glow: 1800, name: 'door'}; return c.w ? {...b, g: 'word', prompts: c.w[xi].split(' ')} : {...b, g: 'row', prompts: chunk(keyList(sh > 3 ? 20 : sh > 2 ? 25 : sh > 1 ? 30 : 50, known, '', [], r, 1), 5)}; }); }
@@ -131,7 +131,7 @@ function buildDoor(n, scenes, x, r) { r = r || Math.random; const k = DL[n], kno
 function rowsOf(list, max) { const rows = [], of = [], words = list.flatMap((s, j) => { const out = []; let at = 0, cur = ''; const push = () => { if (cur) { out.push(cur); rows.push(cur); of.push({s, at, j}); at += cur.length; cur = ''; } };
     for (const w of s.split(/(?<= )/)) { if (cur && (cur + w).length > max + 1) push(); cur += w; while (cur.length > max + 2) { const rest = cur.slice(max); cur = cur.slice(0, max); push(); cur = rest; } } push(); return out; }); return {rows, of, n: words.length}; }
 // share the rows of one game between a few scenes
-function share(b, n) { const k = b.tokens ? 'tokens' : 'prompts', a = b[k], m = Math.ceil(a.length / n); return Array.from({length: n}, (_, j) => ({...b, [k]: a.slice(j * m, j * m + m)})).filter(x => x[k].length); }
+function share(b, n) { const k = b.tokens ? 'tokens' : 'prompts'; if (!b[k]) return [b]; const a = b[k], m = Math.ceil(a.length / n); return Array.from({length: n}, (_, j) => ({...b, [k]: a.slice(j * m, j * m + m)})).filter(x => x[k].length); }
 function buildStop(Y, k, kind, x, r) { r = r || Math.random; const L = Y.LANDS[k], J = L[kind], known = learned(L.to - 1), xi = x === 'es' ? 0 : 1, abc = known.replace(/[^a-z]/g, '');
   const b = {level: -3, step: 0, land: k, stop: kind, pool: known, d: 1, glow: 1800, name: kind, goal: J.goal}, text = J.w || J.s;
   const quiz = (n, f) => ({...b, g: 'listen', quiz: 1, t: 15000, glow: 7000, rounds: Array.from({length: n}, f)}), ltr = n => shuffle(abc, r).slice(0, n);
@@ -169,7 +169,7 @@ function cleanPlayer(o, i) {
   for (const [k, v] of Object.entries(o.keys || {})) if (k.length === 1 && FINGER[k] != null && Array.isArray(v)) p.keys[k] = [num(v[0], 0, 1e6), num(v[1], 0, 1e6)];
   for (const b of BADGES) if (o.badges && o.badges[b.id]) p.badges[b.id] = num(o.badges[b.id], 1, 1e14);
   p.hist = (Array.isArray(o.hist) ? o.hist : []).slice(0, 200).map(h => ({t: num(h.t, 0, 1e14), l: Math.max(-3, Math.min(LEVELS.length - 1, Math.floor(+h.l) || 0)), s: num(h.s, 0, 9), g: /^[a-z]+\d{0,2}$/.test(h.g) ? h.g : 'row', p: num(h.p, 0, 100), st: num(h.st, 0, 3), pts: num(h.pts, 0, 1e7), sec: num(h.sec, 0, 1e5), ...(h.w ? {w: num(h.w, 1, 400), a: num(h.a, 0, 100)} : {})}));
-  p.days = (Array.isArray(o.days) ? o.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-60); p.seen = (Array.isArray(o.seen) ? o.seen : []).filter(x => /^[a-z0-9]{2,12}$/.test(x)).slice(0, 60); for (const [k, v] of Object.entries(o.stops || {})) if (/^((job|bonus|pic)[0-7]|door(\d|1[0-2]))$/.test(k)) p.stops[k] = num(v, 0, 100);
+  p.days = (Array.isArray(o.days) ? o.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-60); p.seen = (Array.isArray(o.seen) ? o.seen : []).filter(x => /^[a-z0-9]{2,12}$/.test(x)).slice(0, 60); for (const [k, v] of Object.entries(o.stops || {})) if (/^((job|bonus|pic)[0-7]|door(\d|1[0-3]))$/.test(k)) p.stops[k] = num(v, 0, 100);
   // a save from before the lands: lands already finished count as done
   if (!o.stops) for (let k = 0; k < 8; k++) if (part(p, k * 5, k * 5 + 5)) p.stops['job' + k] = PASS;
   return p;

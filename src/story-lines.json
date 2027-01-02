@@ -610,6 +610,18 @@
   },
   {
    "mode": "both",
+   "at": "door8c",
+   "hook": [
+    "Dicen que Jackie no puede jugar por el color de su piel. ¡Qué injusto! ¡Ayúdalo!",
+    "They say Jackie cannot play because of the color of his skin. So unfair! Help him!"
+   ],
+   "win": [
+    "¡Llegó a home! Jackie Robinson abrió el béisbol para todos.",
+    "He is safe at home! Jackie Robinson opened baseball to everyone."
+   ]
+  },
+  {
+   "mode": "both",
    "history": true,
    "at": "door8b",
    "name": "Moon landing",

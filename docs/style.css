@@ -233,4 +233,5 @@ body,#hm,#kb,.pop,.sc:not(.land),.btn,.key,.chip,.pb,.md button,.cn,.ti,.big1,.t
 .road.dirt{background:#d3ab77;border-color:#a7c46f}.road.dirt::after{height:5px;background-image:repeating-linear-gradient(90deg,#b98d5a 0 2cqw,#0000 2cqw 5cqw)}
 .wrd~.yay,:has(>.wrd)~.yay{top:31%!important;bottom:auto!important;font-size:clamp(26px,4.6vw,46px);-webkit-text-stroke-width:8px}
 .hole+b,.rl b{inset:7%!important;font-size:calc(var(--z)*.6)!important}.w-drive .tk2 .fc:has(img)+b{inset:9%!important;font-size:calc(var(--z)*.58)!important}
-@media(max-width:1020px){#hm .ht .pb:not(#who) em,#hm .ht .pb:not(#who)>b{display:none}}
+@media(max-width:1020px){#hm .ht .pb em{display:none}}
+.wtr.bag{background:#d9a06c;border-color:#e6b583}.stn.bag{background:#fff;box-shadow:0 7px 0 #cfd3dc}

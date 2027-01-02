@@ -14,8 +14,8 @@ serve:{set(w){w.tray=w.add('tray','',46,86,14);w.hero(11,66,48)},
  hit(w,t,i){w.hop(w.h);w.to(t,span(i,w.n,34,58,6),78-(i%2)*5,380,.62);t.classList.add('bare')},
  end(w){w.say(2);w.hop(w.who);w.later(380,()=>w.toks.forEach((t,i)=>w.to(t,74+i%3*5,58-(i/3|0)*6,330,.4)));w.later(900,()=>{w.to(w.who,122,62,600);w.toks.forEach(t=>w.to(t,124,56,600,.4))});return 1500}},
 /* hop over the water, stone by stone, to get the prize */
-hop:{set(w){w.scene('<div class="wtr '+(w.T.th.mat?'mat':'')+'"></div><div class="bnk l"></div><div class="bnk r"></div>');w.hero(6,52,40);w.goal(90,17,30)},
- row(w){w.to(w.h,6,52,350);w.toks.forEach((t,i)=>w.to(t,span(i,w.n,20,80,13),i%2?84:72));w.prize=w.add('',w.item(),94,62,20)},face:w=>`<div class="stn ${w.T.th.mat?'mat':''}"></div>`,
+hop:{set(w){w.scene('<div class="wtr '+(w.T.th.mat?'mat'+(w.T.th.mat>1?' bag':''):'')+'"></div><div class="bnk l"></div><div class="bnk r"></div>');w.hero(6,52,40);w.goal(90,17,30)},
+ row(w){w.to(w.h,6,52,350);w.toks.forEach((t,i)=>w.to(t,span(i,w.n,20,80,13),i%2?84:72));w.prize=w.add('',w.item(),94,62,20)},face:w=>`<div class="stn ${w.T.th.mat?'mat'+(w.T.th.mat>1?' bag':''):''}"></div>`,
  hit(w,t){w.leap(w.h,t.x,t.y-25);w.later(200,()=>w.hop(t,6))},
  end(w){w.later(260,()=>w.leap(w.h,93,50));w.later(560,()=>{w.say(1);w.to(w.prize,90,17,420,.5)});w.later(980,()=>w.prize.remove());return 1150}},
 /* leap to the light that is on */

@@ -15,7 +15,7 @@ const TUNES=A.TUNES=window.KQSONGS,BD=window.KQB2,Hz=m=>440*2**((m-69)/12);
 A.notes=BD.notes;
 // the song of each level: one that fits its picture. Then the songs for each land's big job, bonus and photo
 // every level, stop, Time Door and free game has its own song, so no song repeats in a mode. 99 = the theme is not the same in the two modes
-const _=99,SH=[_,22,56,_,70,_,21,63,_,16,_,4,14,_,62,_,0,68,_,34,_,66,2,_,6,_,61,27,_,59,_,8,43,_,52,50,25,33,12,28],OWN={girl:[32,36,75,35,48,3,79,15,20,29,74,11,5,26],boy:[39,84,20,85,54,72,32,74,53,38,77,3,83,11]},BY={door:[24,57,17,1,45,64,41,40,42,37,51,18,23]};
+const _=99,SH=[_,22,56,_,70,_,21,63,_,16,_,4,14,_,62,_,0,68,_,34,_,66,2,_,6,_,61,27,_,59,_,8,43,_,52,50,25,33,12,28],OWN={girl:[32,36,75,35,48,3,79,15,20,29,74,11,5,26],boy:[39,84,20,85,54,72,32,74,53,38,77,3,83,11]},BY={door:[24,57,17,1,45,64,41,40,42,37,51,60,18,23]};
 for(const m in OWN){let k=0;const l=BY[m]=SH.map(x=>x==_?OWN[m][k++]:x),used=new Set([...l,...BY.door]),rest=TUNES.map((t,i)=>i).filter(i=>!used.has(i));BY[m+'X']={job:rest.slice(0,8),bonus:rest.slice(8,16),pic:rest.slice(16,24),free:rest.slice(24)}}
 A.BY=BY;A.pickTune=(level,mode,stop,at)=>{const m=mode=='boy'?'boy':'girl',X=BY[m+'X'];return stop=='door'?BY.door[at]:stop?X[stop][at]:level<0?X.free[(at||0)%X.free.length]:BY[m][level%40]};
 // the drum: a soft thump and a shaker
