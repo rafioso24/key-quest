@@ -109,7 +109,7 @@ const T2={ // key: [style, scene, item, heroes [svg,w,h]...]
  build:[ink,'sign',[exc(),264,216],[doz(),260,216],[dump(),260,216]],race:[ink,'tire',[race(),264,220],[race('#2b76c9','2'),264,220],[race('#3fae5a','3'),264,220]],
  pirate:[paper,'coin',[pirate('#ef4a3c','#2b4f8f'),256,220],[strip(octo())],[pirate('#1f9e8f','#6b3c20',1),256,220]],sea:[C,'bubble',[shark(),262,210],[whale(),262,210],[turtle(),256,216]],jeep:[paper,'leaf',[jeep(),264,216],[jeep('#ef8a2a').replace('#2a7537','#b9601a').replace('#58b866','#ffb066'),264,216]],
  city:[ink,'web',[hero(),212,220]],fight:[paper,'bomb',[pirate('#2b76c9','#3b3550',1),256,220],[pirate('#ef4a3c','#2b4f8f'),256,220]],toys:[C,'bolt',[rc(),254,216],[drone(),270,190],[strip(robot())]],harbor:[C,'buoy',[tug(),260,212],[sail(),260,212]]};
-eval(fs.readFileSync(path.join(__dirname,'art2.js'),'utf8')+';Object.assign(globalThis,{GL,pine,house})');
+eval(fs.readFileSync(path.join(__dirname,'art2.js'),'utf8')+';Object.assign(globalThis,{GL})');
 const isFelt=st=>st!=paper&&st!=C,feltBack=b=>{const i=b.indexOf('<g filter="url(#ft)"');return b};
 const out={};const S=(w,h,b,vb)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${DEFS}${b}</svg>`;
 for(const[n,[st,it,...hs]]of Object.entries(T2)){
@@ -121,8 +121,8 @@ out.saints0=[420,720,S(420,720,win(ther,13,['#1f6fb5','#2f8fc9','#16538f']),'22 
 for(const[n,[g,c]]of Object.entries(GL)){out['s-'+n]=[1434,795,S(1434,795,SC[n](),'0 0 1024 568')];if(g)out[n+'0']=[420,720,S(420,720,win(g,13,c),'22 76 286 500')];const it=ITEM[{guad:'rose',lucy:'candle',george:'gshield',seb:'laurel',kateri:'lily'}[n]];out['i-'+n]=[220,220,S(220,220,it,'-10 -10 120 120')]}
 out.babyboy=[448,500,S(448,500,paper(strip(beast('#ff8a5c','#fff0b8','#a33b12','#31c3c0',1))),'-12 -18 224 250')];out.babygirl=[448,500,S(448,500,clay(strip(bun())),'-12 -18 224 250')];
 [['#7a4a2e','#2a1e22','#8f6fd0','#d9ccff'],['#ffdcc0','#d9622a','#2fa9a6','#c4f0ea'],['#f3c49c','#6b3c20','#f5a52a','#ffe3a0']].forEach(([skin,hair,dress,dress2],i)=>out['c'+i]=[448,500,S(448,500,felt(strip(girl({kind:'x',skin,hair,dress,dress2,trim:'#ffc53d'})),1.8),'-12 -18 224 250')]);
-eval(['art3.js','art4.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n'));
-eval(['dolls.js','hist.js','moves.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n'));
+eval(fs.readFileSync(path.join(__dirname,'art3.js'),'utf8'));
+eval(['dolls.js','moves.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n'));
 module.exports=out;
 if(require.main===module)(async()=>{const{chromium}=require('/opt/node-tools/node_modules/playwright');const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1434,height:900}});const f=new RegExp(process.argv[2]||'.');const dir=path.join(__dirname,'../game/art');
  let tot=0;for(const[n,[w,h,s]]of Object.entries(out)){if(!f.test(n))continue;await pg.setContent(`<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@700&display=block"><style>*{margin:0}body{background:transparent}svg{display:block}</style>${s}`);await pg.evaluate(()=>document.fonts.ready);

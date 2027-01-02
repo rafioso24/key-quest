@@ -6,6 +6,8 @@ L:1/8
 S:music21 corpus, miscFolk/americanfifeopus.abc
 %song El baile de los marineros | canción de marineros | 125 | 8 | 2 | 4 | sea
 %pick 2
+N:speed from https://www.flutetunes.com/tunes.php?id=40
+Q:1/4=112
 K:G
 D|GG/G/ GG/G/|Bd BG|AA/A/ AA/A/|FA FD|GG/G/    GG/G/|Bd BG|eg f/g/a/f/|g2 z:|
 d|g>a   ba/g/|fa fd|e>f  gf/e/|dg dB|c/B/c/d/ ed/c/|Bd gd|eg f/g/a/f/|g2 z:|

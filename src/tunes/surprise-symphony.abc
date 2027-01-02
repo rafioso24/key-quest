@@ -1,0 +1,11 @@
+X:1
+T:Symphony No. 94, second movement
+S:https://en.wikipedia.org/wiki/Symphony_No._94_(Haydn) (the score's MIDI file)
+%%song Sinfonía de la sorpresa
+%%step 1/16
+M:2/4
+L:1/16
+Q:1/4=55
+K:C
+C2C2E2E2|G2G2E4|F2F2D2D2|B,2B,2G,4|C2C2E2E2|G2G2E4|c2c2^F2F2|G4 G,2z2|
+C2C2E2E2|G2G2E4|F2F2D2D2|B,2B,2G,4|C2C2E2E2|G2G2E4|c2c2^F2F2|G2z2 g4|

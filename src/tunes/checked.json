@@ -1,0 +1,117 @@
+{
+ "Oda a la alegría": {
+  "sheet": "ode-to-joy.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=5237 (MIDI file, first part)",
+  "mark": "faec4a00b53d"
+ },
+ "La primavera": {
+  "sheet": "spring.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=250 (MIDI file, first part; trills and grace notes are left out)",
+  "mark": "ac33274fda6e"
+ },
+ "Minueto en sol": {
+  "sheet": "minuet-in-g.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=17 (MIDI file, first part; trills and grace notes are left out)",
+  "mark": "d90f016de568"
+ },
+ "Canon en re": {
+  "sheet": "pachelbel-canon.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=131 (MIDI file, first part; trills and grace notes are left out)",
+  "mark": "1560c4a10ead"
+ },
+ "Yankee Doodle": {
+  "sheet": "yankee-doodle.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=24 (MIDI file, first part)",
+  "mark": "bf9414da0713"
+ },
+ "Himno de batalla de la República": {
+  "sheet": "battle-hymn.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=167 (MIDI file, first part)",
+  "mark": "bd679f205fe7"
+ },
+ "María tenía un corderito": {
+  "sheet": "mary-lamb.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=3 (MIDI file, first part)",
+  "mark": "de18918eba43"
+ },
+ "El viejo MacDonald": {
+  "sheet": "old-macdonald.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=12 (MIDI file, first part)",
+  "mark": "015e12de9c5a"
+ },
+ "El puente de Londres": {
+  "sheet": "london-bridge.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=126 (MIDI file, first part)",
+  "mark": "e3c115e15c6c"
+ },
+ "Llévame al béisbol": {
+  "sheet": "ball-game.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=73 (MIDI file, first part)",
+  "mark": "f9775ec2f17c"
+ },
+ "El cancán": {
+  "sheet": "can-can.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=69 (MIDI file, first part)",
+  "mark": "4500008d2f72"
+ },
+ "Guillermo Tell": {
+  "sheet": "william-tell.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=164 (MIDI file, first part)",
+  "mark": "0bb0927e53c3"
+ },
+ "La cueva del rey de la montaña": {
+  "sheet": "mountain-king.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=91 (MIDI file, first part)",
+  "mark": "4e6ed68b4205"
+ },
+ "El Danubio azul": {
+  "sheet": "blue-danube.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=81 (MIDI file, grace notes left out); first pickup note and low ending from https://www.ibiblio.org/mutopia/cgibin/piece-info.cgi?id=519",
+  "mark": "7ef38c549314"
+ },
+ "Canción de cuna": {
+  "sheet": "brahms-lullaby.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=54 (MIDI file; its bar lines were moved to the printed place, turns left out)",
+  "mark": "0e2147398ba7"
+ },
+ "¡Pum! salta la comadreja": {
+  "sheet": "pop-goes-the-weasel.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=477 (MIDI file, first part)",
+  "mark": "589dfa345461"
+ },
+ "La bandera estrellada": {
+  "sheet": "star-spangled-banner.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=4 (MIDI file, first part)",
+  "mark": "9d330e2ba6d4"
+ },
+ "La cucaracha": {
+  "sheet": "la-cucaracha.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=228 (MIDI file, first part)",
+  "mark": "20271c39958a"
+ },
+ "Danza del hada de azúcar": {
+  "sheet": "sugar-plum.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=139 (MIDI file, first part)",
+  "mark": "0da0ceff41a2"
+ },
+ "Ave María": {
+  "sheet": "ave-maria.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=31 (MIDI file, first part; one grace note left out)",
+  "mark": "332d54290cd4"
+ },
+ "Cielito lindo": {
+  "sheet": "cielito-lindo.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=430 (MIDI file, first part)",
+  "mark": "3e1bb3899f03"
+ },
+ "La bamba": {
+  "sheet": "la-bamba.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=451 (MIDI file, first part)",
+  "mark": "bce3878a9c96"
+ },
+ "Polka del clarinete": {
+  "sheet": "clarinet-polka.abc",
+  "source": "https://www.flutetunes.com/tunes.php?id=291 (MIDI file); the quick three-note turns are written as in https://new.folktunefinder.com/tunes/4764 (John Chambers)",
+  "mark": "832aa6632cf5"
+ }
+}

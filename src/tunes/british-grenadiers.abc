@@ -6,6 +6,8 @@ L:1/8
 S:music21 corpus, miscFolk/americanfifeopus.abc
 %song Los granaderos | marcha de Inglaterra | 125 | 8 | 2 | 4 | fife
 %pick 4
+N:speed from https://www.flutetunes.com/tunes.php?id=57
+Q:1/4=112
 K:D
 A2      |dc  de|f2 ef|gf ed      |c2 BA|dc    de   |f2    ef   |gf ed      |c2:|
 d/c/B/A/|A>B AF|A2 AA|BB g/f/e/d/|c2 BA|dc/d/ ed/e/|fe/f/ gf/g/|ad f/e/d/c/|d2:|

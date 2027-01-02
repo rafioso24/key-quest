@@ -1,0 +1,12 @@
+X:1
+T:Arroz con leche
+S:GCompris 4.0 piano_composition melodies; speed from GCompris
+N:GCompris has no dotted notes, so its half notes are written here with the lengths that fill the 6/8 bars
+%%song Arroz con leche
+%%step 1/8
+%%play 1-7 1-7
+M:6/8
+Q:1/4=120
+L:1/8
+K:F
+C|F3A F2|FC F2FA|G5A|BAGF E2|EC D2EE|F5|

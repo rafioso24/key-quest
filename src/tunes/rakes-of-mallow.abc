@@ -7,6 +7,8 @@ Z:"Transcribed by Bob Safranek, rjs@gsp.org"
 S:music21 corpus, oneills1850/1801-1850.abc
 %song Los muchachos de Mallow | baile de Irlanda | 115 | 8 | 2 | 4 | folk
 %pick 0
+N:speed from https://www.flutetunes.com/tunes.php?id=661
+Q:1/4=116
 K:G
 .G2.B2 .G2.B2 | .G2.B2   cBAG | .F2.A2 .F2.A2 | .F2.A2 dcBA   |
 .G2.B2 .G2.B2 | .G2.B2 .d2.B2 |  cBAG   FGAc  |  B2G2  G2 z2  |

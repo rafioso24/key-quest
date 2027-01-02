@@ -8,6 +8,8 @@ Z: Contributed 20000830142017 by John Chambers John.Chambers:weema.com
 S:music21 corpus, ryansMammoth/HasteToTheWeddingJig.abc
 %song Vamos a la boda | baile de Irlanda y Escocia | 95 | 12 | 2 | 6 | folk
 %pick 2
+N:speed from https://www.flutetunes.com/tunes.php?id=22
+Q:1/4=192
 K: D
 uA \
 | AFG Agf | ede fdB | AFA AdF | EFE E2(F/G/) \

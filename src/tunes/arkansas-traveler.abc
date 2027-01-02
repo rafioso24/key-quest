@@ -6,8 +6,10 @@ M: 2/4
 L: 1/16
 Z: Contributed 20000418030910 by John Chambers jcsd:world.std.com
 S:music21 corpus, ryansMammoth/ArkansasTravellerReel.abc
-%song El viajero de Arkansas | baile de Estados Unidos | 125 | 8 | 2 | 4 | hoedown
+%song El viajero de Arkansas | baile de Estados Unidos | 140 | 8 | 2 | 4 | hoedown
 %pick 0
+N:speed from https://www.flutetunes.com/tunes.php?id=67
+Q:1/4=96
 K: D
 DFED B,2B,2 | A,2A,2 D4 | EEE2 FFF2 | DFED B,2A,2 |
 DFED B,2B,2 | A,2A,2 D4 | dcdA BdAG | FEDC D2z2 :|
