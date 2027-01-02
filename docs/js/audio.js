@@ -14,20 +14,23 @@ A.fx={hit:n=>{const f=SC[n%8];tone(f,{d:.14});tone(f*1.25,{t:.08,d:.24});tone(f*
 // classical tunes and old songs, written out here as notes (all from before 1910, so free to share). n = note and length
 const NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const line=(x,rep=1)=>{const o=[];for(let i=0;i<rep;i++)for(const w of x.replace(/\|/g,' ').trim().split(/\s+/)){const m=/^([A-G.])(#?)(\d?)(?:\/(\d+))?$/.exec(w);o.push(m[1]=='.'?0:440*2**((NN[m[1]]+(m[2]?1:0)+12*m[3]-57)/12));for(let k=1;k<(+m[4]||1);k++)o.push(0)}return o};
-const arp=x=>x.trim().split('|').map(b=>{const n=b.trim().split(' ');return[...n,...n.slice(2)].join(' ')}).map(b=>b+' '+b).join(' ');
-const TW='C5/2 C5/2 G5/2 G5/2 A5/2 A5/2 G5/4 F5/2 F5/2 E5/2 E5/2 D5/2 D5/2 C5/4',TB='C3/4 E3/4 F3/4 E3/4 D3/4 C3/4 G2/4 C3/4';
-const TUNES=[
- {n:'Ah, vous dirai-je, maman',by:'W. A. Mozart',ms:230,m:`${TW} G5/2 G5/2 F5/2 F5/2 E5/2 E5/2 D5/4 G5/2 G5/2 F5/2 F5/2 E5/2 E5/2 D5/4 ${TW}`,b:`${TB} E3/4 D3/4 C3/4 G2/4 E3/4 D3/4 C3/4 G2/4 ${TB}`},
- {n:'Oda a la alegría',by:'L. van Beethoven',ms:230,m:'E5/2 E5/2 F5/2 G5/2 G5/2 F5/2 E5/2 D5/2 C5/2 C5/2 D5/2 E5/2 E5/3 D5 D5/4 E5/2 E5/2 F5/2 G5/2 G5/2 F5/2 E5/2 D5/2 C5/2 C5/2 D5/2 E5/2 D5/3 C5 C5/4',b:'C3/8 G2/8 A2/8 G2/8 C3/8 G2/8 A2/8 G2/4 C3/4'},
- {n:'La primavera',by:'A. Vivaldi',ms:150,m:'C5/2 E5/2 E5/2 E5/2 D5 C5 G5/6 G5 F5 E5/2 E5/2 E5/2 D5 C5 G5/6 G5 F5 E5/2 F5 G5 F5/2 E5/2 D5/4 ./2',b:'./2 C3/8 C3/8 C3/8 C3/8 C3/4 F3/4 G2/4 ./2'},
- {n:'Minueto en sol',by:'C. Petzold',ms:220,m:'D5/2 G4 A4 B4 C5 D5/2 G4/2 G4/2 E5/2 C5 D5 E5 F#5 G5/2 G4/2 G4/2 C5/2 D5 C5 B4 A4 B4/2 C5 B4 A4 G4 A4/2 B4 A4 G4 F#4 G4/6',b:'G2/6 B2/6 C3/6 B2/6 A2/6 G2/6 D3/6 G2/6'},
- {n:'Sinfonía de la sorpresa',by:'J. Haydn',ms:230,m:'C5 . C5 . E5 . E5 . G5 . G5 . E5/4 F5 . F5 . D5 . D5 . B4 . B4 . G4/4 C5 . C5 . E5 . E5 . G5 . G5 . E5/4 C6 . C6 . F#5 . F#5 . G5/8',b:'C3/8 C3/8 D3/8 G2/8 C3/8 C3/8 D3/8 G2/8'},
- {n:'Canon en re',by:'J. Pachelbel',ms:240,m:'F#5/4 E5/4 D5/4 C#5/4 B4/4 A4/4 B4/4 C#5/4 D5/4 C#5/4 B4/4 A4/4 G4/4 F#4/4 G4/4 E4/4',b:'D3/4 A2/4 B2/4 F#2/4 G2/4 D2/4 G2/4 A2/4 D3/4 A2/4 B2/4 F#2/4 G2/4 D2/4 G2/4 A2/4'},
- {n:'Preludio en do',by:'J. S. Bach',ms:210,m:arp('C4 E4 G4 C5 E5|C4 D4 A4 D5 F5|B3 D4 G4 D5 F5|C4 E4 G4 C5 E5|C4 E4 A4 E5 A5|C4 D4 F#4 A4 D5|B3 D4 G4 D5 G5|B3 C4 E4 G4 C5|A3 C4 E4 G4 C5|D3 A3 D4 F#4 C5|G3 B3 D4 G4 B4'),b:'.'},
- {n:'Yankee Doodle',by:'',ms:190,m:'C5/2 C5/2 D5/2 E5/2 C5/2 E5/2 D5/4 C5/2 C5/2 D5/2 E5/2 C5/4 B4/4 C5/2 C5/2 D5/2 E5/2 F5/2 E5/2 D5/2 C5/2 B4/2 G4/2 A4/2 B4/2 C5/4 C5/4',b:'C3/8 G2/8 C3/8 G2/8 C3/8 F3/8 G2/8 C3/8'}];
-// old songs: | splits the bars, bar = its length, pick = the short notes before bar 1, c = one chord a bar for the low notes
-const LOW={C:['C3','G2'],F:['F2','C3'],G:['G2','D3'],A:['A2','E3'],D:['D3','A2'],E:['E3','B2']};
-const song=(n,by,ms,bar,pick,m,c)=>{const k=bar%3?2:3,b=c.trim().split(/\s+/).map(x=>[0,1,1].slice(0,k).map(i=>LOW[x][i]+'/'+bar/k).join(' ')).join(' ');TUNES.push({n,by,ms,bar,pick,m,b:(pick?'./'+pick+' ':'')+b})};
+const arp=x=>x.trim().split('|').map(b=>{const n=b.trim().split(' ');return[...n,...n.slice(2)].join(' ')}).map(b=>b+' '+b).join(' | ');
+const TUNES=[];
+// | splits the bars, bar = its length, pick = the short notes before bar 1, c = the chords, one for each bar (or for each `slot` notes)
+const song=(n,by,ms,bar,pick,m,c,slot)=>TUNES.push({n,by,ms,bar,pick,m,c,slot:slot||bar});
+const tw='C5/2 C5/2 G5/2 G5/2 | A5/2 A5/2 G5/4 | F5/2 F5/2 E5/2 E5/2 | D5/2 D5/2 C5/4',tm='G5/2 G5/2 F5/2 F5/2 | E5/2 E5/2 D5/4';
+song('Ah, vous dirai-je, maman','W. A. Mozart',230,8,0,`${tw} | ${tm} | ${tm} | ${tw}`,'C C F C F C G C C F C G C F C G C C F C F C G C',4);
+const oa='E5/2 E5/2 F5/2 G5/2 | G5/2 F5/2 E5/2 D5/2 | C5/2 C5/2 D5/2 E5/2 |',oe='D5/3 C5 C5/4';
+song('Oda a la alegría','L. van Beethoven',230,8,0,`${oa} E5/3 D5 D5/4 | ${oa} ${oe} | D5/2 D5/2 E5/2 C5/2 | D5/2 E5 F5 E5/2 C5/2 | D5/2 E5 F5 E5/2 D5/2 | C5/2 D5/2 G4/4 | ${oa} ${oe}`,'C C G G C C G G C C G G C C G C G C G C G E D G C C G G C C G C',4);
+const va='E5/2 E5/2 E5/2 D5 C5 G5/6 G5 F5 |',vb='G5/2 F5 E5 F5/2 G5/2 A5/4 G5/2 C5/2 |';
+song('La primavera','A. Vivaldi',150,16,2,`C5/2 | ${va} ${va} E5/2 F5 G5 F5/2 E5/2 D5/6 C5/2 | ${va} ${va} E5/2 F5 G5 F5/2 E5/2 D5/6 C5/2 | ${vb} ${vb} A5/2 G5/2 F5/2 E5/2 D5/6 C5/2 | ${vb} ${vb} A5/2 G5/2 F5/2 E5/2 D5/6 C5/2 | C5/14`,'C C C C C C C C C C G G C C C C C C C C C C G G C C F C C C F C F C G G C C F C C C F C F C G G C C C C',4);
+const ma='D5/2 G4 A4 B4 C5 | D5/2 G4/2 G4/2 | E5/2 C5 D5 E5 F#5 | G5/2 G4/2 G4/2 | C5/2 D5 C5 B4 A4 | B4/2 C5 B4 A4 G4 |';
+song('Minueto en sol','C. Petzold',220,6,0,`${ma} F#4/2 G4 A4 B4 G4 | A4/6 | ${ma} A4/2 B4 A4 G4 F#4 | G4/6 | B5/2 G5 A5 B5 G5 | A5/2 D5 E5 F#5 D5 | G5/2 E5 F#5 G5 D5 | C#5/2 B4 C#5 A4/2 | A4 B4 C#5 D5 E5 F#5 | G5/2 F#5/2 E5/2 | F#5/2 A4/2 C#5/2 | D5/6 | D5/2 G4 F#4 G4/2 | E5/2 G4 F#4 G4/2 | D5/2 C5/2 B4/2 | A4 G4 F#4 G4 A4/2 | D4 E4 F#4 G4 A4 B4 | C5/2 B4/2 A4/2 | B4 D5 G4/2 F#4/2 | G4/6`,'G G C G A G D D G G C G A G D G G D E A D A D D G C G D D D G G');
+song('Sinfonía de la sorpresa','J. Haydn',230,8,0,'C5 . C5 . E5 . E5 . | G5 . G5 . E5/4 | F5 . F5 . D5 . D5 . | B4 . B4 . G4/4 | C5 . C5 . E5 . E5 . | G5 . G5 . E5/4 | C6 . C6 . F#5 . F#5 . | G5/8','C C D G C C D G');
+song('Canon en re','J. Pachelbel',240,8,0,'F#5/4 E5/4 | D5/4 C#5/4 | B4/4 A4/4 | B4/4 C#5/4 | D5/4 C#5/4 | B4/4 A4/4 | G4/4 F#4/4 | G4/4 E4/4 | D4/2 F#4/2 A4/2 G4/2 | F#4/2 D4/2 F#4/2 E4/2 | D4/2 B3/2 D4/2 A4/2 | G4/2 B4/2 A4/2 G4/2 | F#4/2 D4/2 E4/2 C#5/2 | D5/2 F#5/2 A5/2 A4/2 | B4/2 G4/2 A4/2 F#4/2 | D4/2 D5/2 D5/3 C#5 | D5 C#5 D5 D4 C#4 A4 E4 F#4 | D4 D5 C#5 B4 C#5 F#5 A5 B5 | G5 F#5 E5 G5 F#5 E5 D5 C#5 | B4 A4 G4 F#4 E4 G4 F#4 E4','D A B F# G D G A '.repeat(5),4);
+song('Preludio en do','J. S. Bach',210,16,0,arp('C4 E4 G4 C5 E5|C4 D4 A4 D5 F5|B3 D4 G4 D5 F5|C4 E4 G4 C5 E5|C4 E4 A4 E5 A5|C4 D4 F#4 A4 D5|B3 D4 G4 D5 G5|B3 C4 E4 G4 C5|A3 C4 E4 G4 C5|D3 A3 D4 F#4 C5|G3 B3 D4 G4 B4'),'C D G C A D G C A D G');
+song('Yankee Doodle','',190,8,0,'C5/2 C5/2 D5/2 E5/2 | C5/2 E5/2 D5/4 | C5/2 C5/2 D5/2 E5/2 | C5/4 B4/4 | C5/2 C5/2 D5/2 E5/2 | F5/2 E5/2 D5/2 C5/2 | B4/2 G4/2 A4/2 B4/2 | C5/4 C5/4 | A4/3 B4 A4/2 G4/2 | A4/2 B4/2 C5/4 | G4/3 A4 G4/2 F4/2 | E4/4 G4/4 | A4/3 B4 A4/2 G4/2 | A4/2 B4/2 C5/2 A4/2 | G4/2 C5/2 B4/2 D5/2 | C5/4 C5/4','C G C G C F G C F F C C F F G C');
+// old songs
 const bh='G4/3 G4 G4/3 F4 E4/3 G4 C5/3 D5',gl='G4/6 F4/2 E4/3 G4 C5/3 D5 | E5/8',hal='D5/4 D5/4 C5/4 B4/4',sus='E5/2 G5/2 G5/3 A5 | G5/2 E5/2 C5/3 D5 |',mac='C5/2 C5/2 C5/2 G4/2 | A4/2 A4/2 G4/4 | E5/2 E5/2 D5/2 D5/2 |';
 song('Himno de batalla de la República','W. Steffe',120,16,4,`G4/4 | ${bh} | E5/3 E5 E5/3 D5 C5/4 C5/3 B4 | A4/3 A4 A4/3 B4 C5/3 B4 C5/3 A4 | G4/3 A4 G4/3 E4 G4/4 G4/3 G4 | ${bh} | E5/3 E5 E5/3 D5 C5/4 C5/4 | ${hal} | C5/16 | ${gl} C5/8 | A4/6 B4/2 C5/3 B4 C5/3 A4 | G4/8 E4/8 | ${gl} C5/4 C5/4 | ${hal} | C5/12`,'C C F C C A G C C C F C C A G C');
 song('Oh, Susana','S. Foster',130,8,2,`C5 D5 | ${sus} E5/2 E5/2 D5/2 C5/2 | D5/6 C5 D5 | ${sus} E5/2 E5/2 D5/2 D5/2 | C5/6 C5 D5 | ${sus} E5/2 E5/2 D5/2 C5/2 | D5/6 C5 D5 | ${sus} E5/2 E5/2 D5/2 D5/2 | C5/8 | F5/4 F5/4 | A5/2 A5/4 A5/2 | G5/2 G5/2 E5/2 C5/2 | D5/6 C5 D5 | ${sus} E5/2 E5/2 D5/2 D5/2 | C5/6`,'C C C G C C G C C C C G C C G C F F C G C C G C');
@@ -40,11 +43,12 @@ song('María tenía un corderito','L. Mason',210,8,0,'E5/2 D5/2 C5/2 D5/2 | E5/2
 song('El viejo MacDonald','canción de Estados Unidos',190,8,0,`${mac} C5/6 G4/2 | ${mac} C5/6 G4 G4 | C5/2 C5/2 C5/2 G4 G4 | C5/2 C5/2 C5/4 | C5 C5 C5/2 C5 C5 C5/2 | C5 C5 C5 C5 C5/2 C5/2 | ${mac} C5/8`,'C F G C C F G C C C C C C F G C');
 song('El puente de Londres','canción de Inglaterra',210,8,0,'G5/3 A5 G5/2 F5/2 | E5/2 F5/2 G5/4 | D5/2 E5/2 F5/4 | E5/2 F5/2 G5/4 | G5/3 A5 G5/2 F5/2 | E5/2 F5/2 G5/4 | D5/4 G5/4 | E5/2 C5/6','C C G C C C G C');
 song('Llévame al béisbol','A. Von Tilzer',190,6,0,'C5/4 C6/2 | A5/2 G5/2 E5/2 | G5/6 | D5/6 | C5/4 C6/2 | A5/2 G5/2 E5/2 | G5/6 | G5/4 ./2 | A5/2 G#5/2 A5/2 | E5/2 F5/2 G5/2 | A5/4 F5/2 | D5/6 | A5/4 A5/2 | A5/2 B5/2 C6/2 | D6/2 B5/2 A5/2 | G5/6 | C5/4 C6/2 | A5/2 G5/2 E5/2 | G5/6 | D5/4 D5/2 | C5/4 D5/2 | E5/2 F5/2 G5/2 | A5/6 | ./2 A5/2 B5/2 | C6/6 | C6/6 | C6/2 B5/2 A5/2 | G5/2 F#5/2 G5/2 | A5/6 | B5/6 | C6/6 | C6/4 ./2','C C G G C C G G A A D D D D G G C C G G C C F F F F C C D G C C');
-song('Cascabeles','J. Pierpont',190,8,0,'E5/2 E5/2 E5/4 | E5/2 E5/2 E5/4 | E5/2 G5/2 C5/3 D5 | E5/8 | F5/2 F5/2 F5/3 F5 | F5/2 E5/2 E5/2 E5 E5 | E5/2 D5/2 D5/2 E5/2 | D5/4 G5/4 | E5/2 E5/2 E5/4 | E5/2 E5/2 E5/4 | E5/2 G5/2 C5/3 D5 | E5/8 | F5/2 F5/2 F5/3 F5 | F5/2 E5/2 E5/2 E5 E5 | G5/2 G5/2 F5/2 D5/2 | C5/8','C C C C F C D G C C C C F C G C');
+song('Cascabeles','J. Pierpont',190,8,0,'E5/2 E5/2 E5/4 | E5/2 E5/2 E5/4 | E5/2 G5/2 C5/3 D5 | E5/8 | F5/2 F5/2 F5/3 F5 | F5/2 E5/2 E5/2 E5 E5 | E5/2 D5/2 D5/2 E5/2 | D5/4 G5/4 | E5/2 E5/2 E5/4 | E5/2 E5/2 E5/4 | E5/2 G5/2 C5/3 D5 | E5/8 | F5/2 F5/2 F5/3 F5 | F5/2 E5/2 E5/2 E5 E5 | G5/2 G5/2 F5/2 D5/2 | C5/8 | G4/2 E5/2 D5/2 C5/2 | G4/6 G4 G4 | G4/2 E5/2 D5/2 C5/2 | A4/8 | A4/2 F5/2 E5/2 D5/2 | B4/8 | G5/2 G5/2 F5/2 D5/2 | E5/8 | G4/2 E5/2 D5/2 C5/2 | G4/8 | G4/2 E5/2 D5/2 C5/2 | A4/6 A4/2 | A4/2 F5/2 E5/2 D5/2 | G5/2 G5/2 G5/2 G5/2 | A5/2 G5/2 F5/2 D5/2 | C5/4 G5/4','C C C C F C D G C C C C F C G C C C C F F G G C C C C F F G G C');
 song('El cancán','J. Offenbach',170,4,0,'C5/4 | D5 F5 E5 D5 | G5/2 G5/2 | G5 A5 E5 F5 | D5/2 D5/2 | D5 F5 E5 D5 | C5 C6 B5 A5 | G5 F5 E5 D5 | C5/4 | D5 F5 E5 D5 | G5/2 G5/2 | G5 A5 E5 F5 | D5/2 D5/2 | D5 F5 E5 D5 | C5 G5 D5 E5 | C5/2 C5/2','C G C C G G C G C G C C G G G C');
 song('Guillermo Tell','G. Rossini',115,8,0,'G4 G4 G4/2 G4 G4 G4/2 | G4 G4 C5/2 D5/2 E5/2 | G4 G4 G4/2 G4 G4 C5/2 | E5 E5 D5/2 B4/2 G4/2 | G4 G4 G4/2 G4 G4 G4/2 | G4 G4 C5/2 D5/2 E5/2 | C5 E5 G5/3 F5 E5 D5 | C5/2 E5/2 C5/2 ./2','C C C G C C G C');
-song('La cueva del rey de la montaña','E. Grieg',210,8,0,'A4 B4 C5 D5 E5 C5 E5/2 | D#5 B4 D#5/2 D5 A#4 D5/2 | A4 B4 C5 D5 E5 C5 E5 A5 | G5 E5 C5 E5 G5/4 | A4 B4 C5 D5 E5 C5 E5/2 | D#5 B4 D#5/2 D5 A#4 D5/2 | A4 B4 C5 D5 E5 C5 E5 A5 | G5 E5 C5 E5 A4/4','A A A C A A A A');
-song('El Danubio azul','J. Strauss',175,6,2,'C4/2 | C4/2 E4/2 G4/2 | G4/4 G5/2 | G5/4 E5/2 | E5/4 C4/2 | C4/2 E4/2 G4/2 | G4/4 G5/2 | G5/4 F5/2 | F5/4 B3/2 | B3/2 D4/2 A4/2 | A4/4 A5/2 | A5/4 F5/2 | F5/4 B3/2 | B3/2 D4/2 A4/2 | A4/4 A5/2 | A5/4 E5/2 | E5/4','C C C C C C G G G G G G G G C C');
+const hk='A4 B4 C5 D5 E5 C5 E5/2 | D#5 B4 D#5/2 D5 A#4 D5/2 | A4 B4 C5 D5 E5 C5 E5 A5 | G5 E5 C5 E5',hm='E5 F#5 G#5 A5 B5 G#5 B5/2 | C6 G#5 C6/2 B5 G#5 B5/2 |';
+song('La cueva del rey de la montaña','E. Grieg',210,8,0,`${hk} G5/4 | ${hk} A4/4 | ${hm} ${hm} ${hm} ${hm} ${hk} G5/4 | ${hk} A4/4`,'A A A C A A A A E E E E E E E E A A A C A A A A');
+song('El Danubio azul','J. Strauss',175,6,2,'C4/2 | C4/2 E4/2 G4/2 | G4/4 G5/2 | G5/4 E5/2 | E5/4 C4/2 | C4/2 E4/2 G4/2 | G4/4 G5/2 | G5/4 F5/2 | F5/4 B3/2 | B3/2 D4/2 A4/2 | A4/4 A5/2 | A5/4 F5/2 | F5/4 B3/2 | B3/2 D4/2 A4/2 | A4/4 A5/2 | A5/4 E5/2 | E5/4 C4/2 | C4/2 E4/2 G4/2 | C5/4 C6/2 | C6/4 G5/2 | G5/4 C4/2 | C4/2 E4/2 G4/2 | C5/4 C6/2 | C6/4 A5/2 | A5/4 D4/2 | D4/2 F4/2 A4/2 | A4/6 | ./2 F#4/2 G4/2 | E5/6 | ./2 C5/2 E4/2 | E4/4 D4/2 | A4/4 G4/2 | C4/4','C C C C C C G G G G G G G G C C C C C C C C F F D D G C C G G C');
 song('Canción de cuna','J. Brahms',290,6,2,'E5 E5 | G5/4 E5 E5 | G5/4 E5 G5 | C6/2 B5/3 A5 | A5/2 G5/2 D5 E5 | F5/2 D5/2 D5 E5 | F5/4 D5 F5 | B5 A5 G5/2 B5/2 | C6/4 C5 C5 | C6/4 A5 F5 | G5/4 E5 C5 | F5/2 G5/2 A5/2 | G5/4 C5 C5 | C6/4 A5 F5 | G5/4 E5 C5 | F5/2 E5/2 D5/2 | C5/4','C C C C G G G C F C F C F C G C');
 song('¡Pum! salta la comadreja','canción de Inglaterra',170,6,1,'G4 | C5/2 C5 D5/2 D5 | E5 G5 E5 C5/2 G4 | C5/2 C5 D5/2 D5 | E5/3 C5/2 G4 | C5/2 C5 D5/2 D5 | E5 G5 E5 C5/3 | A5/3 D5/2 F5 | E5/3 C5/2','C C C C C C G C');
 song('Noche de paz','F. X. Gruber',260,6,0,'G5/3 A5 G5/2 | E5/6 | G5/3 A5 G5/2 | E5/6 | D6/4 D6/2 | B5/6 | C6/4 C6/2 | G5/6 | A5/4 A5/2 | C6/3 B5 A5/2 | G5/3 A5 G5/2 | E5/6 | A5/4 A5/2 | C6/3 B5 A5/2 | G5/3 A5 G5/2 | E5/6 | D6/4 D6/2 | F6/3 D6 B5/2 | C6/6 | E6/6 | C6/2 G5/2 E5/2 | G5/3 F5 D5/2 | C5/6 | ./6','C C C C G G C C F F C C F F C C G G C C C G C C');
@@ -60,8 +64,9 @@ song('La cucaracha','canción de México',185,8,4,'./1 C4 C4 C4 | F4/3 A4/2 C4 C
 song('Arroz con leche','canción de España',200,6,1,'C4 | F4/3 A4 F4/2 | F4 C4 F4/2 F4 A4 | G4/5 A4 | A#4 A4 G4 F4 E4/2 | E4 C4 D4/2 E4 E4 | F4/5 C4 | F4/3 A4 F4/2 | F4 C4 F4/2 F4 A4 | G4/5 A4 | A#4 A4 G4 F4 E4/2 | E4 C4 D4/2 E4 E4 | F4/5','F F C C C F F F C C C F');
 const ek='G4 F#4 F#4/3 A4 C5 F#4 |';
 song('Pequeña serenata nocturna','W. A. Mozart',210,8,0,`G4/3 D4 G4/3 D4 | G4 D4 G4 B4 D5/4 | C5/3 A4 C5/3 A4 | C5 A4 F#4 A4 D4/4 | G4/2 G4/3 B4 A4 G4 | ${ek} A4 G4 G4/3 B4 A4 G4 | ${ek} G4/2 D5/2 G4/2 ./2`,'G G D D G D G D G');
-const sp='./2 G5 E5 G5/2 F#5/2 | D#5/2 E5/2 D5 D5 D5/2 | C#5 C#5 C#5/2 C5 C5 C5/2 | B4 E5 C5 E5 B4/2 ./2';
-song('Danza del hada de azúcar','P. I. Chaikovski',190,8,0,sp+' | '+sp.replace(/5/g,'4').replace(/B4/g,'B3'),'E E A E E E A E');
+// the whole first part: four bars of soft plucking, then the four phrases
+const sp='./2 G5 E5 G5/2 F#5/2 | D#5/2 E5/2 D5 D5 D5/2 | C#5 C#5 C#5/2 C5 C5 C5/2 | B4 E5 C5 E5 B4/2 ./2 |';
+song('Danza del hada de azúcar','P. I. Chaikovski',190,8,0,`./8 | ./8 | ./8 | ./8 | ${sp} ./2 G4 E4 G4/2 F#4/2 | C5/2 B4/2 G5 G5 G5/2 | F#5 F#5 F#5/2 E5 E5 E5/2 | D#5 F#5 E5 F#5 D#5/2 ./2 | ${sp} ./2 E5 C#5 E5/2 D#5/2 | ./2 D5 B4 D5/2 C#5/2 | ./2 C5 A4 C5/2 B4/2 | B4 D#5 F#5 B5 E5/2 ./2`,'E E E E E E E E E E E E A A E E E E E E B E B B E E E E A A E E A B G A A E B E',4);
 song('Ave María','F. Schubert',230,16,0,'C5/6 B4 C5 E5/7 D5 | C5/8 D5/4 C5 B4 A4 B4 | C5/6 E5/2 E5/3 D5 B4 A4 E5 F#5 | E5/4 D#5/3 B4 D5/3 C5 D5 F5 D5 B4 | C5/6 E5 D5 D5/3 B4 C#5 E5 G5 C#5 | D5/4 A4 B4 C5 A4 G4/6 G4/2 | D5/3 D5 D5 C#5 D5 E5 D5 E5 C5/4 C5/2 | D5/3 D5 D5 C#5 F5 D5 C5/6 C5/2 | D5/3 D5 E5 E5 E5 E5 F5/2 F5/5 A4 | D5/3 D5 C5 B4 D#5 C5 D5/8 | C5/6 B4 C5 E5/7 D5 | C5/12 ./4','C C A E A G G G D G C C');
 const ci='A4 B4 G4 | C5/2 C5 |';
 song('Cielito lindo','Q. Mendoza',270,3,2,`C5 C5 | ${ci} ${ci} A4 B4 G4 | F4/3 | D4/3 | ./1 B4 B4 | B4 A4 G4 | F4/2 F4 | D4 E4 F4 | G4/2 G4 | G4 F4 E4 | D4/3 | C4/3 | ./3 | E5/3 | D5/2 C5 | A4/3 | A4/3 | D5 D5 C5 | E5/3 | C5/3 | ./3 | G4 A4 G4 | A4 A4 F4 | F5/2 F5 | D5 B4 G4 | A4/2 A4 | G4 F4 E4 | D4/3 | C4`,'C C C C C G G G G G G G C G C C C C F F G C C C C F G G F C G C');
@@ -71,14 +76,40 @@ const ca='A3 C4 F4 A4 C4 F4 A4 C5 | A4/2 A4/2 A4/2 A4 C5 | A4/2 A4 C5 A4/2 A4 C5
 song('Polka del clarinete','polka de Polonia',135,8,2,`C4 B3 | ${ca} E5/2 D5 A#4 E5/2 D5 A#4 | D5 C5 A4 F4 C4/2 C4 B3 | ${ca} C5/2 E5 D5 C5 A#4 A4 G4 | F4/2 F4/2 F4/4 | ${cb} C5 E5 E5 D5 C5 B4 A4 G4 | ${cb} C5/2 C5/2 C5/2`,'F F F C C C C F F F F C C C C F C C G C C C G C');
 // each tune as one pitch a beat, and how long that note rings
 const ring=l=>l.map((f,i)=>{let k=1;while(f&&i+k<l.length&&!l[i+k])k++;return k});
-TUNES.forEach(t=>{t.M=line(t.m);t.B=line(t.b).slice(0,t.M.length);t.R=ring(t.M)});A.TUNES=TUNES;
+const P=f=>Math.round(69+12*Math.log2(f/440)),Hz=m=>440*2**((m-69)/12),PC=c=>(NN[c[0]]+(c[1]=='#'?1:0))%12;
+// the band behind each tune. soft = no drum, round = the second voice sings the same tune a little later, six = two big beats in a bar of six, hab = habanera
+const SOFT=[3,5,6,11,24,26,34,35],ROUND={10:16,14:12},SIX=[14,25,32];
+TUNES.forEach((t,i)=>{const M=t.M=line(t.m),N=M.length;t.R=ring(M);t.soft=SOFT.includes(i);t.round=ROUND[i]||0;t.six=SIX.includes(i);t.hab=t.n=='La paloma';t.solo=i==6;const all=new Set(M.filter(Boolean).map(f=>P(f)%12));
+ // a chord is its root, its fifth and, only when the tune shows which one fits, its third
+ t.H=t.c.trim().split(/\s+/).map((c,k)=>{const r=PC(c),x=Math.max(0,t.pick+k*t.slot),s=new Set(M.slice(x,x+t.slot).filter(Boolean).map(f=>P(f)%12)),has=(z,n)=>z.has((r+n)%12),th=z=>has(z,4)&&!has(z,3)?4:has(z,3)&&!has(z,4)?3:0;return{r,t:i==22?0:th(s)||(has(s,3)?0:th(all))}});
+ t.at=x=>t.H[Math.max(0,Math.floor((x-t.pick)/t.slot))%t.H.length]});
+A.TUNES=TUNES;
 // the song of each level: one that fits its picture. Then the songs for each land's big job, bonus and photo
 const BY={girl:[0,17,34,3,29,2,31,5,24,11,9,32,23,10,4,21,15,6,20,39,38,37,14,30,1,25,19,16,18,22,35,26,33,12,7,28,13,8,27,36],boy:[22,17,21,14,8,20,23,37,25,0,36,10,12,28,31,1,39,9,33,6,38,7,30,18,15,26,4,34,32,16,29,5,13,35,3,2,11,24,27,19],job:[0,3,4,2,6,5,1,7],bonus:[10,17,9,15,26,14,24,12],pic:[16,3,20,0,11,19,13,8]};
 A.BY=BY;A.pickTune=(level,mode,stop,land)=>stop?BY[stop][land]:level<0?Math.floor(Math.random()*TUNES.length):BY[mode=='boy'?'boy':'girl'][level%40];
-let beat=0,solo=null;A.tune=0;A.playing=()=>false;const tick=()=>{let t=TUNES[A.tune%TUNES.length],g=.026;if(solo){t=solo;g=.09;if(beat>=t.M.length){solo=null;beat=0}}else if(!A.music||document.hidden||!A.playing()){setTimeout(tick,225);return}
- const f=t.M[beat%t.M.length],b=t.B[beat%t.M.length%t.B.length];if(f)tone(f,{d:Math.min(1.3,Math.max(.3,t.R[beat%t.M.length]*t.ms/1000*1.05)),ty:'triangle',g});if(b)tone(b,{d:.6,ty:'sine',g:g*1.5});beat++;setTimeout(tick,t.ms)};tick();
+// each time through sounds different: 0 the tune, 1 with a second voice and a drum, 2 low and calm in a new key, 3 everyone together.
+// then all four again, one step higher
+const near=(pc,lo)=>lo+((pc-lo)%12+12)%12;
+const notes=A.notes=(t,beat)=>{const N=t.M.length,x=beat%N,v=Math.floor(beat/N)%4,o=[],f=t.M[x],up=(v==2?-7:0)+(Math.floor(beat/N/4)%2?2:0),h=t.at(x),y=((x-t.pick)%t.bar+t.bar)%t.bar,B=t.bar,len=(t.R[x]||1)*t.ms/1000,add=(m,d,g,ty,k)=>o.push({m:m+up,d,g,ty,k});
+ if(f){const m=P(f);add(m,Math.min(1.5,Math.max(.3,len*1.05)),v==2?1.7:1.6,v==2?'sine':'triangle','tune');if(v==3&&m<86)add(m+12,Math.min(.5,len),.22,'sine','bell');
+  if((v==1||v==3)&&!t.round&&len>.24&&!t.solo){const c=[h.r,(h.r+7)%12,...(h.t?[(h.r+h.t)%12]:[])];for(let k=3;k<10;k++)if(c.includes((m-k+120)%12)){add(m-k,Math.min(1.2,len),.6,'triangle','second');break}}}
+ if(t.round&&v%2){const z=t.M[(x-t.round+N)%N];if(z&&(x>=t.round||v==3))add(P(z)-12,Math.min(1,(t.R[(x-t.round+N)%N])*t.ms/1000),.7,'triangle','second')}
+ if(x<t.pick)return o;
+ if(t.solo){if(y==0)add(near(h.r,36),2.4,1.1,'sine','bass');return o}
+ const tri=B%3==0&&!t.six,half=t.hab?[0,3,4,6]:tri?[0]:B==3?[0]:[0,B/2],q=B==3?1:2,pah=tri?[B/3,B*2/3]:t.six?[2,3+2]:t.hab?[2,6]:[B/4,B*3/4],root=near(h.r,38);
+ if(half.includes(y))add(y&&!t.hab&&t.slot==B||t.hab&&y==4?near((h.r+7)%12,36):root,.6,.9,'sine','bass');
+ const c=[h.r,...(h.t?[(h.r+h.t)%12]:[]),(h.r+7)%12].map(z=>near(z,55)).sort((a,b)=>a-b);
+ if(t.soft||v==2){const e=Math.max(1,B/(B%3?4:3)/2);if(y%e==0){const k=Math.round(y/e);add(c[[0,1,2,1][k%4]%c.length],.7,.24,'sine','chord')}}
+ else if(pah.includes(y))c.forEach(m=>add(m,.16,.24,'triangle','chord'));
+ if(v%2&&!t.soft){if(half.includes(y))o.push({drum:1,g:.9});if(pah.includes(y))o.push({drum:2,g:.34})}
+ return o};
+// the drum: a soft thump and a shaker
+let hiss;const drum=(k,g)=>{if(A.quiet)return;const a=au();if(!a)return;if(k==1)return tone(110,{to:48,d:.13,ty:'sine',g});if(!hiss){hiss=a.createBuffer(1,a.sampleRate*.06,a.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2}
+ const s=a.createBufferSource(),v=a.createGain(),q=a.createBiquadFilter();s.buffer=hiss;q.type='highpass';q.frequency.value=5000;v.gain.value=g;s.connect(q).connect(v).connect(a.destination);s.start()};
+let beat=0,solo=null,was=-1;A.tune=0;A.playing=()=>false;const tick=()=>{let t=TUNES[A.tune%TUNES.length],g=.026;if(solo){t=solo;g=.07;if(beat>=t.M.length*4){solo=null;beat=0}}else if(!A.music||document.hidden||!A.playing()){setTimeout(tick,225);return}
+ for(const n of notes(t,beat))n.drum?drum(n.drum,g*n.g):tone(Hz(n.m),{d:n.d,ty:n.ty,g:g*n.g});beat++;setTimeout(tick,t.ms)};tick();
+// a new game with the same song goes on to its next part, so the start isn't heard again and again
+A.restart=()=>{if(solo)return;const N=TUNES[A.tune%TUNES.length].M.length;beat=was==A.tune&&beat?Math.ceil(beat/N)*N:0;was=A.tune};
 // play one tune on its own, in the museum
-// a new game starts its song at the first note
-A.restart=()=>{if(!solo)beat=0};
 A.solo=i=>{A.wake();beat=0;solo=i==null?null:TUNES[i]};
 })();

@@ -13,5 +13,5 @@ F.open=async()=>{const[h]=await showOpenFilePicker({types});if(await h.requestPe
 F.forget=async()=>{F.h=null;F.on=false;F.name='';await store('readwrite',s=>s.delete('h')).catch(()=>{})};
 F.read=async()=>{const t=await(await F.h.getFile()).text();if(!t.trim())return null;const o=JSON.parse(t);if(!o||!Array.isArray(o.players))throw new Error('not a save file');return o};
 // one write at a time, and only the newest waiting
-let busy=null,wait=null;F.write=t=>{if(!F.on)return Promise.resolve(false);wait=t;return busy=busy||(async()=>{try{while(wait!=null){const x=wait;wait=null;const w=await F.h.createWritable();await w.write(x);await w.close()}return true}catch(e){F.on=false;return false}finally{busy=null}})()};
+let busy=null,wait=null;F.write=t=>{if(!F.on)return Promise.resolve(false);wait=t;return busy=busy||(async()=>{try{while(wait!=null){const x=wait;wait=null;const w=await F.h.createWritable();await w.write(x);await w.close();F.at=Date.now()}return true}catch(e){F.on=false;return false}finally{busy=null}})()};
 })();
