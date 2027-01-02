@@ -21,11 +21,11 @@ const LEVELS = [
  {t: '1 2 3', n: '123'}, {t: '4 5 6', n: '456'}, {t: '7 8 9 0', n: '7890'}, {t: 'Counting', w: ['3 cats', '2 dogs', '5 ducks', '4 pigs', '10 bees', '7 fish', '6 frogs']},
  {t: 'Big letters', caps: 1, w: ['Mom', 'Dad', 'Sam', 'Ana', 'Max', 'Lily', 'Ben', 'Zoe']},
  {t: 'Sentences', s: ['I see a cat.', 'We can go.', 'My dog is big.', 'I like red.', 'The sun is up.']},
- {t: 'More sentences', s: ['The frog can hop.', 'I see 3 ducks.', 'We like to play.', 'Be kind to all.', 'My hat is blue.']},
- {t: 'Wise sayings', s: ['Slow and steady wins the race.', 'Look before you leap.', 'Many hands make light work.', 'Where there is a will there is a way.']},
- {t: 'A story', ord: 1, s: ['Max has a dog.', 'The dog can run fast.', 'It ran to the big tree.', 'Max ran too.', 'They had fun.']},
+ {t: 'More sentences', s: ['The river is cold.', 'The boats go at night.', 'We will not give up.', 'He got them warm coats.', 'The 13 stars shine.']},
+ {t: 'Honest words', s: ['He reads by the fire.', 'He can split a log in two.', 'Be honest and be kind.', 'All people must be free.']},
+ {t: 'A story', ord: 1, s: ['The track is very long.', 'Men come from far away.', 'Tap tap go the hammers.', 'The last spike is gold.', 'Now the trains can meet.']},
  {t: 'All keys speed', w: 'jump quick zebra vest wax yes 8 9 cozy big'.split(' '), s: ['The quick fox can jump over 2 logs.', 'We had pizza at 6 and cake at 7.']},
- {t: 'Short paragraphs', n: ',', s: ['The sun is up, and I am glad. We can go out to play.', 'I have a dog, a cat, and a fish. They are my friends.']},
+ {t: 'Short paragraphs', n: ',', s: ['John has a hammer, a very big one. He hits the rock all day.', 'The machine is fast, but John does not stop. John wins.']},
  {t: 'The Tortoise and the Hare', ord: 1, s: ['The hare can run fast. The tortoise is slow, but he does not stop. The hare takes a nap. The tortoise wins the race.']},
  {t: 'The Crow and the Pitcher', ord: 1, s: ['The crow is thirsty. The water is too low. The crow drops in stones, one by one. The water comes up, and he has a drink.']},
  {t: 'Great works', s: ['The Lord is my shepherd; I shall not want.', 'Twinkle, twinkle, little star, how I wonder what you are.', 'To thine own self be true.', 'In the beginning God created the heaven and the earth.']},
@@ -33,8 +33,8 @@ const LEVELS = [
  {t: 'The big party', ord: 1, last: 1, s: ['All the letters are home. The whole town has a party. The friends sing, the bell rings, and we all dance.']}];
 // Spanish words. No accents and no n with a tilde, so a US keyboard can type all of them
 const ESW = {6: 'sal sala gas ala hada falda gafas salsa alas', 12: 'oso gato pato pera rosa queso flor perro jugo helado', 18: 'sol mar pan uva luz pez tren nube', 19: 'vaca mono zorro abeja cebra conejo caballo gallina', 20: 'gato pato luna cuna rana lana foca boca queso hueso', 21: 'rojo azul verde rosado negro blanco gris naranja morado amarillo', 22: 'el la yo mi un una es con los muy', 23: 'un gato|mi perro|la luna|el sol|yo veo|una flor', 27: '3 gatos|2 perros|5 patos|4 osos|10 abejas|7 peces|6 ranas', 28: 'Ana Luis Mateo Sara Leo Luz Diego Rosa', 33: 'kiwi taxi yate zapato queso jugo 8 9 web grande'};
-const ESS = {29: 'Yo veo un gato.|Me gusta el pan.|Mi perro es grande.|El sol sale.|Vamos a jugar.', 30: 'La rana salta.|Yo veo 3 patos.|Todos somos amigos.|La luna brilla.|Mi casa es azul.', 31: 'Poco a poco se va lejos.|Querer es poder.|Manos a la obra.|Grano a grano llena la gallina el buche.', 32: 'Leo tiene un perro.|El perro corre mucho.|Corre hasta el lago.|Leo corre con su perro.|Los dos son felices.', 33: 'El zorro come 2 kiwis en el taxi.|Hay pizza a las 6 y pastel a las 7.',
- 34: 'Hoy hace sol. Vamos al parque, todos juntos.|Tengo un perro, un gato y un pez. Son mis amigos.', 35: 'La liebre corre mucho. La tortuga va despacio, pero no para. La liebre se duerme. La tortuga llega primero.', 36: 'El cuervo tiene sed. Hay poca agua en la jarra. El cuervo echa piedras, una por una. El agua sube y el cuervo bebe.', 37: 'Cultivo una rosa blanca.', 39: 'Todas las letras ya viven en casa. Hoy hay una gran fiesta. Cantan los amigos, suena la campana y todos bailan.'};
+const ESS = {29: 'Yo veo un gato.|Me gusta el pan.|Mi perro es grande.|El sol sale.|Vamos a jugar.', 30: 'Hace mucho viento.|Los barcos cruzan de noche.|Nadie se rinde.|Todos cuidan a todos.|Las 13 estrellas brillan.', 31: 'Lee junto al fuego.|Parte los troncos en dos.|Siempre dice la verdad.|Todos deben ser libres.', 32: 'El camino es muy largo.|Todos ponen los rieles.|Los martillos suenan.|Falta un clavo de oro.|Los trenes ya se ven.', 33: 'El zorro come 2 kiwis en el taxi.|Hay pizza a las 6 y pastel a las 7.',
+ 34: 'John tiene un martillo, muy grande. Golpea la roca sin parar.|El taladro es veloz, pero John no se rinde. John gana.', 35: 'La liebre corre mucho. La tortuga va despacio, pero no para. La liebre se duerme. La tortuga llega primero.', 36: 'El cuervo tiene sed. Hay poca agua en la jarra. El cuervo echa piedras, una por una. El agua sube y el cuervo bebe.', 37: 'Cultivo una rosa blanca.', 39: 'Todas las letras ya viven en casa. Hoy hay una gran fiesta. Cantan los amigos, suena la campana y todos bailan.'};
 const ESPIC = {sal: '🧂', sala: '🛋️', ala: '🪽', hada: '🧚', falda: '👗', gafas: '👓', salsa: '🫙', alas: '🕊️', gas: '⛽', oso: '🐻', gato: '🐱', pato: '🦆', pera: '🍐', rosa: '🌹', queso: '🧀', flor: '🌸', perro: '🐶', jugo: '🧃', helado: '🍦', sol: '☀️', mar: '🌊', pan: '🍞', uva: '🍇', luz: '💡', pez: '🐠', tren: '🚂', nube: '☁️', vaca: '🐮', mono: '🐵', zorro: '🦊', abeja: '🐝', cebra: '🦓', conejo: '🐰', caballo: '🐴', gallina: '🐔', luna: '🌙', cuna: '🛏️', rana: '🐸', lana: '🧶', foca: '🦭', boca: '👄', hueso: '🦴', rojo: '🔴', azul: '🔵', verde: '🟢', rosado: '🩷', negro: '⚫', blanco: '⚪', gris: '🩶', naranja: '🟠', morado: '🟣', amarillo: '🟡', kiwi: '🥝', taxi: '🚕', yate: '🛥️', zapato: '👞', web: '🕸️',
  piedra: '🪨', honda: '🪃', oveja: '🐑', valle: '🏞️', fuerte: '💪', grande: '🐘', salto: '🤸', madera: '🪵', rueda: '🛞', puerta: '🚪', torre: '🗼', soldado: '💂', muro: '🧱', nieve: '❄️', cielo: '🌤️', manto: '🧥', amor: '❤️', stone: '🪨', sling: '🪃', sheep: '🐑', valley: '🏞️', brave: '💪', big: '🐘', little: '🐭', jump: '🤸', wood: '🪵', wheel: '🛞', gate: '🚪', tower: '🗼', soldier: '💂', wall: '🧱', rose: '🌹', snow: '❄️', hill: '⛰️', flower: '🌸', cloak: '🧥', light: '💡', love: '❤️'};
 Object.assign(PIC, ESPIC);
@@ -122,6 +122,16 @@ function buildFree(g, top, hard, r) {
 function buildTricky(hard, top, r) { r = r || Math.random; const known = learned(top); const a = []; for (let i = 0; i < 5; i++) { const h = hard[i % hard.length]; a.push(h.repeat(3) + pick([...known].filter(isLetterish), r) + h); } return {g: 'row', level: -2, step: 0, d: 0, name: 'Tricky keys', pool: uniq(known), prompts: [...a, ...chunk(keyList(10, hard, known, [], r, .7), 5)], glow: 0}; }
 // the stops that end a land: the big job, a bonus and the hidden photo. Y = the story, x = language
 const STOPS = ['job', 'bonus', 'pic'];
+// Time Doors: 13 history games between the levels and the big job. A door keeps its number for good, so its stars stay safe. DL = the land of each door
+const DL = [0, 1, 2, 3, 4, 5, 5, 5, 6, 6, 6, 7, 7], doorsIn = k => DL.flatMap((l, n) => l === k ? ['door' + n] : []), stopsIn = k => [...doorsIn(k), ...STOPS];
+// one door is a few short scenes in a row. scenes = [{w: [Spanish words, English words]}]; the early lands use letters
+function buildDoor(n, scenes, x, r) { r = r || Math.random; const k = DL[n], known = learned(k * 5 + 4), sh = scenes.length, xi = x === 'es' ? 0 : 1;
+  return scenes.map(c => { const b = {level: -3, step: 0, land: k, stop: 'door', pool: known, d: 1, glow: 1800, name: 'door'}; return c.w ? {...b, g: 'word', prompts: c.w[xi].split(' ')} : {...b, g: 'row', prompts: chunk(keyList(sh > 3 ? 20 : sh > 2 ? 25 : sh > 1 ? 30 : 50, known, '', [], r, 1), 5)}; }); }
+// cut sentences into short rows, a few words each. of = the whole sentence of each row and where the row starts
+function rowsOf(list, max) { const rows = [], of = [], words = list.flatMap((s, j) => { const out = []; let at = 0, cur = ''; const push = () => { if (cur) { out.push(cur); rows.push(cur); of.push({s, at, j}); at += cur.length; cur = ''; } };
+    for (const w of s.split(/(?<= )/)) { if (cur && (cur + w).length > max + 1) push(); cur += w; while (cur.length > max + 2) { const rest = cur.slice(max); cur = cur.slice(0, max); push(); cur = rest; } } push(); return out; }); return {rows, of, n: words.length}; }
+// share the rows of one game between a few scenes
+function share(b, n) { const k = b.tokens ? 'tokens' : 'prompts', a = b[k], m = Math.ceil(a.length / n); return Array.from({length: n}, (_, j) => ({...b, [k]: a.slice(j * m, j * m + m)})).filter(x => x[k].length); }
 function buildStop(Y, k, kind, x, r) { r = r || Math.random; const L = Y.LANDS[k], J = L[kind], known = learned(L.to - 1), xi = x === 'es' ? 0 : 1, abc = known.replace(/[^a-z]/g, '');
   const b = {level: -3, step: 0, land: k, stop: kind, pool: known, d: 1, glow: 1800, name: kind, goal: J.goal}, text = J.w || J.s;
   const quiz = (n, f) => ({...b, g: 'listen', quiz: 1, t: 15000, glow: 7000, rounds: Array.from({length: n}, f)}), ltr = n => shuffle(abc, r).slice(0, n);
@@ -158,8 +168,8 @@ function cleanPlayer(o, i) {
   for (const [k, v] of Object.entries(o.free || {})) if (FREE.includes(k)) p.free[k] = num(v, 0, 100);
   for (const [k, v] of Object.entries(o.keys || {})) if (k.length === 1 && FINGER[k] != null && Array.isArray(v)) p.keys[k] = [num(v[0], 0, 1e6), num(v[1], 0, 1e6)];
   for (const b of BADGES) if (o.badges && o.badges[b.id]) p.badges[b.id] = num(o.badges[b.id], 1, 1e14);
-  p.hist = (Array.isArray(o.hist) ? o.hist : []).slice(0, 200).map(h => ({t: num(h.t, 0, 1e14), l: Math.max(-3, Math.min(LEVELS.length - 1, Math.floor(+h.l) || 0)), s: num(h.s, 0, 9), g: /^[a-z]+\d?$/.test(h.g) ? h.g : 'row', p: num(h.p, 0, 100), st: num(h.st, 0, 3), pts: num(h.pts, 0, 1e7), sec: num(h.sec, 0, 1e5), ...(h.w ? {w: num(h.w, 1, 400), a: num(h.a, 0, 100)} : {})}));
-  p.days = (Array.isArray(o.days) ? o.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-60); p.seen = (Array.isArray(o.seen) ? o.seen : []).filter(x => /^[a-z0-9]{2,12}$/.test(x)).slice(0, 60); for (const [k, v] of Object.entries(o.stops || {})) if (/^(job|bonus|pic)[0-7]$/.test(k)) p.stops[k] = num(v, 0, 100);
+  p.hist = (Array.isArray(o.hist) ? o.hist : []).slice(0, 200).map(h => ({t: num(h.t, 0, 1e14), l: Math.max(-3, Math.min(LEVELS.length - 1, Math.floor(+h.l) || 0)), s: num(h.s, 0, 9), g: /^[a-z]+\d{0,2}$/.test(h.g) ? h.g : 'row', p: num(h.p, 0, 100), st: num(h.st, 0, 3), pts: num(h.pts, 0, 1e7), sec: num(h.sec, 0, 1e5), ...(h.w ? {w: num(h.w, 1, 400), a: num(h.a, 0, 100)} : {})}));
+  p.days = (Array.isArray(o.days) ? o.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-60); p.seen = (Array.isArray(o.seen) ? o.seen : []).filter(x => /^[a-z0-9]{2,12}$/.test(x)).slice(0, 60); for (const [k, v] of Object.entries(o.stops || {})) if (/^((job|bonus|pic)[0-7]|door(\d|1[0-2]))$/.test(k)) p.stops[k] = num(v, 0, 100);
   // a save from before the lands: lands already finished count as done
   if (!o.stops) for (let k = 0; k < 8; k++) if (part(p, k * 5, k * 5 + 5)) p.stops['job' + k] = PASS;
   return p;
@@ -179,10 +189,15 @@ function levelInfo(p, i) {
 // a new land opens when the last big job is done. Levels already played stay open
 const landDone = (p, k) => p.stops['job' + k] >= PASS;
 const levelOpen = (p, i, all) => all || i === 0 || levelInfo(p, i).count > 0 || levelInfo(p, i - 1).done && (i % 5 !== 0 || landDone(p, i / 5 - 1));
-const stopOpen = (p, k, kind, all) => all || (kind === 'job' ? part(p, k * 5, k * 5 + 5) : landDone(p, k));
+const stopOpen = (p, k, kind, all) => all || (kind === 'job' || /^door/.test(kind) ? part(p, k * 5, k * 5 + 5) || landDone(p, k) : landDone(p, k));
 const stepOpen = (p, i, s, all) => all || s === 0 || levelInfo(p, i).passed.slice(0, s).every(Boolean);
 const topDone = p => { let t = -1; for (let i = 0; i < LEVELS.length && levelInfo(p, i).done; i++) t = i; return t; };
 const totalStars = p => LEVELS.reduce((a, _, i) => a + levelInfo(p, i).stars, 0);
+// every star won anywhere: levels, stops and doors. This fills the star jar
+const allStars = p => totalStars(p) + Object.values(p.stops).reduce((a, v) => a + stars(v), 0), MAXSTARS = 3 * (LEVELS.length + 24 + DL.length);
+// the next thing to do. It starts at the furthest land the child has played in, so new doors in old lands never pull anyone back
+function nextUp(p) { let k = 7; while (k > 0 && !(LEVELS.slice(k * 5, k * 5 + 5).some((_, j) => levelInfo(p, k * 5 + j).count) || stopsIn(k).some(q => p.stops[/\d/.test(q) ? q : q + k] != null))) k--;
+  for (; k < 8; k++) { for (let i = k * 5; i < k * 5 + 5; i++) if (!levelInfo(p, i).done) return {l: i}; for (const q of stopsIn(k)) if (!(p.stops[/\d/.test(q) ? q : q + k] >= PASS)) return {k, q}; } return {l: LEVELS.length - 1}; }
 // keys missed most: at least 5 tries and 15% or more wrong
 const tricky = (p, max) => Object.entries(p.keys).filter(([k, [h, m]]) => k !== ' ' && h + m >= 5 && m / (h + m) >= .15).sort((a, b) => b[1][1] / (b[1][0] + b[1][1]) - a[1][1] / (a[1][0] + a[1][1])).slice(0, max || 4).map(x => x[0]);
 const dayOf = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -210,6 +225,6 @@ function record(p, a) {
   return {p: pc, stars: st, pass: st > 0, badges, levelDone: !!now && now.done && !was, level: now || null, stopDone: firstTime, better: !!now && now.pct > before};
 }
 setLang('es');
-const api = {chunk, choose, played, ESW, ESS, BY, STOPS, setLang, landDone, stopOpen, PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, buildStop, wpm, accuracy, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
+const api = {chunk, choose, played, ESW, ESS, BY, STOPS, DL, doorsIn, stopsIn, buildDoor, rowsOf, share, allStars, MAXSTARS, nextUp, setLang, landDone, stopOpen, PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, buildStop, wpm, accuracy, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KQ = api;
 })(typeof window === 'undefined' ? globalThis : window);

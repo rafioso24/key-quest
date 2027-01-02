@@ -8,7 +8,7 @@ const G=window.KQG={ms:1};let XG=null,hold=[];let st,B,TM,R,live=[],left=[],play
 // where the middle of the letter sits on each picture, in percent of its box
 const MID={princess:45,cave:45,dragon:55,dino:55,knight:47,flamingo:48,mermaid:48,unicorn:53,icecream:68,fight:54,ring:58,jewel:58,balloon:47.5,treehouse:54,vet:48,pop:55,bunny:40,fire:62,trash:55,farm:55,camp:47,safari:60,saints:53.5,guad:53.5,lucy:57,george:47},MIX={icecream:46.7,bone:50,brick:45,tea:47.5,pop:46.5};
 const img=(c,cls)=>`<div class="${cls}" style="--y:${MID[TM.item]||51}%;--x:${MIX[TM.item]||50}%">`;
-const H=()=>$('#hero'),show=c=>c===' '?'␣':c.toUpperCase()==c||B.level>=18?c:c.toUpperCase();
+const H=()=>$('#hero'),show=c=>c===' '?'␣':c.toUpperCase()==c||B.level>=18||B.stop=='door'&&B.land>2?c:c.toUpperCase();
 /* ---- keyboard and hands ---- */
 const HOME={0:'a',1:'s',2:'d',3:'f',5:'j',6:'k',7:'l',8:';'};
 const under=act=>{const e=$('#hd');if(!e.firstChild)e.innerHTML=`<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="translate(0 -66)">${hands()}</g></svg>`;e.querySelectorAll('.fg').forEach(f=>f.classList.toggle('on',act.includes(f.dataset.f)))};
@@ -25,7 +25,8 @@ const nag=()=>{clearTimeout(nagT);nagT=setTimeout(()=>{if(playing&&want()){G.glo
 const pct=()=>R.hit+R.bad+R.lost?C.percent(R.hit,R.bad,R.lost):100;
 const score=()=>{$('#pt').textContent=R.pts;const p=pct(),e=$('#pc');e.textContent=p+'%';e.style.background=p<C.PASS?'#ffb3a6':'#fff'};
 const tally=(c,ok)=>{const o=R.keys[c]=R.keys[c]||[0,0];o[ok?0:1]++};
-const bar=f=>$('#lf i').style.width=Math.min(100,f*100)+'%';
+// a game made of a few scenes fills one bar
+const bar=f=>{const[j,m]=B.span||[0,1];$('#lf i').style.width=Math.min(100,(j+f)/m*100)+'%'};
 // the ballerina strikes a real ballet pose for each right key, and drops it after a wrong one
 /* real moves: each right key shows the next move of the character (moves.js). Things on wheels, wings or water move the whole drawing instead */
 const IDLE={i:0,t:0},CAR=/^(race|jeep|monster|trash|farm|police|toys0|train|bike|fire|build)/,AIR=/^(fly|balloon|toys1|space0|deep|sea|bird|crow|harbor)/,AN={
@@ -36,7 +37,7 @@ const IDLE={i:0,t:0},CAR=/^(race|jeep|monster|trash|farm|police|toys0|train|bike
 const mvOf=h=>{const e=window.KQM?.[h],m=(e?.m||[]).map(x=>/^bal-/.test(x)?x:`m-${h}-${x}`);return m.length>3?m:[...m,...AK[CAR.test(h)?'car':AIR.test(h)?'air':'own']]};
 let PZ={},PC={},PI={};
 // fetch a character's pictures before the first key
-function poses(){PZ={};PC={};PI={};clearTimeout(IDLE.t);if(TM.glass)return;const hs=new Set([TM.me,TM.eater,...TM.heroes].filter(Boolean));hs.forEach(h=>PZ[KQI(h)]=h);
+function poses(){PZ={};PC={};PI={};clearTimeout(IDLE.t);if(TM.glass)return;const hs=new Set([TM.me,TM.eater,TM.mover,...TM.heroes].filter(Boolean));hs.forEach(h=>PZ[KQI(h)]=h);
  const now=new Set([...st.querySelectorAll('#hero img,#xg img,.xp img')].map(i=>PZ[i.getAttribute('src')]).filter(Boolean));now.forEach(h=>{const e=window.KQM?.[h]||{};[...mvOf(h).filter(m=>!AN[m]),...(e.s?[`m-${h}-sad`]:[]),...(e.i?[`m-${h}-blink`,`m-${h}-look`]:[])].forEach(m=>{const i=PC[m]=new Image;i.src=KQI(m)})});rest()}
 // kind: 'go' = next move, 'sad' = a miss, 'yes' = a cheer at the end, 'blink' or 'look' = standing still, '' = stand
 function pose(kind){if(TM.glass)return;const was={};st.querySelectorAll('#hero img,#xg img,.xp img').forEach(i=>{const h=PZ[i.getAttribute('src')];if(!h||i.className=='pz')return;const a=i.parentNode,e=window.KQM?.[h]||{},l=mvOf(h);let m='',g=e.g;
@@ -59,7 +60,7 @@ const rel=e=>{const s=st.getBoundingClientRect(),r=e.getBoundingClientRect();ret
 const mid=e=>{const r=rel(e);return[r.x+r.w/2,r.y+r.h/2]};
 /* ---- the goal: every right key carries one thing to it ---- */
 let GL=null,gi=0,gn=1,tl=[];const pic=(p,c='')=>/^[a-z]/i.test(p)?`<img class="${c}" src="${KQI(p)}" alt="">`:`<span class="em ${c}">${p}</span>`;
-function setGoal(){st.querySelectorAll('#goal,#over').forEach(e=>e.remove());GL=null;gi=0;tl=[];const g=B.stop?B.goal:TM.goal;
+function setGoal(){st.querySelectorAll('#goal,#over').forEach(e=>e.remove());GL=null;gi=0;tl=[];const g=B.stop&&B.stop!='door'?B.goal:TM.goal;
  if(B.over){const w=document.createElement('div');w.id='over';w.className=B.over;if(/^s-/.test(B.over))w.style.backgroundImage=`url(${KQI(B.over.replace('s-','b-'))})`;$('#amb').after(w);if(B.over=='dusk')w.animate([{opacity:0},{opacity:.55}],{duration:60000*G.ms,fill:'forwards'})}
  if(!g||KQX[B.x]||B.play=='cone'||B.g=='race'&&!B.stop)return;GL=g;gn=B.tokens?B.tokens.length:B.rounds?B.rounds.length:B.prompts.join('').length;
  const e=document.createElement('div');e.id='goal';e.className=g.k+(B.g=='row'||B.g=='race'&&!B.stop?' up':'')+(g.k=='slots'?' '+g.p:'');
@@ -155,7 +156,7 @@ const YOU=KQD.YOU,RC=()=>B.g=='race'&&!B.stop;
 const AMB={bit:'bit2',petal:'petal',leaf:'leaf',snow:'snow',bubble:'bubble',cloud:'cloud',spark:'spark',star:'star'};
 function stage(){st=$('#st');const kind=AMB[TM.amb],num=kind=='cloud'?2:4;st.className=(B.play=='cone'?'cone ':'')+(B.stop?'job ':B.g=='race'?TM.glass?'grace ':'race ':'')+(B.g=='row'?'rowm':/^(word|sent)$/.test(B.g)||B.stop&&B.g=='race'?'wm':'');st.style.setProperty('--w',`min(25vh,22vw,190px)`);$('#bgd').style.cssText=`background-image:url(${KQI('b-'+TM.scene)})`;
  $('#amb').innerHTML=Array.from({length:num},(_,i)=>`<i class="am ${kind}" style="${kind=='cloud'?`top:${8+i*13}%`:kind=='spark'||kind=='star'?`left:${(i*67)%100}%;top:${(i*37)%70}%`:`left:${(i*61)%100}%`};${kind=='bit2'?`background:${COL[i%4]};`:''}animation-duration:${kind=='cloud'?90+i*24:kind=='spark'||kind=='star'?6+i*1.3:22+i*4}s;animation-delay:${-i*(kind=='cloud'?40:6)}s"></i>`).join('');
- const h=H(),hs=TM.heroes;rd=(rd+1)%hs.length;const a=hs[(B.step+(B.free?rd:0))%hs.length],b2=hs[(B.step+1+(B.free?rd:0))%hs.length];h.removeAttribute('style');h.className=(B.play=='cone'?'cu':B.g=='row'&&!TM.glass?'small':'')+(TM.glass?(B.g=='row'?' small':' glass'):'');h.innerHTML=(B.g=='race'&&!TM.glass||TM.goal?.k=='giant'?YOU:'')+`<img src="${KQI(a)}" alt="">`;$('#rival').removeAttribute('style');$('#rival').innerHTML=B.stop?'':`<img src="${KQI(b2==a?(/^(c\d|princess|queen|ballet)/.test(a)?'c1':'babyboy'):b2)}" alt="">`;
+ const h=H(),hs=TM.heroes;rd=(rd+1)%hs.length;const a=hs[(B.step+(B.free?rd:0))%hs.length],b2=hs[(B.step+1+(B.free?rd:0))%hs.length];h.removeAttribute('style');h.className=(B.play=='cone'?'cu':B.g=='row'&&!TM.glass?'small':'')+(TM.glass?(B.g=='row'?' small':' glass'):'');h.innerHTML=(B.g=='race'&&!TM.glass||TM.goal?.k=='giant'?YOU:'')+`<img src="${KQI(a)}" alt="">`;$('#rival').removeAttribute('style');$('#rival').innerHTML=B.stop?'':`<img src="${KQI(TM.rival||(b2==a?(/^(c\d|princess|queen|ballet)/.test(a)?'c1':'babyboy'):b2))}" alt="">`;
  $('#ln').hidden=B.g=='play'||!!KQX[B.x];$('#ln').innerHTML='';$('#cone').innerHTML=B.play=='cone'?`<svg viewBox="0 0 300 480">${coneBase()}<g id="sc"></g><g id="fa"></g><g id="to"></g></svg>`:'';
  if(B.g=='race'&&TM.glass&&!B.stop){const t=document.createElement('div');t.className='trk';t.innerHTML='<div class="me"><i></i></div><div class="tm"><i></i></div>';st.append(t)}}
 const KIND={learn:'k-learn',row:'k-row',word:'k-word',sent:'k-sent',race:'k-race',listen:'k-listen'};
@@ -163,24 +164,29 @@ const TELL={learn:'Press the glowing key.',row:'Press the keys in order.',word:'
 G.TELL=TELL;const goalOf=()=>TM.goal?.n;
 
 // a level's own way to play takes over its practice rows and its Play game. Big play is one of the big games
-function dress(b,th){if(b.level>=0&&!b.stop){const w=th.way,cap=w=='order';
+function dress(b,th){const w=th.way;if(b.stop=='door')return Object.assign(b,{x:'way',way:w,words:b.g=='word'});
+ if(b.level>=0&&!b.stop){const cap=w=='order',rows=x=>{const o=C.rowsOf(b.prompts,KQX.WAYS[w]?.spots?6:8);return Object.assign(b,{x:'way',way:w,g:'word',prompts:o.rows,of:o.of,words:true,...x})},clock=Math.max(1500,3300-50*b.level);
   if(w&&/^(row|word)$/.test(b.g))Object.assign(b,cap?{x:'order',play:'cone',orders:b.prompts,who:th.who,wait:0}:{x:'way',way:w});
+  // a sentence comes in short rows, with the whole sentence on top. The second time it is typed in one go, unless there is a new scene
+  else if(w&&b.g=='sent'&&b.way1)rows({});
+  // history games race the clock in their own way, unless there is somebody to race
+  else if(w&&b.g=='race'&&th.hist&&!th.rival)b.prompts[0].length>10?rows({wait:clock+500}):Object.assign(b,{x:'way',way:w,g:'word',words:true,wait:clock});
   else if(b.g=='play'&&b.d==0&&w&&b.tokens){const t=b.tokens,q=t[0].length>1?t:C.chunk(t,4);Object.assign(b,cap?{x:'order',play:'cone',orders:q,who:th.who}:{x:'way',way:w,play:'rush',prompts:q,words:t[0].length>1},{wait:Math.max(1700,3400-50*b.level)})}
-  else if(b.g=='play'&&b.d==1&&/^(memo|path|race)$/.test(th.games[1])){const{level,step,name}=b;b={...C.buildFree(th.games[1],level,[]),level,step,name}}}
+  else if(b.g=='play'&&b.d==1&&/^(memo|path|race)$/.test(th.games[1])){const{level,step,name,span,way1}=b;b={...C.buildFree(th.games[1],level,[]),level,step,name,span,way1}}}
  if(!b.x)b.x=b.way?'way':KQX[b.g]&&b.g!='way'?b.g:'';return b}
 G.run=async(b,theme,title,cb,opt={})=>{stop();const my=over={};if(window.KQPR){await KQPR;if(over!==my)return}B=dress({...b},theme);TM=theme;done=cb;if(B.g=='play'&&!B.play)B.play=TM.games[B.d]||'rain';if(B.play=='cone'&&B.tokens?.[0].length>1)B.play='rain';
- R={on:true,hit:0,bad:0,lost:0,pts:0,run:0,best:0,keys:{}};pi=ci=typed=slots=0;G.slip=false;lane=-1;left=B.tokens?[...B.tokens]:[];n=left.length;A.wake();A.tune=A.pickTune(B.level,document.body.className,B.stop,B.land);A.restart();stage();setGoal();keys();score();bar(0);mark();$('#lv').textContent=title;
+ R={on:true,hit:0,bad:0,lost:0,pts:0,run:0,best:0,keys:{},ms:0,...(opt.from||{}),idle:0,more:!!opt.more};R.on=true;R.beat=false;pi=ci=typed=slots=0;G.slip=false;lane=-1;left=B.tokens?[...B.tokens]:[];n=left.length;A.wake();if(!opt.from){A.tune=A.pickTune(B.level,document.body.className,B.stop,B.door??B.land);A.restart()}stage();setGoal();keys();score();bar(0);mark();$('#lv').textContent=title;
  const im=[...st.querySelectorAll('img')].map(i=>i.decode?.().catch(()=>{}));
  poses();if(opt.teach){await place(opt.taught);if(over!==my)return}
- await ready(title,opt);if(over!==my)return;await Promise.race([Promise.all(im),wait(1500)]);if(over!==my)return;
+ if(opt.from)await scene();else await ready(title,opt);if(over!==my)return;await Promise.race([Promise.all(im),wait(1500)]);if(over!==my)return;
  if(B.play=='cone'&&!KQX[B.x]){fx.bell();await H().animate([{transform:'translateX(140%)'},{transform:'none'}],{duration:calm?1:700,easing:'ease-out'}).finished;if(over!==my)return;const q=document.createElement('div');q.className='bub';q.textContent=L('Ice cream, please!');st.append(q);await wait(1500*G.ms);q.remove();if(over!==my)return}
  playing=true;document.activeElement?.blur?.();t0=performance.now();if(KQX[B.x]){XG=KQX[B.x](tools());mark();poses()}else if(B.g=='play')spawn();else if(B.g=='listen')newRound();else{newPrompt();if(B.g=='race'){move();startRace()}}};
 // what the three big free play games (free.js) may use
 const tools=()=>({th:TM,PIC:C.PIC,B,st,$,show,fx,pic,piece,sweet,good,wrong,mark,bar,finish,same:C.same,hero:TM.me||TM.heroes[0],token:()=>over,ms:x=>x*G.ms,hop:(e,k)=>hop(e||H(),k),bits:e=>{const[x,y]=mid(e);bits(x,y,10)},hold:a=>{hold=[a]},
- lost:(k,c)=>{R.lost+=k;R.run=0;if(c)tally(c,0);score();fx.miss()},newCone:k=>{n=k;slots=0;$('#cone').innerHTML=`<svg viewBox="0 0 300 480">${coneBase()}<g id="sc"></g><g id="fa"></g><g id="to"></g></svg>`},top:(o,p)=>{addPiece(o,p);const[x,y]=mid($('#cone'));bits(x,y-40,6);$('#cone').animate([{transform:'translateX(-50%) scale(1.06,.94)'},{transform:'translateX(-50%)'}],{duration:220})}});
-async function finish(){playing=false;[spawnT,nagT,hintT,lateT].forEach(clearTimeout);if(rival){rival.onfinish=null;rival.pause()}const my=over;R.on=false;const p=C.percent(R.hit,R.bad,R.lost),s=C.stars(p);mark();clearTimeout(IDLE.t);pose(s?'yes':'sad');R.sec=Math.round((performance.now()-t0)/1000);
+ idle:ms=>{R.idle+=ms},lost:(k,c)=>{R.lost+=k;R.run=0;if(c)tally(c,0);score();fx.miss()},newCone:k=>{n=k;slots=0;$('#cone').innerHTML=`<svg viewBox="0 0 300 480">${coneBase()}<g id="sc"></g><g id="fa"></g><g id="to"></g></svg>`},top:(o,p)=>{addPiece(o,p);const[x,y]=mid($('#cone'));bits(x,y-40,6);$('#cone').animate([{transform:'translateX(-50%) scale(1.06,.94)'},{transform:'translateX(-50%)'}],{duration:220})}});
+async function finish(){playing=false;[spawnT,nagT,hintT,lateT].forEach(clearTimeout);if(rival){rival.onfinish=null;rival.pause()}const my=over;R.on=false;const p=C.percent(R.hit,R.bad,R.lost),s=C.stars(p);mark();clearTimeout(IDLE.t);pose(s?'yes':'sad');R.ms+=performance.now()-t0-R.idle;R.sec=Math.round(R.ms/1000);if(R.more){if(s)fx.win();goalDone();await wait(1100*G.ms);if(over===my)done(R);return}
  if(s){fx.win();if(GL)await wait(450*G.ms);if(over!==my)return;goalDone();yay(L(B.g=='race'?'You win!':B.play=='cone'?'Yum!':'Yay!'));const[x,y]=mid(H());bits(x,y,26);const m=TM.glass?.2:1;H().animate([{transform:'none'},{transform:`translateY(${-20*m}%) rotate(${-6*m}deg)`},{transform:'none'},{transform:`translateY(${-20*m}%) rotate(${6*m}deg)`},{transform:'none'}],{duration:1000})}else fx.sad();
- await wait((s?(GL?2100:1200):R.beat?1500:700)*G.ms);if(over===my)done({hit:R.hit,bad:R.bad,lost:R.lost,pts:R.pts,best:R.best,keys:R.keys,sec:R.sec,...(['word','sent'].includes(B.g)||B.g=='race'&&/[a-z]{3}/i.test(B.prompts.join(''))&&!B.letters&&!B.free?{w:Math.max(1,C.wpm(R.hit,(performance.now()-t0)/1000)),a:C.accuracy(R.hit,R.bad)}:{})})}
+ await wait((s?(GL?2100:1200):R.beat?1500:700)*G.ms);if(over===my)done({hit:R.hit,bad:R.bad,lost:R.lost,pts:R.pts,best:R.best,keys:R.keys,sec:R.sec,...(['word','sent'].includes(B.g)||B.g=='race'&&/[a-z]{3}/i.test(B.prompts.join(''))&&!B.letters&&!B.free?{w:Math.max(1,C.wpm(R.hit,R.ms/1000)),a:C.accuracy(R.hit,R.bad)}:{})})}
 /* ---- hands on the home keys ---- */
 const ORDER=['f','j','d','k','s','l','a',';'],FWN={f:3,j:5,d:2,k:6,s:1,l:7,a:0,';':8},FW=c=>L('{0} on {1}',L(NM[FWN[c]]),c.toUpperCase());
 function sheet(){const o=document.createElement('div');o.className='ov su tmp';o.innerHTML='<div class="pop"><h1></h1><div class="vis" style="width:100%"></div><p></p><div class="row"></div></div>';document.body.append(o);o.querySelector('.vis').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]');if(k){e.preventDefault();press(k.dataset.k)}});
@@ -190,10 +196,12 @@ async function place(){const my=over,u=sheet(),dn=[];u.set(L('Hands on the home 
  say('look');for(const c of ORDER){u.set(FW(c),[c],dn,L('Press the glowing key. Keep your other fingers resting.'));
   await new Promise(r=>{setup=k=>{if(k==c)r();else if(/^[a-z;]$/.test(k))fx.no()};my.end=r});setup=null;if(over!==my)return;fx.hit(dn.length);dn.push(c);u.set(FW(c),[],dn,L('Yes!'));await wait(450*G.ms);if(over!==my)return}
  u.set(L('All your fingers are home!'),[],dn,L('Keep them right there.'));fx.win();say('setok');G.taught?.();await wait(2600*G.ms);if(over===my)u.o.remove()}
+// the next scene of the same game: its picture and one line, then right on
+async function scene(){const my=over,d=document.createElement('div');d.className='bub scn';d.textContent=goalOf()?pk(goalOf()):'';if(d.textContent)st.append(d);A.say(TM.gv);await wait(2600*G.ms);d.remove();if(over===my)return}
 // every game waits: any key starts it, or a tap on the big F and J picture
 let hello=[];async function ready(title,opt){const my=over,u=sheet(),k=KQX[B.g]?B.g:B.play||B.g,act=[...new Set(B.pool)].filter(c=>HK.includes(c));u.set(L(B.level>=0&&B.level<5?'Press a home key to start!':'Press any key to start!'),B.level>=0&&B.level<5?act:['f','j'],null,goalOf()&&!KQX[B.g]&&!RC()?pk(goalOf()):L(TELL[k]));if(KQX[B.g]){const d=document.createElement('div');d.className='g2g';d.innerHTML={order:pic('c1')+'<b style="max-width:none;white-space:nowrap">A S D</b>'+pic('g-cone'),memo:'<b style="max-width:none;white-space:nowrap">A S</b><b>❓</b>',path:pic(TM.heroes[0])+pic('g-robber')+pic('g-chest')}[B.g];u.o.querySelector('p').before(d)}else if(RC()&&!TM.glass){const d=document.createElement('div');d.className='g2g rc2';d.innerHTML=`<span class="yu">${YOU}<img src="${$('#hero img').src}" alt=""></span><img class="rv" src="${$('#rival img').src}" alt=""><i class="fl2"></i>`;u.o.querySelector('p').before(d)}else if(goalOf()&&B.play!='cone'&&!B.quiz){const d=document.createElement('div'),g=GL||TM.goal,q={tiles:'<b>?</b>',stars:'<b>★</b>',slots:g.p=='boat'?pic('g-ark'):pic(Y.SLOTS[g.p]?.at(-1)[0]||'')}[g.k]||pic(g.p);d.className='g2g';d.innerHTML=pic(TM.me||TM.heroes[0])+pic('i-'+(GL?thing():g.item||TM.item),'mv')+q;u.o.querySelector('p').before(d)}if(B.level==0)u.btn(L('Show me the fingers again'),()=>G.again(true),'hand');u.btn(L('Back'),()=>G.back());
  // once: the goal (first game of a level), then how to play. A level with new letters says their sounds instead
- const nw=B.g=='learn'?[...new Set(B.prompts)].filter(c=>SD(c)).map(c=>'c-'+c):[];hello=[!KQX[B.g]&&!RC()&&(!(B.step>0)||B.stop)?TM.gv:'',...(B.stop?[]:nw.length?nw:[B.level==-2?'k-tricky':KIND[k]||'k-'+k]),B.level==0&&B.step==0?'start':''];say(...hello);
+ const nw=B.g=='learn'?[...new Set(B.prompts)].filter(c=>SD(c)).map(c=>'c-'+c):[];hello=[!opt.told&&!KQX[B.g]&&!RC()&&(!(B.step>0)||B.stop||TM.sub&&B.way1)?TM.gv:'',...(B.stop?[]:nw.length?nw:[B.level==-2?'k-tricky':KIND[k]||'k-'+k]),B.level==0&&B.step==0?'start':''];say(...hello);
  let go;await new Promise(r=>{go=()=>{fx.hit(3);r()};go.any=true;setup=go;u.tap(go);my.end=r});if(setup===go)setup=null;u.o.remove()}
 Object.assign(G,{stop,press,carry,starMap,repeat:()=>{if(playing){if(XG)return;if(B.prompts&&!['row','learn'].includes(B.g)&&!B.free&&!B.letters)A.say(A.word(B.prompts[pi]));else if(want())A.say('find-'+ck(want()))}else if(setup)say(...hello)},busy:()=>!!setup,isPlaying:()=>playing,want,state:()=>({B,R,TM,live:live.length,left:left.length,pi,ci}),
  shift:()=>{sticky=!sticky;document.querySelectorAll('.key.wide').forEach(e=>e.classList.toggle('dn',sticky))},tap:k=>{if(k=='Shift')return G.shift();const c=sticky?k.toUpperCase():k;if(sticky)G.shift();press(c)}});
