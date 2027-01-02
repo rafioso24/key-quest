@@ -5,7 +5,7 @@ picked from the key (I, IV, V, ii, vi) to fit the notes of each part."""
 import re,sys
 from fractions import Fraction as F
 NN='C C# D D# E F F# G G# A A# B'.split()
-SHARP={'C':0,'G':1,'D':2,'A':3,'E':4,'F':-1,'Am':0,'Em':1,'Dm':-1}
+SHARP={'C':0,'G':1,'D':2,'A':3,'E':4,'F':-1,'Am':0,'Em':1,'Dm':-1,'Bb':-2}
 def parse(txt):
     h={};body=[]
     for l in txt.splitlines():
@@ -73,7 +73,7 @@ def convert(txt):
     m=' | '.join(' '.join(n+(f'/{t}' if t>1 else '') for n,t in q) for q in bars)
     if '%chords' in h:c=h['%chords']
     else:
-        k=h['K'];mi=k.endswith('m');r=(NN.index(k.rstrip('m'))+sh)%12;S=[]
+        k=h['K'];mi=k.endswith('m');r=(NN.index({'Bb':'A#'}.get(k,k.rstrip('m')))+sh)%12;S=[]
         C=[(0,3.2),(7,2.6),(5,2.2),(2,1.2),(9,1.2)] if not mi else [(0,3.2),(7,2.6),(5,2),(10,1.6),(3,1.4)]
         TR={(0,4,7):0}
         seq=[];x=None

@@ -14,8 +14,10 @@ A.fx={hit:n=>{const f=SC[n%8];tone(f,{d:.14});tone(f*1.25,{t:.08,d:.24});tone(f*
 const TUNES=A.TUNES=window.KQSONGS,BD=window.KQB2,Hz=m=>440*2**((m-69)/12);
 A.notes=BD.notes;
 // the song of each level: one that fits its picture. Then the songs for each land's big job, bonus and photo
-const BY={girl:[0,17,34,3,29,2,31,5,24,11,9,32,23,10,4,21,15,6,20,39,38,37,14,30,1,25,19,16,18,22,35,26,33,12,7,28,13,8,27,36],boy:[22,17,21,14,8,20,23,37,25,0,36,10,12,28,31,1,39,9,33,6,38,7,30,18,15,26,4,34,32,16,29,5,13,35,3,2,11,24,27,19],job:[0,3,4,2,6,5,1,7],bonus:[10,17,9,15,26,14,24,12],pic:[16,3,20,0,11,19,13,8]};
-A.BY=BY;A.pickTune=(level,mode,stop,land)=>stop?BY[stop][land]:level<0?Math.floor(Math.random()*TUNES.length):BY[mode=='boy'?'boy':'girl'][level%40];
+// every level, stop, Time Door and free game has its own song, so no song repeats in a mode. 99 = the theme is not the same in the two modes
+const _=99,SH=[_,22,56,_,70,_,21,63,_,16,_,4,14,_,62,_,0,68,_,34,_,66,2,_,6,_,61,27,_,59,_,8,43,_,52,50,25,33,12,28],OWN={girl:[32,36,75,35,48,3,79,15,20,29,74,11,5,26],boy:[39,84,20,85,54,72,32,74,53,38,77,3,83,11]},BY={door:[24,57,17,1,45,64,41,40,42,37,51,18,23]};
+for(const m in OWN){let k=0;const l=BY[m]=SH.map(x=>x==_?OWN[m][k++]:x),used=new Set([...l,...BY.door]),rest=TUNES.map((t,i)=>i).filter(i=>!used.has(i));BY[m+'X']={job:rest.slice(0,8),bonus:rest.slice(8,16),pic:rest.slice(16,24),free:rest.slice(24)}}
+A.BY=BY;A.pickTune=(level,mode,stop,at)=>{const m=mode=='boy'?'boy':'girl',X=BY[m+'X'];return stop=='door'?BY.door[at]:stop?X[stop][at]:level<0?X.free[(at||0)%X.free.length]:BY[m][level%40]};
 // the drum: a soft thump and a shaker
 let hiss;const drum=(k,g,t=0)=>{if(A.quiet)return;const a=au();if(!a)return;if(k==1)return tone(110,{t,to:48,d:.13,ty:'sine',g});if(!hiss){hiss=a.createBuffer(1,a.sampleRate*.06,a.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2}
  const s=a.createBufferSource(),v=a.createGain(),q=a.createBiquadFilter();s.buffer=hiss;q.type='highpass';q.frequency.value=5000;v.gain.value=g;s.connect(q).connect(v).connect(a.destination);s.start(a.currentTime+t)};

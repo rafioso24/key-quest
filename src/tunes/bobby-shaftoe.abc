@@ -1,0 +1,18 @@
+X:39
+T:Bobby Shaftoe
+Z:Jack Campin, http://www.campin.me.uk/
+S:Northumbrian Minstrelsy
+M:2/4
+L:1/8
+S:music21 corpus, miscFolk/northumbrianminstrelsyopus.abc
+%song Bobby Shaftoe | canción de Inglaterra | 130 | 8 | 2 | 4 | sea
+%%nospeed no published speed found yet
+K:Bb
+B B B e|d f (dB)|                 \
+                 F F F B|A c (AF)|
+B A B e|d f (dB)|                 \
+                 c e c A|B2   B2||
+d f d B|d f  d2 |                 \
+                 c e c A|c e  c2 |
+d f d B|d f  d2 |                 \
+                 c e c A|B2   B2|]

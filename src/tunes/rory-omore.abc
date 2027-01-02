@@ -1,0 +1,19 @@
+X: 1
+T: RORY O'MORE -- JIG
+B: Ryan's Mammoth Collection of Fiddle Tunes
+R: jig
+M: 6/8
+L: 1/8
+Z: Contributed 20000421030321 by John Chambers jcsd:world.std.com
+S:music21 corpus, ryansMammoth/RoryOMoreJig.abc
+%song Rory O’More | baile de Irlanda | 86 | 12 | 2 | 6 | folk
+%pick 2
+N:speed from contra dance steps, 108-120 a minute: https://jefftkaufman.substack.com/p/the-minimum-requirements-for-contra-dance-music-and-musings-on-10-8-meter
+Q:3/8=116
+K: A
+uf \
+| eAA cAA | eAA A2f | edc cBA | GBB Bcd |
+| eAA cAA | eAA fed | cde efg | aAA A2 :|
+|: ua \
+| agf fcc | dcB A2G | FGA ABc | cfe e>fg |
+| agf fcc | dcB A2G | FGA ABc | cfe e2 :|

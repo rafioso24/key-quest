@@ -186,7 +186,7 @@ body,#hm,#kb,.pop,.sc:not(.land),.btn,.key,.chip,.pb,.md button,.cn,.ti,.big1,.t
 .su svg{max-height:38vh}.su .g2g{--gh:min(11vh,76px)}.su .tapk svg{max-height:none;width:54px;height:54px}@media(max-height:620px){.su .pop{gap:6px;padding:10px 18px}.su svg{max-height:40vh}.su .g2g,.su .pop>p{display:none}.tapk{padding:4px 20px 12px}.tapk b{width:64px;height:60px;font-size:34px}}
 .svb{border-radius:22px;padding:14px 18px;margin:10px 0;border:3px solid #c9a98f;background:#fff8ea;text-align:center}.svb>b{font:700 24px/1.2 var(--big)}.svb p{margin:6px 0 10px}.svb.on{border-color:#2f8f4e;background:#dcf5e2}.svb.wait{border-color:#e0922f;background:#fff0d2}.svb [hidden]{display:none}#fq{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.lnk{background:none;border:0;min-height:44px;padding:0 10px;font:600 17px/1.2 var(--ui);color:#6b4630;text-decoration:underline;cursor:pointer}
 /* the history ways */
-.tx.lg{font-size:.62em!important;max-width:94cqw;white-space:normal;line-height:1.15}.tx.xl{font-size:.42em!important;max-width:94cqw;white-space:normal;line-height:1.15}
+.tx.lg{font-size:min(7.6cqh,4cqw)!important;max-width:94cqw;white-space:normal;line-height:1.15}.tx.xl{font-size:min(6cqh,3cqw)!important;max-width:94cqw;white-space:normal;line-height:1.15}
 .strm.army{width:26cqw!important}.strm.army>img{height:auto;width:100%;top:auto;bottom:12cqh}
 .pull::after{content:"";position:absolute;left:84%;top:56%;width:10cqw;height:max(4px,.9cqh);border-radius:9px;background:#8a5a34;z-index:-1}
 .st13 i{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--z)*.9)/1 sans-serif;color:#fff}
@@ -230,3 +230,7 @@ body,#hm,#kb,.pop,.sc:not(.land),.btn,.key,.chip,.pb,.md button,.cn,.ti,.big1,.t
 @media(max-width:700px){#hm .ht{gap:5px;left:6px;right:6px}#hm .ht em,#hm .ht #who b{display:none}#hm .ht .pb{padding:3px 9px;min-height:46px}.nts{min-height:46px;padding:5px 7px;gap:1px}.nts svg{width:11px;height:20px}#hm .md button{min-height:46px;padding:0 5px}#hm .md img{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){#w,.isl{transition:none}.ti.st2.now,.st2.fresh::after,#tok .g,#pf,.pfw,.page.back .bgi,.page.back .who{animation:none}}
 #hm .md{width:auto!important;flex:none}#hm .md button{width:auto;flex:none}.all .sign{font-size:40px}
+.road.dirt{background:#d3ab77;border-color:#a7c46f}.road.dirt::after{height:5px;background-image:repeating-linear-gradient(90deg,#b98d5a 0 2cqw,#0000 2cqw 5cqw)}
+.wrd~.yay,:has(>.wrd)~.yay{top:31%!important;bottom:auto!important;font-size:clamp(26px,4.6vw,46px);-webkit-text-stroke-width:8px}
+.hole+b,.rl b{inset:7%!important;font-size:calc(var(--z)*.6)!important}.w-drive .tk2 .fc:has(img)+b{inset:9%!important;font-size:calc(var(--z)*.58)!important}
+@media(max-width:1020px){#hm .ht .pb:not(#who) em,#hm .ht .pb:not(#who)>b{display:none}}

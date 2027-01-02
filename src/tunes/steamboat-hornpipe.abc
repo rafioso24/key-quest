@@ -1,0 +1,19 @@
+X: 1
+T: STEAMBOAT -- HORNPIPE
+B: Ryan's Mammoth Collection of Fiddle Tunes
+R: hornpipe
+M: C|
+L: 1/8
+Z: Contributed 20000821220850 by John Chambers John.Chambers:weema.com
+S:music21 corpus, ryansMammoth/SteamboatHornpipe.abc
+%song El barco de vapor | baile de Estados Unidos | 65 | 16 | 2 | 8 | dixie
+%pick 4
+N:speed from contra dance steps, 108-120 a minute: https://jefftkaufman.substack.com/p/the-minimum-requirements-for-contra-dance-music-and-musings-on-10-8-meter
+Q:1/2=116
+K: G
+ud2 \
+| g2b>g d2g>d | B2d>B G2B>G | E2c>A F2d>c | c2B2 B2d2 |
+| g2b>g d2g>d | B2d>B G2B>G | Aedc BAGF | G2B2G2 :|
+|: vBc \
+| d^cde dBGB | cBcd cAFA | GABc defg | ecBA GFED |
+| d^cde dBGB | cBcd cAFA | Ggec BdFA | G2B2G2 :|

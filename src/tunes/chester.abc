@@ -1,0 +1,12 @@
+X:7
+T:Chester
+Z:Jack Campin  *  May 2000  *  http://www.campin.me.uk/
+M:4/4
+L:1/4
+S:music21 corpus, miscFolk/americanfifeopus.abc
+%song Chester | William Billings, 1778 | 150 | 8 | 2 | 8 | epic
+%%nospeed no published speed found yet
+K:G
+"2nd time: cut time (2/4)"
+d2 ef|g2 e2|egfe|d4|d2 dd|de       d/c/B|cBAG|A4 |
+d2 ee|d2 ef|gdef|g4|g>fed|e/d/c/B/ Ad   |GcBA|G4:|

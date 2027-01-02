@@ -165,7 +165,7 @@ G.TELL=TELL;const goalOf=()=>TM.goal?.n;
 
 // a level's own way to play takes over its practice rows and its Play game. Big play is one of the big games
 function dress(b,th){const w=th.way;if(b.stop=='door')return Object.assign(b,{x:'way',way:w,words:b.g=='word'});
- if(b.level>=0&&!b.stop){const cap=w=='order',rows=x=>{const o=C.rowsOf(b.prompts,KQX.WAYS[w]?.spots?6:8);return Object.assign(b,{x:'way',way:w,g:'word',prompts:o.rows,of:o.of,words:true,...x})},clock=Math.max(1500,3300-50*b.level);
+ if(b.level>=0&&!b.stop){const cap=w=='order',rows=x=>{const o=C.rowsOf(b.prompts,KQX.WAYS[w]?.spots?6:7);return Object.assign(b,{x:'way',way:w,g:'word',prompts:o.rows,of:o.of,words:true,...x})},clock=Math.max(1500,3300-50*b.level);
   if(w&&/^(row|word)$/.test(b.g))Object.assign(b,cap?{x:'order',play:'cone',orders:b.prompts,who:th.who,wait:0}:{x:'way',way:w});
   // a sentence comes in short rows, with the whole sentence on top. The second time it is typed in one go, unless there is a new scene
   else if(w&&b.g=='sent'&&b.way1)rows({});
@@ -175,7 +175,7 @@ function dress(b,th){const w=th.way;if(b.stop=='door')return Object.assign(b,{x:
   else if(b.g=='play'&&b.d==1&&/^(memo|path|race)$/.test(th.games[1])){const{level,step,name,span,way1}=b;b={...C.buildFree(th.games[1],level,[]),level,step,name,span,way1}}}
  if(!b.x)b.x=b.way?'way':KQX[b.g]&&b.g!='way'?b.g:'';return b}
 G.run=async(b,theme,title,cb,opt={})=>{stop();const my=over={};if(window.KQPR){await KQPR;if(over!==my)return}B=dress({...b},theme);TM=theme;done=cb;if(B.g=='play'&&!B.play)B.play=TM.games[B.d]||'rain';if(B.play=='cone'&&B.tokens?.[0].length>1)B.play='rain';
- R={on:true,hit:0,bad:0,lost:0,pts:0,run:0,best:0,keys:{},ms:0,...(opt.from||{}),idle:0,more:!!opt.more};R.on=true;R.beat=false;pi=ci=typed=slots=0;G.slip=false;lane=-1;left=B.tokens?[...B.tokens]:[];n=left.length;A.wake();if(!opt.from){A.tune=A.pickTune(B.level,document.body.className,B.stop,B.door??B.land);A.restart()}stage();setGoal();keys();score();bar(0);mark();$('#lv').textContent=title;
+ R={on:true,hit:0,bad:0,lost:0,pts:0,run:0,best:0,keys:{},ms:0,...(opt.from||{}),idle:0,more:!!opt.more};R.on=true;R.beat=false;pi=ci=typed=slots=0;G.slip=false;lane=-1;left=B.tokens?[...B.tokens]:[];n=left.length;A.wake();if(!opt.from){A.tune=A.pickTune(B.level,document.body.className,B.stop,B.door??B.land??B.tn);A.restart()}stage();setGoal();keys();score();bar(0);mark();$('#lv').textContent=title;
  const im=[...st.querySelectorAll('img')].map(i=>i.decode?.().catch(()=>{}));
  poses();if(opt.teach){await place(opt.taught);if(over!==my)return}
  if(opt.from)await scene();else await ready(title,opt);if(over!==my)return;await Promise.race([Promise.all(im),wait(1500)]);if(over!==my)return;

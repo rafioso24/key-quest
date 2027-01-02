@@ -1,0 +1,21 @@
+X: 1
+T: PETRONELLA
+B: Ryan's Mammoth Collection of Fiddle Tunes
+R: reel
+M: 2/4
+L: 1/16
+Z: Contributed 20001214193120 by John Chambers John.Chambers:weema.com
+S:music21 corpus, ryansMammoth/Petronella.abc
+%song Petronella | baile de Escocia | 130 | 8 | 2 | 4 | folk
+%pick 2
+N:speed from contra dance steps, 108-120 a minute: https://jefftkaufman.substack.com/p/the-minimum-requirements-for-contra-dance-music-and-musings-on-10-8-meter
+Q:1/4=116
+K: G
+vgd \
+| .B2dB .A2dB | G2G2G2 B,D | .G2CE "4"A2G2 | F"4"AGE .D2gd \
+| .B2dB .A2dB | G2G2G2 B,D | .G2CE "4"A2F2 | G2G2G2 :|
+|: vdB \
+| .G2gd .B2"4"d'"2"b | "3"c'2"3"c'"1"a "1"fdcA \
+| .F2af .d2"4"c'"3"a | "4".b2bg dgdB \
+| .G2gd .B2"4"d'"2"b | "3"c'2"3"c'"1"a "1"fdcA \
+| .F2af f"4"c'"3"af | g2g2g2 :|

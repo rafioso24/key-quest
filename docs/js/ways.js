@@ -43,7 +43,7 @@ stack:{set(w){w.hero(9,71,40);w.scene('<div class="gnd"></div>')},row(w){const c
  end(w){w.say(0);w.all.slice(-w.n).forEach(b=>w.hop(b,4));return 750},
  fin(w){const g=w.add('',w.pic(w.T.th.goal.p),84,50,78);g.style.scale=.2;w.later(30,()=>{g.style.scale=1;w.all.forEach(b=>b.style.opacity=0)});w.T.bits(g);return 1100}},
 /* the road comes to you */
-drive:{set(w){w.scene(`<div class="road ${w.T.th.sea?'sea':''}"></div>`);w.hero(15,71,42);w.h.classList.add('car')},row(w){w.gap=Math.max(15,Math.min(19,120/w.n));w.toks.forEach((t,i)=>{t.x0=36+i*w.gap;w.to(t,t.x0+70,76);w.later(20,()=>w.to(t,t.x0,76,420))});w.flag=w.add('behind',w.pic(w.T.th.stop||'g-finish'),200,62,50);w.flag.x0=38+w.n*w.gap;w.to(w.flag,w.flag.x0,62,420)},face:w=>w.T.th.crush?w.pic(w.T.th.crush):'<div class="sgn"></div>',
+drive:{set(w){w.scene(`<div class="road ${w.T.th.sea?'sea':w.T.th.hist?'dirt':''}"></div>`);w.hero(15,71,42);w.h.classList.add('car')},row(w){w.gap=Math.max(15,Math.min(19,120/w.n));w.toks.forEach((t,i)=>{t.x0=36+i*w.gap;w.to(t,t.x0+70,76);w.later(20,()=>w.to(t,t.x0,76,420))});w.flag=w.add('behind',w.pic(w.T.th.stop||'g-finish'),200,62,50);w.flag.x0=38+w.n*w.gap;w.to(w.flag,w.flag.x0,62,420)},face:w=>w.T.th.crush?w.pic(w.T.th.crush):'<div class="sgn"></div>',
  roll(w,d,ms){w.road=(w.road||0)+d;w.e.querySelector('.road').style.setProperty('--r',-w.road+'cqw');[...w.toks,w.flag].forEach(t=>w.to(t,t.x0-=d,t.y,ms))},
  hit(w,t,i){t.classList.add(w.T.th.crush?'flat':'by');w.hop(w.h,w.T.th.crush?14:4);W.drive.roll(w,w.gap,240)},
  end(w){W.drive.roll(w,Math.max(0,w.flag.x0-24),420);w.later(450,()=>{w.say(2);w.hop(w.flag,10);w.hop(w.h,10)});w.later(850,()=>W.drive.roll(w,70,400));return 1300}},
@@ -83,7 +83,7 @@ home:{set(w){const q=w.T.th.threat;w.scene('<div class="gnd"></div>');w.hs=w.add
  hit(w,t){w.leap(w.fr,t.x,t.y-22);if(w.T.th.threat)w.hop(w.h,8)},
  end(w){const f=w.fr,j=w.inn++;w.leap(f,86,72);w.later(330,()=>{w.say(j%3);if(w.T.th.threat)w.to(f,92,60,500,.1);else w.to(f,77+(j%5)*4.8,j<5?92:83,260,.42);w.hop(w.hs,4)});return 620}},
 /* pull something heavy, one step for each key */
-haul:{set(w){w.scene('<div class="gnd"></div>');w.goal(90,44,50);w.hero(18,68,44)},row(w){w.load=w.add('mv pull',w.pic(w.T.th.load),-12,72,34);w.to(w.h,20,68,420);w.to(w.load,8,72,420);w.toks.forEach((t,i)=>w.to(t,from(i,w.n,31,w.n>6?78:74,12),92))},face:()=>'<div class="tile"></div>',
+haul:{set(w){w.scene('<div class="gnd"></div>');w.goal(90,44,50);w.hero(18,68,44)},row(w){w.load=w.add('mv pull',w.pic(w.T.th.load),-12,72,34);w.to(w.h,20,68,420);w.to(w.load,8,72,420);w.toks.forEach((t,i)=>w.to(t,from(i,w.n,31,w.n>6?78:74,12),84))},face:()=>'<div class="tile"></div>',
  hit(w,t){w.to(w.h,t.x+1,68,230);w.hop(w.h,7);w.to(w.load,t.x-12,72,260);w.shake(w.load);t.classList.add('out')},
  end(w){w.later(250,()=>{w.load.classList.remove('pull');w.leap(w.load,90,34,1);w.load.style.scale=.35});w.later(560,()=>{w.say(w.o%3);w.hop(w.gl,6);w.load.style.opacity=0});return 950}},
 /* every key is one stitch, and the stars fill the flag */
@@ -134,7 +134,7 @@ X.way=T=>{const{B,$,show,fx}=T,D=W[B.way],P=B.prompts,total=P.join('').length,ro
   leap(el,x,y,big){w.to(el,x,y,260);w.in(el).animate([{translate:'0 0'},{translate:`0 ${big?-34:-22}%`},{translate:'0 0'}],{duration:T.ms(270)+1,easing:'ease-in-out'})},
   later(ms,f){const my=T.token();setTimeout(()=>{if(T.token()===my&&!over)f()},T.ms(ms))},say:k=>fx.star(k),
   lose(){if(over)return;over=true;ok=false;const left=total-done;if(left)T.lost(left,P[w.o]?.[i]);T.mark();w.st?.classList.add('big');setTimeout(()=>T.finish(),0)}};
- const top=()=>{if(!words)return;const q=B.of?.[w.o],s=q?q.s:P[w.o],n=i+(q?q.at:0);e.querySelector('.wtop').innerHTML=(T.PIC[s]?`<span class="pp">${T.PIC[s]}</span>`:'')+`<span class="tx ${s.length>70?'xl':s.length>22?'lg':''}">${[...s].map((c,j)=>`<i class="${j<n?'ok':j==n?'nx':''}">${c==' '?(j==n?'␣':q?' ':'&nbsp;'):show(c)}</i>`).join('')}</span>`};
+ const top=()=>{if(!words)return;const q=B.of?.[w.o];let s=q?q.s:P[w.o],n=i+(q?q.at:0);if(s.length>46)for(const x of s.match(/[^.!?]+[.!?]*\s*/g)||[s]){if(n<x.length){s=x;break}n-=x.length}e.querySelector('.wtop').innerHTML=(T.PIC[s]?`<span class="pp">${T.PIC[s]}</span>`:'')+`<span class="tx ${s.length>46?'xl':s.length>24?'lg':''}">${[...s].map((c,j)=>`<i class="${j<n?'ok':j==n?'nx':''}">${c==' '?(j==n?'␣':q?' ':'&nbsp;'):show(c)}</i>`).join('')}</span>`};
  const lit=()=>{w.toks.forEach(t=>t.classList.remove('nx'));if(ok)w.toks[i]?.classList.add('nx');T.mark()};
  const wipe=()=>{w.toks.forEach(t=>t.remove());w.toks=[];w.tmp=w.tmp.filter(d=>{if(/\b(hr|tray)\b/.test(d.className)||w.stay?.includes(d))return true;if(B.way=='trip'||B.way=='home'||B.way=='paint'){if(d.classList.contains('mv')||d.classList.contains('cnv')||d==w.hs)return true}if(d==w.top||d==w.tray)return true;d.remove();return false})};
  const tok=(c,x,y)=>{const d=document.createElement('div');d.className='wo tk2';d.innerHTML=`<div class="fc">${D.face(w)}</div><b>${c==' '?'␣':show(c)}</b>`;w.size(d,D.spots?(B.way=='shoot'?34:26):Math.min(B.way=='dig'?34:25,(B.way=='dig'?210:150)/w.n));w.to(d,x,y);e.append(d);return d};

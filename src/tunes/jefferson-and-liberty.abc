@@ -1,0 +1,19 @@
+X:1
+T:The Gobby O -- Jig (or Jefferson and Liberty)
+R:jig
+B:Ryan's Mammoth Collection
+Z: Contributed by Ray Davies,  ray:davies99.freeserve.co.uk
+M:6/8
+L:1/8
+S:music21 corpus, ryansMammoth/GobbyOJigOrJeffersonAndLiberty.abc
+%song Jefferson y la libertad | canción de Estados Unidos | 86 | 12 | 2 | 6 | fife
+%pick 2
+N:speed from contra dance steps, 108-120 a minute: https://jefftkaufman.substack.com/p/the-minimum-requirements-for-contra-dance-music-and-musings-on-10-8-meter
+Q:3/8=116
+K:Am
+A/B/|\
+c2A A^GA | E2A ABc | B2G GBc | dBG GAB |
+c2A A^GA | E2A A2e | edc BAB | E2A A2:|
+|:c|\
+A2B c2d | e2f g3  | e2f g2e | dBG G2E |
+A2B c2d | efg a3  | edc BAB | E2A A2:|
