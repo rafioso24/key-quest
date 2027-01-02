@@ -1,14 +1,11 @@
-X:20
+X:1
 T:The Drunken Sailor
-Z:Jack Campin  *  May 2000  *  http://www.campin.me.uk/
-M:2/4
+S:https://new.folktunefinder.com/tunes/51178 (written there in E minor); the same notes in https://de.wikibooks.org/wiki/Liederbuch/_What_shall_we_do_with_the_drunken_sailor
+%song: El baile de los marineros
+N:speed from both pages (150, and 100 in notes half as long)
+M:4/4
 L:1/8
-S:music21 corpus, miscFolk/americanfifeopus.abc
-%song El baile de los marineros | canción de marineros | 125 | 8 | 2 | 4 | sea
-%pick 2
-N:speed from https://www.flutetunes.com/tunes.php?id=40
-Q:1/4=112
-K:G
-D|GG/G/ GG/G/|Bd BG|AA/A/ AA/A/|FA FD|GG/G/    GG/G/|Bd BG|eg f/g/a/f/|g2 z:|
-d|g>a   ba/g/|fa fd|e>f  gf/e/|dg dB|c/B/c/d/ ed/c/|Bd gd|eg f/g/a/f/|g2 z:|
-z|ee/e/ ee/e/|eG ce|dd/d/ dd/d/|dG cd|ee/e/    ee/e/|ef ga|ge dB      |A2 A:|
+Q:1/4=150-200
+K:C
+A2AA A2AA|A2D2F2A2|G2GG G2GG|G2C2E2G2|A2AA A2AA|A2B2c2d2|c2A2G2E2|D4D2z2||
+A4A3A|A2D2F2A2|G4G3G|G2C2E2G2|A4A3A|A2B2c2d2|c2A2G2E2|D4D2z2|]

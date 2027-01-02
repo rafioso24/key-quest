@@ -1,11 +1,13 @@
 X:1
 T:Los pollitos dicen
-S:GCompris 4.0 piano_composition melodies; speed from GCompris
+S:https://www.webcolegios.com/file/548962.pdf (note names, line by line)
+N:the version most countries sing. Chile has another tune, which the game played before
+N:rhythm and speed from GCompris 4.0 piano_composition melodies
 %%song Los pollitos dicen
 %%step 1/8
 %%play 1-8 1-8
 M:2/4
+L:1/8
 Q:1/4=117
-L:1/16
 K:C
-A2E2A2B2 | ^c4^c4 | B2d2^c2B2 | A4A4 | A2^G2^F2E2 | B4B4 | E2E2^F2^G2 | A4A4 | 
+CDEF|G2G2|AAAA|G2G2|FFFF|E2E2|DDDD|C2C2|]
