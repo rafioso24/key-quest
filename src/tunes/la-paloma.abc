@@ -1,0 +1,22 @@
+X:1
+T:La Paloma
+S:Essen folk song collection D0229, music21 corpus essenFolksong/dva0.abc; speed from https://www.8notes.com/scores/14426.asp
+%%song La paloma
+%%step 1/16
+%%play 1-11 2 13-17 8 19-51
+M:2/4
+Q:1/4=60
+L:1/16
+K:C
+G2 | G8 | GE2FG2A2 | Bc2AB2G2 | F8- | F4z2
+G2 | d8- | d2e2cdB2 | cB2AG2F2 | E8- | E4z2
+G2 | G8- | GE2FG2A2 | Bc2AB2G2 | F8- | F4z2
+G2 | d8- | de2cd2B2 | cB2AG2F2 | E8 |
+cc2cc2B2 | dd2cB2A2 | A2G6- | G8 |
+BB2BB2A2 | AG2GG2A2 | GFE6- | E8 |
+cc2cc2B2 | dd2cB2A2 | A2G6- | G8 |
+BB2BB2A2 | AG2GG2A2 | GFE6- | E2
+GGGA2^F | G8 | z2GGGG2A | B4
+d4- | de2cdB2c | AB2ce3d | DE2FA3G | E8 | z2
+GGGA2^F | G8 | z2GGGG2A | B4
+d4- | df2ede2c | dB2ce3d | DE2FA3G | c6 |

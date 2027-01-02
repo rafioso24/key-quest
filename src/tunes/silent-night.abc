@@ -1,0 +1,10 @@
+X:1
+T:Stille Nacht (Gruber)
+S:Essen folk song collection B0748 (Böhme), music21 corpus essenFolksong/boehme20.abc; the same notes in https://www.flutetunes.com/tunes.php?id=187 and the Wikipedia score
+%%song Noche de paz
+%%step 1/16
+M:6/8
+L:1/16
+Q:1/4=42-60
+K:C
+G3AG2E6|G3AG2E6|d4d2B6|c4c2G6|A4A2c3BA2|G3AG2E6|A4A2c3BA2|G3AG2E6|d4d2f3dB2|c6e4z2|c2G2E2G3FD2|C10z2|

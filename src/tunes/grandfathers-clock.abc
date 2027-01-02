@@ -4,8 +4,10 @@ Z:Jack Campin  *  May 2000  *  http://www.campin.me.uk/
 M:2/4
 L:1/8
 S:music21 corpus, miscFolk/americanfifeopus.abc
-%song El reloj del abuelo | H. C. Work | 135 | 8 | 2 | 4 | nursery
+%song El reloj del abuelo | H. C. Work | 290 | 8 | 2 | 4 | nursery
 %pick 2
+N:speed from https://www.flutetunes.com/tunes.php?id=485
+Q:1/4=48
 K:D
 P:A
 A   |dc/d/    ed/e/| fg/f/    Be/e/|dd       cB/c/| d/e/f/g/ aA/A/|\

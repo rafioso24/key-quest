@@ -1,0 +1,14 @@
+X:1
+T:When the saints go marching in
+S:https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/usa/when-the-saints.abc; speed from https://www.flutetunes.com/tunes.php?id=35
+%%song Cuando los santos vienen marchando
+%%step 1/8
+%%allow bars 10, 11: the same note is played twice, for one more word ("want to", "in that"), as in the flutetunes sheet
+Q:1/4=224
+M:C
+L:1/4
+K:C
+CEF|"C"G4|"C"z CEF|"C"G4|"C"z CEF|
+"C"G2E2|"C"C2E2|"G"D4|"G"z EED|
+"C"C4|"C"E2G2|"F"GF3|"F"z2 EF|
+"C"G2E2|"F"C2 "G"D2|"C4"C4|z|]

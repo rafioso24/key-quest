@@ -5,5 +5,7 @@ S:http://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/usa/streets-
 Z:notes read bar by bar from the page above, sharps and flats written out
 M:3/4
 L:1/8
+N:speed from https://new.folktunefinder.com/tunes/51078
+Q:1/4=120
 K:C
-c2 | c3 ^A A2 | ^A2 c2 ^A2 | A3 G F2 | E2 C3 C | F3 E F2 | G2 A2 ^A2 | A2 G2 F2 | G4 c2 | c3 ^A A2 | ^A2 c2 ^A2 | A3 G F2 | E2 C4 | F3 F F2 | G2 A2 ^A2 | A2 E2 E2 | F4 |]
+c2 | c3 ^A =A2 | ^A2 c2 ^A2 | A3 G F2 | E2 C3 C | F3 E F2 | G2 A2 ^A2 | A2 G2 F2 | G4 c2 | c3 ^A =A2 | ^A2 c2 ^A2 | A3 G F2 | E2 C4 | F3 F F2 | G2 A2 ^A2 | A2 E2 E2 | F4 |]

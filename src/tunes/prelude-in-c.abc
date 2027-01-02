@@ -1,0 +1,10 @@
+X:1
+T:Prelude in C major, BWV 846
+S:music21 corpus bach/bwv846.mxl, read as one line (speed from the musicaviva file bwv0846-1)
+%%song Preludio en do
+%%step 1/16
+M:4/4
+L:1/16
+Q:1/4=65-80
+K:C
+C E G c e G c e C E G c e G c e | C D A d f A d f C D A d f A d f | B, D G d f G d f B, D G d f G d f | C E G c e G c e C E G c e G c e | C E A e a A e a C E A e a A e a | C D ^F A d ^F A d C D ^F A d ^F A d | B, D G d g G d g B, D G d g G d g | B, C E G c E G c B, C E G c E G c | A, C E G c E G c A, C E G c E G c | D, A, D ^F c D ^F c D, A, D ^F c D ^F c | G, B, D G B D G B G, B, D G B D G B |

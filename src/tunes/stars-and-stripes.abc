@@ -1,0 +1,18 @@
+X:1
+T:The Stars and Stripes Forever (trio)
+S:https://www.ibiblio.org/mutopia/cgibin/piece-info.cgi?id=626 (Mutopia, MIDI file)
+%%song Barras y estrellas por siempre
+%%step 1/8
+M:2/2
+L:1/16
+Q:1/4=240
+K:C
+_e8 | _e8 ^c4 =c4 | =c8 =B4 =c4 | =c16- |
+=c8 =B4 =c4 | =c8 =B4 =c4 | _e8 =c6 _e2 | ^c16 |
+_B8 _B8 | _B8 =A4 _B4 | _B8 =A4 _B4 | ^c16- |
+^c8 =c4 _B4 | =c4 _e12 | =f12 =f4 | _B16- |
+_B8 _e8 | _e8 ^c4 =c4 | =c8 =B4 =c4 | =c16- |
+=c8 =B4 =c4 | =c8 =B4 =c4 | ^c4 =c4 _B6 =g2 | _B16 |
+_A8 _A8 | _A8 =G4 _A4 | =B8 _B4 _A4 | _a16- |
+_a4 _A4 _B4 =c4 | _e2 z2 _A4 _B4 =c4 | _e2 z2 _E4 =F4 =c4 | _B16 |
+_A4 z12 |

@@ -6,8 +6,10 @@ M: 2/4
 L: 1/16
 Z: Contributed 20001214190850 by John Chambers John.Chambers:weema.com
 S:music21 corpus, ryansMammoth/GirlILeftBehindMe.abc
-%song La muchacha que dejé | canción de Irlanda y Estados Unidos | 115 | 8 | 2 | 4 | fife
+%song La muchacha que dejé | canción de Irlanda y Estados Unidos | 140 | 8 | 2 | 4 | fife
 %pick 2
+N:speed from https://www.flutetunes.com/tunes.php?id=80
+Q:1/4=100
 K: G
 "_f"ue2 \
 | d2B2 cBAG | A2G2 E3D | G2G2 GABc | (d4 B2)"^4"e2 \

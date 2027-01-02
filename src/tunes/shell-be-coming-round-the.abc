@@ -2,8 +2,11 @@ X:1
 T:She'll Be Coming 'Round the Mountain, 1800s
 %song: Ya viene por la montaña
 S:http://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/usa/shell-be-coming-round-the.abc
+N:the page ties some of the four repeated notes; here each word has its own note, as sung
 Z:notes read bar by bar from the page above, sharps and flats written out
 M:2/4
 L:1/8
+N:speed from the same page (144) and https://www.flutetunes.com/tunes.php?id=33 (100)
+Q:1/4=100-144
 K:C
-D E | G4 | E D B, D | G4 | z2 G A | B4 | d B A G | A4 | z2 d c | B4 | A G G G | E4 | A G ^F E | D4 | B A ^F D | G4 | z2 |]
+D E | G G G G | E D B, D | G4 | z2 G A | B B B B | d B A G | A4 | z2 d c | B B B B | A G G G | E E E E | A G ^F E | D D D D | B A ^F D | G4 | z2 |]

@@ -8,6 +8,8 @@ L:1/8
 S:music21 corpus, ryansMammoth/IrishWashWomanJig.abc
 %song La lavandera irlandesa | baile de Irlanda | 95 | 12 | 2 | 6 | hoedown
 %pick 2
+N:speed from https://www.flutetunes.com/tunes.php?id=438
+Q:1/4=192
 K:G
 u(d/c/)|\
 BGG DGG | BGB dcB | cAA DAA | cAc edc |

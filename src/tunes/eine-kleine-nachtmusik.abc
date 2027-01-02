@@ -1,0 +1,11 @@
+X:1
+T:Eine kleine Nachtmusik, first movement
+S:https://www.ibiblio.org/mutopia/cgibin/piece-info.cgi?id=2230 (Mutopia, MIDI file, first violin; trills and grace notes left out)
+%%song Pequeña serenata nocturna
+%%step 1/16
+M:4/4
+L:1/16
+Q:1/4=144
+K:G
+g4z2d2 g4z2d2|g2d2g2b2 d'4z4|c'4z2a2 c'4z2a2|c'2a2f2a2 d4z4|g2z2g6b2a2g2|g2f2f6a2c'2f2|a2g2g6b2a2g2|g2f2f6a2c'2f2|
+g2g2f2ef g2g2a2ga|b2b2c'2bc' d'4z4|d8e8|c4c4B4B4|A4A4G2F2E2F2|G2z2A2z2B2z6|d8e8|d2c2c2c2c2B2B2B2|B2A2A2A2G2F2E2F2|
