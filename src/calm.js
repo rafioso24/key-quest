@@ -1,0 +1,5 @@
+// quiet copies (b-*) of the scenes for behind the games: soft focus, low contrast, so letters and heroes stand out
+const fs=require('fs');const GLASS=/^s-(saints|kateri|guad|lucy|george|seb)\./;
+module.exports=async(b,O)=>{const p=await b.newPage();for(const f of fs.readdirSync(O).filter(f=>/^s-/.test(f))){const u=await p.evaluate(async([d,g])=>{const i=new Image;i.src='data:image/webp;base64,'+d;await i.decode();const W=768,H=426,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.drawImage(i,0,0,1,1);const m=document.createElement('canvas');m.width=m.height=16;const y=m.getContext('2d');y.drawImage(i,0,0,16,16);const q=y.getImageData(0,0,16,16).data,a=[0,0,0];for(let k=0;k<q.length;k+=4)for(let n=0;n<3;n++)a[n]+=q[k+n]/256;
+ x.filter=`blur(${g?5:2.6}px) saturate(.8)`;x.drawImage(i,-12,-8,W+24,H+16);x.filter='none';x.globalAlpha=g?.8:.6;x.fillStyle=`rgb(${a.map(v=>Math.round(v*.9+25))})`;x.fillRect(0,0,W,H);return c.toDataURL('image/webp',.8)},[fs.readFileSync(O+f).toString('base64'),GLASS.test(f)]);fs.writeFileSync(O+'b-'+f.slice(2),Buffer.from(u.split(',')[1],'base64'))}await p.close()};

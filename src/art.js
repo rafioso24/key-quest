@@ -72,10 +72,10 @@ const ITEM={bow:P('M50 50C20 10 -4 20 2 50C-4 84 20 92 50 54C80 92 104 84 98 50C
 const T=1024,H=568,bg=c=>R(-4,-4,T+8,H+8,0,c);
 const grad=(a,b)=>`<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`+bg('url(#bg)');
 const scal=(y,c,n,r)=>P(`M-20 ${y}`+Array.from({length:n+1},()=>`a${T/n/2} ${r} 0 0 1 ${T/n} 0`).join('')+`V${H+20}H-20Z`,c);
-const rays=(cx,cy,c)=>Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,b=a+Math.PI/16;return P(`M${cx} ${cy}L${(cx+1400*Math.cos(a)).toFixed()} ${(cy+1400*Math.sin(a)).toFixed()}L${(cx+1400*Math.cos(b)).toFixed()} ${(cy+1400*Math.sin(b)).toFixed()}Z`,c)}).join('');
+const rays=()=>''; // sunbursts were too busy behind the letters
 const cl0=(x,y,s,c='#fff')=>big(G(x,y,s,P('M-96 30C-120 30 -124 -10 -92 -14C-92 -50 -46 -60 -28 -38C-10 -70 50 -64 52 -26C90 -40 116 0 92 24C84 34 60 30 50 30Z',c)));
 const old=(w,f)=>{const s=w.deco();return bg(w.sky[1])+G(0,56,.8534,s.replace(/(<(?:g|path|ellipse) )/g,'\u0001$1')).replace(/\u0001/g,'')};
-const inkG=s=>felt(s);
+const inkG=s=>paper(s);
 const fly=(x,y,q,a,b)=>paper(G(x,y,q,P('M0 0C-20 -46 -66 -44 -60 -12C-58 6 -30 10 0 4Z',a)+P('M0 0C20 -46 66 -44 60 -12C58 6 30 10 0 4Z',a)+P('M0 4C-26 8 -48 20 -38 38C-26 52 -6 28 0 8Z',b)+P('M0 4C26 8 48 20 38 38C26 52 6 28 0 8Z',b)+E(0,6,5,20,INK)));
 const sea=(y,c)=>P(`M-20 ${y}`+Array.from({length:9},()=>'q33 -24 66 0t66 0').join('')+`V${H+20}H-20Z`,c);
 const pship=(x,y,s,h1='#8a4f2b',sl='#fff')=>G(x,y,s,P('M-130 -40H130L96 34H-92Z',h1)+R(-136,-54,272,18,5,'#b56b38')+R(-14,-250,10,200,0,'#6b3c20')+R(66,-200,10,150,0,'#6b3c20')+P('M0 -230Q70 -180 0 -90Z',sl)+P('M-20 -230Q-100 -180 -20 -90Z',sl)+P('M78 -180Q124 -140 78 -84Z',sl)+P('M-10 -276L-62 -262L-10 -248Z',INK)+[-70,-10,50].map(a=>E(a,-8,10,10,'#3b2a2a')).join(''));
@@ -109,7 +109,7 @@ const T2={ // key: [style, scene, item, heroes [svg,w,h]...]
  pirate:[paper,'coin',[pirate('#ef4a3c','#2b4f8f'),256,220],[strip(octo())],[pirate('#1f9e8f','#6b3c20',1),256,220]],sea:[C,'bubble',[shark(),262,210],[whale(),262,210],[turtle(),256,216]],jeep:[paper,'leaf',[jeep(),264,216],[jeep('#ef8a2a').replace('#2a7537','#b9601a').replace('#58b866','#ffb066'),264,216]],
  city:[ink,'web',[hero(),212,220]],fight:[paper,'bomb',[pirate('#2b76c9','#3b3550',1),256,220],[pirate('#ef4a3c','#2b4f8f'),256,220]],toys:[C,'bolt',[rc(),254,216],[drone(),270,190],[strip(robot())]],harbor:[C,'buoy',[tug(),260,212],[sail(),260,212]]};
 eval(fs.readFileSync(path.join(__dirname,'art2.js'),'utf8')+';Object.assign(globalThis,{GL})');
-const isFelt=st=>st!=paper&&st!=C,feltBack=b=>{const i=b.indexOf('<g filter="url(#ft)"');return i<0?b:`<g filter="url(#fb)">${b.slice(0,i)}</g>`+b.slice(i)};
+const isFelt=st=>st!=paper&&st!=C,feltBack=b=>{const i=b.indexOf('<g filter="url(#ft)"');return b};
 const out={};const S=(w,h,b,vb)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${DEFS}${b}</svg>`;
 for(const[n,[st,it,...hs]]of Object.entries(T2)){
  let sb=SC[n]();if(isFelt(st))sb=feltBack(sb);out['s-'+n]=[1434,795,S(1434,795,sb,'0 0 1024 568')];

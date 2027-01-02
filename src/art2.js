@@ -12,7 +12,7 @@ const table=(x,y,w,c,h=110)=>R(x-w*.36,y,16,h,4,c)+R(x+w*.36-16,y,16,h,4,c)+R(x-
 const pMead=(sky,c1,c2,c3,mid='',front='',sun='#fff6d6')=>bg(sky)+paper(E(330,140,64,64,sun),cloud(560,100,1.1,'#fff',1),cloud(930,80,1,'#fff',1),scal(420,c1,6,52))+mid+paper(scal(480,c2,8,36))+front+paper(scal(540,c3,11,26));
 const kMead=(a,b,c1,c2,mid='',front='')=>bg(a)+rays(560,170,b)+inkG(E(330,130,52,52,'#ffe14d')+scal(390,c1,5,70))+mid+inkG(P('M-20 462Q260 436 520 460T1050 450V600H-20Z',c2))+front;
 const cMead=(a,b,c1,c2,mid='',front='')=>grad(a,b)+big(E(330,130,56,56,'#fff3b0'))+cl0(560,110,.8)+cl0(920,90,.7)+big(hill(420,40,c1))+mid+big(hill(500,18,c2))+front;
-const kRoom=(wall,dot,floor,trim,mid='',front='')=>bg(wall)+Array.from({length:40},(_,i)=>E((i%10)*112+(i/10&1)*56,(i/10|0)*104+40,12,12,dot)).join('')+mid+inkG(R(-20,462,1080,130,0,floor)+R(-20,446,1080,26,8,trim))+front;
+const kRoom=(wall,dot,floor,trim,mid='',front='')=>bg(wall)+mid+inkG(R(-20,462,1080,130,0,floor)+R(-20,446,1080,26,8,trim))+front;
 const cRoom=(wall,str,floor,mid='',front='')=>bg(wall)+Array.from({length:12},(_,i)=>R(i*92,0,44,430,0,str)).join('')+big(R(-20,430,1080,200,0,floor))+mid+front;
 const spot=(x,c)=>P(`M${x-20} -10H${x+20}L${x+150} 560H${x-150}Z`,c,'opacity=".28"');
 const ballo=(x,y,s,a,b)=>G(x,y,s,P('M0 110C-90 50 -96 -90 0 -96C96 -90 90 50 0 110Z',a)+P('M0 110C-36 50 -40 -90 0 -96C40 -90 36 50 0 110Z',b)+L('M-24 88L-18 124M24 88L18 124',INK,3)+R(-24,122,48,34,8,'#b9773a'));

@@ -46,7 +46,7 @@ h1{font:700 clamp(30px,6vw,52px)/1.1 var(--big)}
 @media(max-width:480px){.tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.md{width:100%}.md button{flex:1;font-size:16px}}
 
 .key{width:var(--s);height:var(--s);border:3px solid var(--ed);border-radius:28%;background:var(--c);font:700 calc(var(--s)*.5)/1 var(--abc);padding:0;box-shadow:0 4px 0 #0000001f,0 6px 8px #2b1a1059;position:relative}
-#bgd{position:absolute;inset:-4%;background:center bottom/cover;animation:pan 26s ease-in-out infinite alternate}@keyframes pan{from{transform:translateX(-2.6%)}to{transform:translateX(2.6%)}}
+#bgd{position:absolute;inset:-4%;background:center bottom/cover}
 .am{position:absolute;pointer-events:none;z-index:1;animation:12s linear infinite}.am.bit2{top:-30px;width:18px;height:9px;border-radius:5px;animation-name:dn}.am.petal{top:-30px;width:18px;height:14px;border-radius:80% 0;background:#ff9dbd;animation-name:dn}.am.leaf{top:-30px;width:20px;height:13px;border-radius:100% 0;background:#7cc060;animation-name:dn}.am.snow{top:-30px;width:12px;height:12px;border-radius:50%;background:#fff8ea;animation-name:dn}
 .am.bubble{bottom:-40px;width:22px;height:22px;border-radius:50%;border:3px solid #ffffffd0;background:#ffffff40;animation-name:up}.am.cloud{left:-160px;width:110px;height:34px;border-radius:30px;background:#ffffffd0;box-shadow:24px -18px 0 -2px #ffffffd0,50px -8px 0 -4px #ffffffd0;animation-name:rt}
 .am.spark,.am.star{width:16px;height:16px;background:#fff3a0;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation-name:tw;animation-timing-function:ease-in-out}.am.star{width:22px;height:22px;background:#ffc94a}
@@ -134,3 +134,5 @@ input[type=text]{font:800 20px var(--ui);color:var(--k);border:3px solid var(--e
 body,#hm,#kb,.pop,.sc:not(.land),.btn,.key,.chip,.pb,.md button,.cn,.ti,.big1,.talk,.cap,.wl,.wp,.pl,.nb,.bd,.sts div,.say1,.hm3,.wpm span,.lt.qo,.vb,.bub{background-image:var(--felt);background-size:180px;background-blend-mode:multiply}
 #kb{border-top:0;box-shadow:inset 0 3px 0 #0000001f,0 -4px 8px #2b1a1040}.key{border-color:#4a2b1f26}.key.on,.big1{border:3px dashed var(--sw)}
 #cone svg,#hd svg{filter:drop-shadow(0 3px 2px #2b1a1066)}
+/* calm stage: a few faint drifting things only */
+#amb{opacity:.45}
