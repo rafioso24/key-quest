@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Game song list</title>
+<meta name="claude:search" content="All {{N}} background songs in the Letras Viajeras typing game, played with real recorded instruments. Tap a song to hear it, skip between verses, try it slower or faster, and type a note on what to fix. Also known as a jukebox, song picker or music player.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#221a2e);--ink:light-dark(#3a2030,#fbeff0);--soft:light-dark(#6f5564,#cdb9cb);--top:light-dark(#ffc94a,#6b4a10);--hit:light-dark(#1f7f86,#7fdde0);--no:light-dark(#fff,#221a2e);--on:light-dark(#dff1f0,#3b3350);--ask:light-dark(#a3222e,#ffb3b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding:130px 0 190px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.35 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip;padding-bottom:190px}
+header{background:var(--top);padding:24px max(4vw,16px)}h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:600}header p{margin:0;max-width:58ch}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--on);padding:10px max(4vw,16px);display:grid;gap:8px}
+nav div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+input[type=search]{font:inherit;color:inherit;width:100%;max-width:460px;min-height:44px;border:2px solid var(--hit);border-radius:22px;background:var(--bg);padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:var(--on);border-radius:22px;min-height:44px;padding:0 16px;flex:none}
+button[aria-pressed=true]{background:var(--hit);color:var(--no)}:focus-visible{outline:3px solid var(--hit);outline-offset:2px}button:disabled{opacity:.5}
+main{max-width:1240px;margin:auto;padding:8px max(4vw,16px) 24px}h2{font-size:26px;font-weight:600;margin:22px 0 8px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:4px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));align-items:start}
+li{padding:8px;border-radius:18px;scroll-margin:130px 0 190px}li.on{background:var(--on)}
+.row{display:flex;gap:10px;align-items:center}.hear{all:unset;cursor:pointer;flex:1;display:flex;gap:14px;align-items:center;border-radius:28px}.hear:focus-visible{outline:3px solid var(--hit)}
+.disc{flex:none;width:52px;height:52px;border-radius:50%;background:var(--hit);color:var(--no);display:grid;place-items:center}svg{width:24px;height:24px;fill:currentColor;display:block}
+b{display:block;font-weight:600;font-size:19px;line-height:1.2}small{display:block;color:var(--soft);font-size:14px}small.ask{color:var(--ask)}
+li.on .write{background:var(--bg)}.write{padding:0 14px}
+.note{margin:6px 0 2px 66px;padding:8px 12px;border-radius:12px;background:var(--hit);color:var(--no);font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+#pad{margin:10px 0 4px}#pad label{display:block;margin:0 4px 4px;font-size:15px}textarea{display:block;font:inherit;color:inherit;width:100%;min-height:84px;border:2px solid var(--hit);border-radius:16px;background:var(--bg);padding:10px 14px;resize:vertical}
+#quick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#quick button{background:var(--bg);box-shadow:inset 0 0 0 2px var(--hit);padding:0 13px}#said{font-size:15px;color:var(--soft);margin:4px;min-height:21px}#said.bad{color:var(--ask)}
+footer{position:fixed;inset:auto 0 0;z-index:3;background:var(--top);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px;box-shadow:0 -3px 14px #0002}
+footer>*{width:100%;max-width:760px;margin:auto}#what{display:flex;justify-content:space-between;gap:12px;align-items:baseline}#what b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#what span{flex:none;font-size:14px}
+#bar{accent-color:var(--hit);height:28px;margin:0 auto}.ctl{display:flex;justify-content:space-between;gap:6px}.ctl div{display:flex;gap:6px;align-items:center}.ctl button{background:var(--bg);padding:0 12px}.ctl button[aria-pressed=true]{background:var(--hit)}#pct{min-width:48px;text-align:center}
+[hidden]{display:none!important}#none{text-align:center;padding:40px 16px}
+@media(max-width:480px){.ctl{gap:2px}.ctl button{padding:0 6px;min-width:40px}.ctl button svg{margin:auto;width:22px}.ctl div{gap:4px}.ctl #verse{font-size:15px;min-width:0}.ctl #pct{min-width:44px;font-size:15px;padding:0 4px}}
+</style></head><body>
+<header><h1>Game song list</h1><p>All {{N}} songs, with real instruments. Tap one to hear it. If something sounds off, tap Note and say what. Each song has six verses, and each verse has different instruments.</p></header>
+<nav aria-label="Find songs"><input id="find" type="search" placeholder="Find a song or a level" aria-label="Find a song or a level"><div id="show"><button data-f="all" aria-pressed="true">All songs</button><button data-f="ask" aria-pressed="false">Check the speed: {{ASK}}</button><button data-f="mine" aria-pressed="false">My notes: 0</button></div></nav>
+<main id="all"></main><p id="none" hidden>No song here.</p>
+<div id="pad" hidden><label for="say">What should change?</label><textarea id="say" maxlength="2000"></textarea><div id="quick"><button data-q="Too fast">Too fast</button><button data-q="Too slow">Too slow</button><button data-q="spot">Wrong note here</button><button data-q="Love it">Love it</button><button data-q="speed" id="qs" hidden></button></div><p id="said" role="status"></p></div>
+<footer id="player" hidden><div id="what"><b></b><span role="status"></span></div><input type="range" id="bar" min="0" max="100" value="0" aria-label="Place in the song"><div class="ctl"><div><button id="prev" aria-label="Song before"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14L10 12z"/></svg></button><button id="go" aria-label="Pause"></button><button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M15 5h3v14h-3zM4 5l10 7-10 7z"/></svg></button><button id="verse" aria-label="Next verse">Verse ›</button></div><div><button id="slow" aria-label="Slower">−</button><button id="pct" aria-label="Back to the game's speed">100%</button><button id="fast" aria-label="Faster">+</button></div></div></footer>
+<script src="songs.js"></script><script src="band.js"></script><script src="list.js"></script>
+<script>{
+const $=i=>document.getElementById(i),BD=window.KQB2,PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const INST={nylon:'Spanish guitar',steel:'guitar',uke:'ukulele',pizz:'plucked strings',harpsi:'harpsichord',glock:'bells',musicbox:'music box',sax:'saxophone',whistle:'tin whistle',brass:'brass band',horn:'French horn'};
+// every song on the page, in order, tied to its tune by name
+const ALL=LIST.flatMap(g=>g.songs).map(s=>({...s,t:window.KQSONGS.find(t=>t.n==s.es)})),by=Object.fromEntries(ALL.map(s=>[s.id,s]));for(const s of ALL){s.ms=s.t.ms;s.pct=100}
+const row=s=>`<li id="${s.id}"><div class="row"><button class="hear" aria-label="Play ${s.en}"><span class="disc">${PLAY}</span><span><b>${s.en}</b>${s.en!=s.es?`<small>${s.es}</small>`:''}${s.use?`<small>${s.use.replaceAll(' · ','<br>')}</small>`:''}${s.ask?'<small class="ask">Speed is a guess. Does it sound right?</small>':''}</span></button><button class="write" aria-label="Write a note on ${s.en}">Note</button></div><p class="note" hidden></p></li>`;
+$('all').innerHTML=LIST.map(g=>`<section><h2>${g.t}</h2><ul>${g.songs.map(s=>row(by[s.id])).join('')}</ul></section>`).join('');
+
+// ---- playing: the game's own band, one song at a time ----
+let ac,bus,on=null,going=false,beat=0,at=0,turn=0,marks=[],drag=false;
+const total=s=>s.t.M.length*BD.V,len=s=>s.t.M.length;
+const cut=()=>{if(bus){bus.out.gain.value=0;bus.out.disconnect();bus=null}at=0;marks=[]};
+const now=()=>{let b=beat;if(ac)for(const[x,k]of marks)if(x<=ac.currentTime)b=k;return Math.min(b,on?total(on)-1:0)};
+const fill=()=>{if(!going||!at)return;if(!bus){bus=BD.bus(ac);bus.out.gain.value=.5}
+ const ahead=document.hidden?2.6:.5;if(at<ac.currentTime-.3)at=ac.currentTime+.06;
+ while(at<ac.currentTime+ahead){if(beat>=total(on)){if(ac.currentTime>at+.9)step(1);return}BD.play(ac,bus.inp,BD.notes(on.t,beat),at);marks.push([at,beat]);if(marks.length>200)marks.splice(0,80);beat++;at+=on.t.ms/1000}};
+setInterval(fill,90);
+const say=x=>$('what').lastChild.textContent=x;
+const play=async(s,from=0)=>{const my=++turn;ac=ac||new AudioContext;ac.resume();cut();on=s;beat=from;going=true;paint();if(!BD.ready(s.t)){say('Loading instruments…');const ok=await BD.fetch(ac,s.t);if(my!=turn)return;if(!ok){going=false;paint();say('The sounds did not load. Press play to try again.');return}}
+ at=ac.currentTime+.08;fill();tell()};
+const pause=()=>{if(!on)return;beat=now();turn++;going=false;cut();paint()};
+const step=d=>{const l=ALL.filter(s=>!$(s.id).hidden);if(!l.length)return pause();const i=l.indexOf(on);play(l[(i+d+l.length)%l.length]);$(on.id).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const go=b=>{b=Math.max(0,Math.min(total(on)-1,b));if(going)play(on,b);else{beat=b;tell()}};
+const who=s=>{const v=Math.floor(now()/len(s))%6;return{v:v+1,i:[].concat(BD.S[s.t.a].lead[v]).map(x=>INST[x]||x).join(' and ')}};
+const tell=()=>{if(!on||going&&!at)return;const w=who(on);say(`Verse ${w.v} of 6: ${w.i}`);if(!drag)$('bar').value=now()};
+setInterval(tell,250);
+const paint=()=>{document.querySelectorAll('li').forEach(l=>{const y=going&&on.id==l.id,s=by[l.id];l.classList.toggle('on',on?.id==l.id);l.querySelector('.disc').innerHTML=y?STOP:PLAY;l.querySelector('.hear').setAttribute('aria-label',(y?'Pause ':'Play ')+s.en)});
+ if(!on)return;$('player').hidden=false;$('what').firstChild.textContent=on.en;$('bar').max=total(on)-1;$('go').innerHTML=going?STOP:PLAY;$('go').setAttribute('aria-label',going?'Pause':'Play');$('pct').textContent=on.pct+'%';chip();tell()};
+const speed=p=>{const b=now();on.pct=Math.max(40,Math.min(200,p));on.t.ms=on.ms*100/on.pct;go(b);paint()};
+$('go').onclick=()=>going?pause():play(on,beat>=total(on)-1?0:beat);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('verse').onclick=()=>go((Math.floor(now()/len(on))+1)%6*len(on));$('slow').onclick=()=>speed(on.pct-10);$('fast').onclick=()=>speed(on.pct+10);$('pct').onclick=()=>speed(100);
+$('bar').oninput=()=>drag=true;$('bar').onchange=e=>{drag=false;const N=len(on),b=+e.target.value,v=Math.floor(b/N)*N,x=b-v;/* start on a bar line */go(x<on.t.pick?v:v+on.t.pick+Math.floor((x-on.t.pick)/on.t.bar)*on.t.bar)};
+
+// ---- notes: one document per song, saved as you type ----
+let db=null,open=null,timer,busy=false;const notes={},dirty=new Set,loc={get:i=>{try{return localStorage.getItem('song-note-'+i)}catch(e){}},set:(i,v)=>{try{v==null?localStorage.removeItem('song-note-'+i):localStorage.setItem('song-note-'+i,v)}catch(e){}}};
+const text=i=>notes[i]||'',told=(x,bad)=>{$('said').textContent=x;$('said').classList.toggle('bad',!!bad)};
+const draw=()=>{for(const s of ALL){const p=$(s.id).querySelector('.note');p.textContent=text(s.id);p.hidden=!text(s.id)||open==s.id}document.querySelector('[data-f=mine]').textContent='My notes: '+ALL.filter(s=>text(s.id)).length};
+const chip=()=>{const s=by[open];$('qs').hidden=!s||s.pct==100;if(s)$('qs').textContent=`Better at ${s.pct}% speed`};
+const save=async()=>{clearTimeout(timer);if(!db||busy||!dirty.size)return;busy=true;const id=[...dirty][0],v=text(id);dirty.delete(id);
+ try{const d=db.doc('notes/'+id);if(v.trim())await d.set({song:by[id].es,title:by[id].en,note:v,at:new Date().toISOString()});else await d.delete();if(!dirty.has(id))loc.set(id,null);if(open==id)told(v.trim()?'Saved.':'Note removed.')}
+ catch(e){dirty.add(id);if(open==id)told('Not saved yet. Trying again…',1);timer=setTimeout(save,4000);busy=false;return}
+ busy=false;if(dirty.size)save()};
+const edit=(id,v)=>{notes[id]=v;loc.set(id,v);dirty.add(id);told(db?'Saving…':'Kept on this phone only. Notes can’t be saved right now.',!db);clearTimeout(timer);timer=setTimeout(save,700);draw()};
+const pad=id=>{open=id;if(id){$(id).append($('pad'));$('say').value=text(id);told('')}$('pad').hidden=!id;chip();draw()};
+$('say').oninput=()=>edit(open,$('say').value);
+$('quick').onclick=e=>{let q=e.target.dataset.q;if(!q||!open)return;const s=by[open];if(q=='speed')q=`Better at ${s.pct}% speed`;if(q=='spot'){if(on!=s){told('Play this song first, then tap when you hear the wrong note.',1);return}const b=now(),x=b%len(s);q=`Wrong note near verse ${who(s).v}, bar ${Math.max(1,Math.floor((x-s.t.pick)/s.t.bar)+1)}`}
+ const v=$('say').value.trim();$('say').value=(v?v+'\n':'')+q;edit(open,$('say').value)};
+for(const s of ALL){const d=loc.get(s.id);if(d!=null){notes[s.id]=d;dirty.add(s.id)}}draw();
+(async()=>{db=await window.claude?.use?.('db')||null;if(!db)return;db.collection('notes').onSnapshot(q=>{const got={};q.docs.forEach(d=>{const v=d.data().note;if(typeof v=='string')got[d.id]=v});for(const s of ALL)if(!dirty.has(s.id)&&!busy){notes[s.id]=got[s.id]||'';if(open==s.id&&document.activeElement!=$('say'))$('say').value=text(s.id)}draw()},()=>{});save()})();
+addEventListener('visibilitychange',()=>document.hidden&&save());
+
+// ---- finding songs, and taps in the list ----
+let F='all';const flat=x=>x.normalize('NFD').replace(/[^a-z0-9 ]/gi,'').toLowerCase();
+const sift=()=>{const q=flat($('find').value.trim());let n=0;for(const s of ALL){const y=(F=='all'||F=='ask'&&s.ask||F=='mine'&&text(s.id))&&flat(s.en+' '+s.es+' '+s.use).includes(q);$(s.id).hidden=!y;n+=!!y}document.querySelectorAll('section').forEach(x=>x.hidden=!x.querySelector('li:not([hidden])'));$('none').hidden=n>0;$('none').textContent=F=='mine'&&!q?'No notes yet. Tap Note on any song.':'No song here.'};
+$('find').oninput=sift;$('show').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;$('show').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));sift();scrollTo({top:document.querySelector('header').offsetHeight})};
+$('all').onclick=e=>{const l=e.target.closest('li');if(!l)return;const s=by[l.id];if(e.target.closest('.hear')){if(going&&on==s)pause();else play(s,on==s&&beat<total(s)-1?beat:0)}else if(e.target.closest('.write')||e.target.closest('.note'))pad(open==s.id&&e.target.closest('.write')?null:s.id)};
+}</script></body></html>
