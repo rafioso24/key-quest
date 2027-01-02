@@ -1,0 +1,57 @@
+// six ways to draw the hands on the home keys: node src/hands.js OUTDIR
+const fs=require('fs'),path=require('path');const OUT=process.argv[2];
+const COL={a:'#ff9fb0',s:'#ffc96b',d:'#9fe09a',f:'#8fcbff',j:'#8fcbff',k:'#9fe09a',l:'#ffc96b',';':'#ff9fb0'},K='#4a2b1f';
+const P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,Ln=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+// a tube with a spine and a changing width: points are [x, y, half width]. The end is a rounded fingertip
+const spline=(p,n=10)=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;for(let t=0;t<n;t++){const u=t/n;o.push([0,1,2].map(k=>.5*((2*b[k])+(c[k]-a[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(3*b[k]-a[k]-3*c[k]+d[k])*u*u*u)))}}o.push(p.at(-1));return o};
+const tube=p=>{const q=spline(p),L=[],R=[];q.forEach(([x,y,r],i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],h=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/h,ny=(b[0]-a[0])/h;L.push([x+nx*r,y+ny*r]);R.push([x-nx*r,y-ny*r])});
+ const[x0,y0,r0]=q[0],dx=q[0][0]-q[1][0],dy=q[0][1]-q[1][1],h=Math.hypot(dx,dy),ux=dx/h,uy=dy/h,cap=[];for(let i=1;i<12;i++){const a=Math.PI*i/12;cap.push([x0-(-uy)*-1*0+(-uy*-1)*0+Math.cos(a)*(R[0][0]-x0)+ux*r0*.95*Math.sin(a),y0+Math.cos(a)*(R[0][1]-y0)+uy*r0*.95*Math.sin(a)])}
+ return'M'+[...L.reverse(),...cap.reverse(),...R].map(v=>v.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z'};
+// left hand, seen from above. Keys are 100 wide. tip, last joint, middle joint, knuckle
+const FG={a:[[52,112,23],[55,134,26],[58,154,27],[63,182,26.5],[72,216,30],[84,262,29.5],[106,332,35]],s:[[150,106,25],[150,130,28],[152,154,29.5],[155,186,29],[160,226,33],[168,268,31.5],[181,322,38]],d:[[250,103,25.5],[250,128,29],[250,154,30.5],[251,190,30],[253,230,34],[254,268,32.5],[256,314,39]],f:[[351,106,25.5],[350,130,29],[347,156,30.5],[343,188,30],[339,224,34],[335,264,33],[328,320,39]]};
+const TH=[[456,322,29],[432,350,32],[392,408,35],[340,478,44],[286,560,50]];
+const PALM='M71 326C66 384 74 452 104 520C130 572 140 620 140 760H312C310 660 318 610 346 540C372 480 378 400 369 312C352 288 308 284 292 296C270 276 240 276 218 294C196 286 162 290 146 312C120 300 78 300 69 322Z';
+const near=(c,i)=>spline(FG[c])[i];
+const nail=(x,y,a,w,h,f,o='')=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M${-w} ${h*.55}C${-w*1.05} ${-h*.5} ${-w*.7} ${-h} 0 ${-h}C${w*.7} ${-h} ${w*1.05} ${-h*.5} ${w} ${h*.55}C${w*.8} ${h*1.05} ${-w*.8} ${h*1.05} ${-w} ${h*.55}Z" fill="${f}" ${o}/></g>`;
+const ang=c=>({a:-6,s:-2,d:0,f:3})[c];
+const nails=(f,o)=>Object.keys(FG).map(c=>nail(FG[c][0][0]+(c=='a'?.8:0),FG[c][0][1]-3,ang(c),c=='a'?14:16,19,f(c),o)).join('')+nail(450,326,48,15,20,f('t'),o);
+const creases=(c,w,o=1)=>Object.keys(FG).map(k=>{const j1=FG[k][2],j2=FG[k][4];return[[j1,.5],[j2,.62]].map(([[x,y,r],q],i)=>[-5,4].slice(0,i+1).map(d=>Ln(`M${x-r*q} ${y+d}Q${x} ${y+d+(i&&d<0?-6:6)} ${x+r*q} ${y+d}`,c,w,`opacity="${o}"`)).join('')).join('')}).join('')+Ln('M411 370Q424 374 430 388',c,w,`opacity="${o}"`);
+const webs=(c,w,o=1)=>Ln('M140 322Q143 340 141 356M218 304Q219 322 219 336M294 304Q293 322 292 336M372 400Q362 430 348 452',c,w,`opacity="${o}"`);
+const knuck=(c,o)=>[[108,344,17,12],[182,332,19,13],[257,322,20,14],[329,332,19,13]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" opacity="${o}"/>`).join('');
+const tend=(c,w,o)=>Ln('M116 372Q140 430 168 500M188 364Q200 430 208 500M257 356Q252 430 242 500M322 364Q304 430 276 500',c,w,`opacity="${o}"`);
+const shapes=Object.fromEntries([...Object.keys(FG).map(c=>[c,tube(FG[c])]),['t',tube(TH)],['p',PALM]]),ORD=['t','p','a','s','d','f'];
+const all=(f,o='')=>ORD.map(k=>P(shapes[k],typeof f=='function'?f(k):f,o)).join('');
+const mir=c=>({a:';',s:'l',d:'k',f:'j'})[c];
+// gives both hands. g(side) draws the left one; the right one is its mirror
+const both=g=>g(0)+g(1);
+// the mirror goes inside the filter, so the light comes from the same side on both hands
+const M=(s,x,f)=>{const m=s?`<g transform="translate(1000 0) scale(-1 1)">${x}</g>`:x;return f?`<g filter="url(#${f})">${m}</g>`:m};
+const keys=ON=>{const key=(x,y,w,t,f,tx=K)=>`<rect x="${x+4}" y="${y+6}" width="${w-8}" height="92" rx="20" fill="#8f5233"/><rect x="${x+4}" y="${y}" width="${w-8}" height="90" rx="20" fill="${f}"/>`+(t?`<text x="${x+w/2}" y="${y+50}" text-anchor="middle" font-size="46" font-weight="700" font-family="Andika,Fredoka,sans-serif" fill="${tx}">${t}</text>`:'');
+ return[...'asdfghjkl;'].map((c,i)=>key(i*100,0,100,c.toUpperCase(),ON.includes(c)?'#ffd34d':COL[c]||'#ecd6c4')+(c=='f'||c=='j'?`<rect x="${i*100+34}" y="60" width="32" height="6" rx="3" fill="${K}"/>`:'')).join('')+[...'zxcvbnm,.'].map((c,i)=>key(i*100+50,102,100,c.toUpperCase(),'#ecd6c4','#a58671')).join('')+`<rect x="254" y="210" width="492" height="92" rx="20" fill="#8f5233" transform="translate(0 74)"/><rect x="254" y="278" width="492" height="92" rx="20" fill="#fff6ea"/>`};
+const DEFS=`<defs>
+<filter id="vol" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.05" lighting-color="#fff" result="l"><feDistantLight azimuth="245" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.08" k3=".06" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="4" dy="12" stdDeviation="9" flood-color="#3b1c0c" flood-opacity=".5"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="5"/></filter><filter id="soft2"><feGaussianBlur stdDeviation="1.1"/></filter>
+<filter id="yn" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".42 .32" numOctaves="2" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale="1.9" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.16" result="t"/><feComposite in="t" in2="SourceGraphic" operator="in" result="u"/><feDropShadow in="u" dx="2" dy="5" stdDeviation="4" flood-color="#2b1a10" flood-opacity=".45"/></filter>
+<linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="190"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tm"><rect x="-50" y="0" width="460" height="200" fill="url(#tip)"/></mask>
+<linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="255" x2="0" y2="322"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="bm2"><rect x="580" y="0" width="480" height="340" fill="url(#bs)"/></mask><mask id="hole"><rect x="-60" y="0" width="600" height="800" fill="#fff"/>${all("#000")}</mask><mask id="bm"><rect x="-60" y="0" width="480" height="340" fill="url(#bs)"/></mask><clipPath id="pc">${P(PALM,'#000')}</clipPath></defs>`;
+const SK='#f0bf9c',DK='#a9633f';
+const tint=(s,o,c)=>`<g mask="url(#tm)" opacity="${o}">${P(shapes[c],COL[s?mir(c):c])}</g>`;
+// one hand: the whole shape lit as one, then each finger lit alone and faded out where it meets the hand
+const hand=(s,f,col,extra=()=>'')=>M(s,P(shapes.t,col('t')),f)+M(s,P(PALM,col('p'))+Object.keys(FG).map(c=>P(shapes[c],col('p')==col(c)?col(c):'none')).join(''),f)+Object.keys(FG).map(c=>{const x=M(s,P(shapes[c],col(c))+extra(c),f);return`<g ${s?'mask="url(#bm2)"':'mask="url(#bm)"'}>${x}</g>`}).join('');
+const life=(s,t=0,sh='filter="url(#sh)"')=>`<g ${sh}>${hand(s,'vol',()=>SK,c=>t?tint(s,t,c):'')}</g>`+M(s,
+ `<g clip-path="url(#pc)"><g filter="url(#soft)">${tend('#fff',13,.22)}${tend(DK,6,.13)}</g></g><g filter="url(#soft)">${knuck('#d98a68',.42)}</g><g filter="url(#soft2)">${webs('#8f4f30',4,.5)}${creases('#9a5636',2.6,.5)}</g>`
+ +nails(()=>t?'#fff3ec':'#f9d6c8','stroke="#c98468" stroke-width="2"')+Object.keys(FG).map(c=>Ln(`M${FG[c][0][0]-6} ${FG[c][0][1]-13}q-3 8 -2 15`,'#fff',3.5,'opacity=".85"')).join(''));
+const edge=(s,c,w)=>M(s,`<g mask="url(#hole)">${all(c,`stroke="${c}" stroke-width="${w}" stroke-linejoin="round"`)}</g>`);
+const STY=[
+ ['Lifelike hands','Soft light and shadow, with knuckles, nails and skin folds.',()=>both(s=>life(s))],
+ ['Lifelike hands with color tips','The same real hands. Each fingertip has the color of its key.',()=>both(s=>life(s,.85))],
+ ['See-through hands','Real hands you can see through, so the keys under them still show.',()=>both(s=>`<g opacity=".62">${life(s,.9,'')}</g>`+edge(s,'#fff6ea',7))],
+ ['Storybook hands','A clean drawing with a thin outline and light shading.',()=>both(s=>M(s,`<g filter="url(#sh)">${all('#8a4a2c',`stroke="#8a4a2c" stroke-width="9" stroke-linejoin="round"`)}</g>`+all('#f7cfb0')+`<g clip-path="url(#pc)">${P('M60 350C66 430 104 520 136 620V780H176C166 610 120 500 88 372Z','#e6ae8a','opacity=".7"')}</g>`+Object.keys(FG).map(c=>{const p=FG[c];return Ln('M'+p.slice(1,6).map(q=>`${q[0]-q[2]+6} ${q[1]}`).join('L'),'#e6ae8a',9,'opacity=".8"')}).join('')+webs('#8a4a2c',5)+creases('#b06c48',3.4)+tend('#e0a27c',5,.7)+nails(c=>c=='t'?'#fff0e6':COL[s?mir(c):c],'stroke="#8a4a2c" stroke-width="3"')))],
+ ['Color gloves','Snug gloves. Each finger is the color of its keys.',()=>both(s=>{const col=k=>k=='t'||k=='p'?'#fff4e6':COL[s?mir(k):k];return`<g filter="url(#sh)">${M(s,P(shapes.t,col('t')),'vol')}${M(s,P(PALM,col('p')),'vol')}${Object.keys(FG).map(c=>M(s,P(shapes[c],col(c)),'vol')).join('')}</g>`+M(s,Object.keys(FG).map(c=>{const[x,y,r]=FG[c][6];return Ln(`M${x-r+6} ${y+1}Q${x} ${y+10} ${x+r-6} ${y-1}`,'#fff4e6',20)}).join('')+`<g filter="url(#soft2)">${creases('#4a2b1f',2.4,.28)}</g>`+Ln('M188 376L204 470M257 368L250 470M322 376L298 470','#d9c2ab',5))+M(s,P('M124 600Q226 626 330 600L322 780H130Z','#ff8f86'),'vol')+M(s,Ln('M124 622Q226 648 328 622','#e66d66',5))})],
+ ['Yarn doll hands','Made like your new characters, with real hand shapes and knit sleeves.',()=>both(s=>hand(s,'yn',()=>'#efbd98')+M(s,`<g filter="url(#soft)">${knuck('#cf8a62',.5)}</g>`+webs('#a9633f',5,.6)+creases('#a9633f',3.4,.6))+M(s,nails(c=>c=='t'?'#fff0e6':COL[s?mir(c):c],''),'yn')+M(s,P('M112 590Q226 620 340 590L334 780H120Z','#7f63c4'),'yn')+M(s,P('M108 584Q226 616 344 584L342 630Q226 660 110 630Z','#a58ae0'),'yn')+M(s,Array.from({length:10},(_,i)=>Ln(`M${128+i*22} ${594+Math.sin(i/9*3.14)*13}v34`,'#7f63c4',4,'opacity=".6"')).join('')))]];
+const ON=['f'];
+const draw=(i,h=690)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 1028 ${h}" width="1028" height="${h}"><rect x="-14" y="-12" width="1028" height="${h}" fill="#c98058"/>${DEFS}${keys(ON)}${STY[i][2]()}</svg>`;
+(async()=>{const{chromium}=require('/opt/node-tools/node_modules/playwright');const b=await chromium.launch(),p=await b.newPage({viewport:{width:1028,height:690},deviceScaleFactor:1.5});fs.mkdirSync(OUT,{recursive:true});
+ for(let i=0;i<STY.length;i++){await p.setContent(`<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Andika:wght@700&display=block"><style>*{margin:0}svg{display:block}</style>`+draw(i));await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:path.join(OUT,`${i+1}.jpg`),type:'jpeg',quality:86})}
+ fs.writeFileSync(path.join(OUT,'list.json'),JSON.stringify(STY.map(s=>s.slice(0,2))));await b.close()})();

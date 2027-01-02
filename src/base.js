@@ -5,7 +5,8 @@ const P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
 const L=(d,c=INK,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const R=(x,y,w,h,r,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
 const svg=(b,w=200,h=220,o='')=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" ${o}>${b}</svg>`;
-const NS='stroke="none"';const eye=(x,y,r)=>E(x,y,r,r*1.15,'#fff')+E(x+r*.25,y+r*.1,r*.62,r*.75,INK,NS)+E(x+r*.45,y-r*.25,r*.24,r*.24,'#fff',NS);
+const NS='stroke="none"';// small, soft eyes. eyeW has a white ring, for dark faces
+const eyeW=(x,y,r)=>E(x,y,r,r*1.15,'#fff')+E(x+r*.25,y+r*.1,r*.62,r*.75,INK,NS)+E(x+r*.45,y-r*.25,r*.24,r*.24,'#fff',NS);const eye=(x,y,r)=>E(x,y,r*.5,r*.62,'#3a2626',NS)+E(x+r*.18,y-r*.24,r*.17,r*.2,'#fff',NS);
 const shadow=E(100,212,62,7,'rgba(0,0,0,.18)','stroke="none"');
 // chibi creature used for the dragon and the dino
 const beast=(m,l,d,a,wing)=>svg(shadow+
@@ -88,4 +89,4 @@ girl:[
  {n:'Ice Palace',who:'Snow Princess Elin',short:'Elin',hero:()=>girl({kind:'snow',hair:'#f4d777',dress:'#2c8fc9',dress2:'#c9efff',crown:'#dff6ff'}),it:'flake',things:'snowflakes',shot:'#fff',ac:'#125a8c',sky:['#7cc4ea','#eefaff'],deco:()=>P('M0 480L170 240L300 420L440 220L640 480Z','#b5def2')+P('M170 240L300 420L240 480H150ZM440 220L640 480H460Z','#94cbe6')+castle(860,500,1.15,'#e2f6ff','#a9dcf2','#4fb0dc')+hill(510,28,'#e4f5fd',16)+hill(556,14,'#fff')+dots(50,'#fff',480,3)},
  {n:'Rainbow Sky',who:'Star the unicorn',short:'Star',hero:uni,it:'star',things:'stars',shot:'#ffd34d',ac:'#b0267a',sky:['#58bdf0','#ffe3ef'],deco:()=>['#ff6b6b','#ffa64d','#ffe066','#6fd08c','#58a9ee'].map((c,i)=>`<ellipse cx="760" cy="520" rx="${390-i*30}" ry="${400-i*30}" fill="none" stroke="${c}" stroke-width="31"/>`).join('')+E(170,120,60,60,'#fff3a6')+cloud(390,490,2.2,'#fff',1)+cloud(1130,490,2.4,'#fff',1)+cloud(520,130,1)+cloud(1060,110,1.2)+hill(560,18,'#fff',14)+cloud(700,580,2.6,'#ffeaf3',1)+cloud(160,590,2.6,'#ffeaf3',1)}]};
 
-module.exports={E,P,L,R,G,INK,NS,svg,eye,shadow,beast,robot,knight,octo,girl,uni,bun,hill,cloud,castle,palm,tree,mush,bloom,dots,IT,W};
+module.exports={E,P,L,R,G,INK,NS,svg,eye,eyeW,shadow,beast,robot,knight,octo,girl,uni,bun,hill,cloud,castle,palm,tree,mush,bloom,dots,IT,W};

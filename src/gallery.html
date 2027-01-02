@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letras Viajeras game art</title>
+<meta name="claude:search" content="A numbered gallery of all %N% drawings in the Letras Viajeras typing game: people, animals, vehicles, saints, props, letter pieces and backgrounds. Find a drawing by number or name, tap it to see it bigger, and use its number to give notes. Also known as an art sheet, sprite sheet or character list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#221a2e);--ink:light-dark(#3a2030,#fbeff0);--soft:light-dark(#6f5564,#cdb9cb);--top:light-dark(#f59a9f,#7a2f52);--hit:light-dark(#1f7f86,#7fdde0);--plate:light-dark(#dff1f0,#3b3350);--no:light-dark(#fff,#221a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+header{background:var(--top);padding:28px max(4vw,16px) 0;text-align:center}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px;font-weight:600}
+header p{margin:0 auto 14px;max-width:46ch}
+#cast{display:flex;justify-content:center;max-width:1100px;margin:auto;overflow:hidden}#cast .pic{flex:0 0 clamp(90px,14vw,150px);margin-inline:-1.2%}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(4vw,16px);border-bottom:2px solid var(--plate);display:grid;gap:8px}
+nav div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:22px;background:var(--plate);min-height:42px}
+input{font:inherit;color:inherit;width:100%;max-width:420px;min-height:44px;border:2px solid var(--hit);border-radius:22px;background:var(--bg);padding:0 18px}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+section{padding:26px max(4vw,16px) 10px;max-width:1320px;margin:auto}h2{font-size:28px;margin:0 0 14px;font-weight:600}h2 small{font-size:16px;color:var(--soft);font-weight:500}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:22px 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#scenes ol{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+li button{all:unset;cursor:zoom-in;display:block;width:100%;position:relative;border-radius:16px;background:var(--plate)}li button:focus-visible{outline:3px solid var(--hit)}
+.pic{display:block;aspect-ratio:1;background-repeat:no-repeat}.w{aspect-ratio:560/310;border-radius:16px}
+b{position:absolute;left:8px;top:8px;background:var(--hit);color:var(--no);border-radius:16px;padding:2px 11px;font-weight:600;font-size:18px}
+li p{margin:7px 2px 0;line-height:1.25}li small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+dialog{border:0;border-radius:24px;background:var(--plate);color:var(--ink);padding:18px;width:min(92vw,620px);text-align:center}dialog::backdrop{background:#1a1020b0}dialog p{font-size:22px;margin:8px 0 12px}
+dialog button{font:inherit;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--hit);color:var(--no);cursor:pointer;margin:0 4px}
+[hidden]{display:none!important}
+@media(max-width:480px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}#scenes ol{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>Letras Viajeras game art</h1><p>All %N% drawings, each with its own number. Tell me the number and what to change, like “12: smaller crown.”</p><div id="cast" aria-hidden="true"></div></header>
+<nav aria-label="Sections"><input id="find" type="search" placeholder="Find a number or name" aria-label="Find a number or name"><div id="links"></div></nav>
+<main id="all"></main><p id="none" hidden style="text-align:center;padding:40px">No drawing matches that.</p>
+<dialog id="big"><div id="bigpic"></div><p id="bigname"></p><button id="prev">Back</button><button id="next">Next</button><button id="shut">Close</button></dialog>
+<script>{
+const SEC=/*SEC*/,DATA=[/*DATA*/],HERO=/*HERO*/,$=i=>document.getElementById(i);
+const pic=d=>`<span class="pic${d.s=='scenes'?' w':''}" style="background-image:url(${d.f});background-size:${d.c*100}% ${d.r*100}%;background-position:${d.c>1?d.x/(d.c-1)*100:0}% ${d.r>1?d.y/(d.r-1)*100:0}%"></span>`;
+$('cast').innerHTML=HERO.map(pic).join('');
+$('links').innerHTML=SEC.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('');
+$('all').innerHTML=SEC.map(([id,n])=>{const l=DATA.filter(d=>d.s==id);return`<section id="${id}"><h2>${n} <small>${l.length}</small></h2><ol>${l.map(d=>`<li data-n="${d.n}"><button aria-label="Number ${d.n}, ${d.t}. See it bigger">${pic(d)}<b>${d.n}</b></button><p>${d.t}<small>${d.w}</small></p></li>`).join('')}</ol></section>`}).join('');
+let at=0;const show=i=>{at=(i+DATA.length)%DATA.length;const d=DATA[at];$('bigpic').innerHTML=pic(d);$('bigname').textContent=d.n+'. '+d.t;if(!$('big').open)$('big').showModal()};
+$('all').onclick=e=>{if(e.target.closest('button'))show(DATA.findIndex(d=>d.n==e.target.closest('li').dataset.n))};
+$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('big').close();$('big').onclick=e=>{if(e.target==$('big'))$('big').close()};
+$('big').onkeydown=e=>{if(e.key=='ArrowRight')show(at+1);if(e.key=='ArrowLeft')show(at-1)};
+$('find').oninput=()=>{const q=$('find').value.trim().toLowerCase();let any=0;document.querySelectorAll('section').forEach(s=>{let k=0;s.querySelectorAll('li').forEach(li=>{const ok=!q||(/^\d+$/.test(q)?li.dataset.n==q:li.textContent.toLowerCase().includes(q));li.hidden=!ok;k+=ok});s.hidden=!k;any+=k});$('none').hidden=!!any;if(q)scrollTo(0,$('all').offsetTop-140)};
+}</script></body></html>
