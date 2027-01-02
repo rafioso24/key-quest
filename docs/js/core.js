@@ -21,11 +21,28 @@ const LEVELS = [
  {t: '1 2 3', n: '123'}, {t: '4 5 6', n: '456'}, {t: '7 8 9 0', n: '7890'}, {t: 'Counting', w: ['3 cats', '2 dogs', '5 ducks', '4 pigs', '10 bees', '7 fish', '6 frogs']},
  {t: 'Big letters', caps: 1, w: ['Mom', 'Dad', 'Sam', 'Ana', 'Max', 'Lily', 'Ben', 'Zoe']},
  {t: 'Sentences', s: ['I see a cat.', 'We can go.', 'My dog is big.', 'I like red.', 'The sun is up.']},
- {t: 'More sentences', s: ['The frog can hop.', 'I see 3 ducks.', 'We like to play.', 'You can see the star.', 'My hat is blue.']},
- {t: 'Long sentences', s: ['The little bee likes the big flower.', 'We can go to the park and play.', 'My mom and dad love me.', 'The red bus is at the house.']},
- {t: 'A story', s: ['Max has a dog.', 'The dog can run fast.', 'It ran to the big tree.', 'Max ran too.', 'They had fun!'.replace('!', '.')]},
- {t: 'All keys speed', w: 'jump quick zebra vest wax yes 8 9 cozy big'.split(' '), s: ['The quick fox can jump over 2 logs.', 'We had pizza at 6 and cake at 7.'], last: 1}];
-const PARTS = [['Home row', 0, 7], ['Top row', 7, 13], ['Bottom row', 13, 18], ['Words', 18, 24], ['Numbers', 24, 28], ['Sentences', 28, 34]];
+ {t: 'More sentences', s: ['The frog can hop.', 'I see 3 ducks.', 'We like to play.', 'Be kind to all.', 'My hat is blue.']},
+ {t: 'Wise sayings', s: ['Slow and steady wins the race.', 'Look before you leap.', 'Many hands make light work.', 'Where there is a will there is a way.']},
+ {t: 'A story', ord: 1, s: ['Max has a dog.', 'The dog can run fast.', 'It ran to the big tree.', 'Max ran too.', 'They had fun.']},
+ {t: 'All keys speed', w: 'jump quick zebra vest wax yes 8 9 cozy big'.split(' '), s: ['The quick fox can jump over 2 logs.', 'We had pizza at 6 and cake at 7.']},
+ {t: 'Short paragraphs', n: ',', s: ['The sun is up, and I am glad. We can go out to play.', 'I have a dog, a cat, and a fish. They are my friends.']},
+ {t: 'The Tortoise and the Hare', ord: 1, s: ['The hare can run fast. The tortoise is slow, but he does not stop. The hare takes a nap. The tortoise wins the race.']},
+ {t: 'The Crow and the Pitcher', ord: 1, s: ['The crow is thirsty. The water is too low. The crow drops in stones, one by one. The water comes up, and he has a drink.']},
+ {t: 'Great works', s: ['The Lord is my shepherd; I shall not want.', 'Twinkle, twinkle, little star, how I wonder what you are.', 'To thine own self be true.', 'In the beginning God created the heaven and the earth.']},
+ {t: 'We the People', s: ['We the People of the United States, in Order to form a more perfect Union.', 'All men are created equal.', 'Proclaim liberty throughout all the land.', 'Out of many, one.']},
+ {t: 'The big party', ord: 1, last: 1, s: ['All the letters are home. The whole town has a party. The friends sing, the bell rings, and we all dance.']}];
+// Spanish words. No accents and no n with a tilde, so a US keyboard can type all of them
+const ESW = {6: 'sal sala gas ala hada falda gafas salsa alas', 12: 'oso gato pato pera rosa queso flor perro jugo helado', 18: 'sol mar pan uva luz pez tren nube', 19: 'vaca mono zorro abeja cebra conejo caballo gallina', 20: 'gato pato luna cuna rana lana foca boca queso hueso', 21: 'rojo azul verde rosado negro blanco gris naranja morado amarillo', 22: 'el la yo mi un una es con los muy', 23: 'un gato|mi perro|la luna|el sol|yo veo|una flor', 27: '3 gatos|2 perros|5 patos|4 osos|10 abejas|7 peces|6 ranas', 28: 'Ana Luis Mateo Sara Leo Luz Diego Rosa', 33: 'kiwi taxi yate zapato queso jugo 8 9 web grande'};
+const ESS = {29: 'Yo veo un gato.|Me gusta el pan.|Mi perro es grande.|El sol sale.|Vamos a jugar.', 30: 'La rana salta.|Yo veo 3 patos.|Todos somos amigos.|La luna brilla.|Mi casa es azul.', 31: 'Poco a poco se va lejos.|Querer es poder.|Manos a la obra.|Grano a grano llena la gallina el buche.', 32: 'Leo tiene un perro.|El perro corre mucho.|Corre hasta el lago.|Leo corre con su perro.|Los dos son felices.', 33: 'El zorro come 2 kiwis en el taxi.|Hay pizza a las 6 y pastel a las 7.',
+ 34: 'Hoy hace sol. Vamos al parque, todos juntos.|Tengo un perro, un gato y un pez. Son mis amigos.', 35: 'La liebre corre mucho. La tortuga va despacio, pero no para. La liebre se duerme. La tortuga llega primero.', 36: 'El cuervo tiene sed. Hay poca agua en la jarra. El cuervo echa piedras, una por una. El agua sube y el cuervo bebe.', 37: 'Cultivo una rosa blanca.', 39: 'Todas las letras ya viven en casa. Hoy hay una gran fiesta. Cantan los amigos, suena la campana y todos bailan.'};
+const ESPIC = {sal: '🧂', sala: '🛋️', ala: '🪽', hada: '🧚', falda: '👗', gafas: '👓', salsa: '🫙', alas: '🕊️', gas: '⛽', oso: '🐻', gato: '🐱', pato: '🦆', pera: '🍐', rosa: '🌹', queso: '🧀', flor: '🌸', perro: '🐶', jugo: '🧃', helado: '🍦', sol: '☀️', mar: '🌊', pan: '🍞', uva: '🍇', luz: '💡', pez: '🐠', tren: '🚂', nube: '☁️', vaca: '🐮', mono: '🐵', zorro: '🦊', abeja: '🐝', cebra: '🦓', conejo: '🐰', caballo: '🐴', gallina: '🐔', luna: '🌙', cuna: '🛏️', rana: '🐸', lana: '🧶', foca: '🦭', boca: '👄', hueso: '🦴', rojo: '🔴', azul: '🔵', verde: '🟢', rosado: '🩷', negro: '⚫', blanco: '⚪', gris: '🩶', naranja: '🟠', morado: '🟣', amarillo: '🟡', kiwi: '🥝', taxi: '🚕', yate: '🛥️', zapato: '👞', web: '🕸️',
+ piedra: '🪨', honda: '🪃', oveja: '🐑', valle: '🏞️', fuerte: '💪', grande: '🐘', salto: '🤸', madera: '🪵', rueda: '🛞', puerta: '🚪', torre: '🗼', soldado: '💂', muro: '🧱', nieve: '❄️', cielo: '🌤️', manto: '🧥', amor: '❤️', stone: '🪨', sling: '🪃', sheep: '🐑', valley: '🏞️', brave: '💪', big: '🐘', little: '🐭', jump: '🤸', wood: '🪵', wheel: '🛞', gate: '🚪', tower: '🗼', soldier: '💂', wall: '🧱', rose: '🌹', snow: '❄️', hill: '⛰️', flower: '🌸', cloak: '🧥', light: '💡', love: '❤️'};
+Object.assign(PIC, ESPIC);
+// who wrote it
+const BY = {'The Lord is my shepherd; I shall not want.': 'Psalm 23', 'Twinkle, twinkle, little star, how I wonder what you are.': 'Jane Taylor', 'To thine own self be true.': 'William Shakespeare', 'In the beginning God created the heaven and the earth.': 'Genesis 1:1', 'Cultivo una rosa blanca.': 'José Martí', 'We the People of the United States, in Order to form a more perfect Union.': 'The Constitution', 'All men are created equal.': 'The Declaration of Independence', 'Proclaim liberty throughout all the land.': 'Leviticus 25, and the Liberty Bell', 'Out of many, one.': 'E pluribus unum'};
+const EN = LEVELS.map(l => ({w: l.w, s: l.s}));
+function setLang(x) { LEVELS.forEach((l, i) => { Object.assign(l, EN[i]); if (x !== 'es') return; if (ESW[i]) l.w = ESW[i].split(/\|/.test(ESW[i]) ? '|' : ' '); if (ESS[i]) l.s = i === 37 ? [...EN[i].s, ESS[i]] : ESS[i].split('|'); }); }
+const PARTS = [['Home row', 0, 7], ['Top row', 7, 13], ['Bottom row', 13, 18], ['Words', 18, 24], ['Numbers', 24, 28], ['Sentences', 28, 34], ['Paragraphs', 34, 40]];
 const uniq = s => [...new Set(s)].join('');
 const learned = i => uniq(LEVELS.slice(0, i + 1).map(l => l.n || '').join(''));
 const isLetterish = c => c !== ' ';
@@ -51,6 +68,7 @@ const chunk = (a, k) => { const o = []; for (let i = 0; i < a.length; i += k) o.
 // the steps in a level: learn, lots of repeats, then free play games
 function steps(i) {
   const l = LEVELS[i];
+  if (l.s && !l.w) return [...(l.n ? [{g: 'learn', d: 0, name: 'Learn'}] : []), {g: 'sent', d: 0, name: 'Practice'}, {g: 'sent', d: 1, name: 'Again'}, {g: 'race', d: 0, name: 'Play'}];
   if (l.s) return [{g: 'sent', d: 0, name: 'Practice'}, {g: 'sent', d: 1, name: 'Again'}, {g: 'race', d: 0, name: 'Play'}];
   if (l.w && !l.n) return [{g: 'word', d: 0, name: 'Practice'}, {g: 'word', d: 1, name: 'Again'}, {g: 'play', d: 0, name: 'Play'}, {g: 'race', d: 1, name: 'Race'}];
   if (l.n === ' ') return [{g: 'learn', d: 0, name: 'Learn'}, {g: 'word', d: 0, name: 'Practice'}, {g: 'word', d: 1, name: 'Again'}, {g: 'race', d: 1, name: 'Race'}];
@@ -70,33 +88,61 @@ function buildStep(i, s, hard, r) {
   const l = LEVELS[i], st = steps(i)[s], known = learned(i); hard = hard || []; r = r || Math.random;
   const fresh = l.mix ? known : l.n || '', old = l.mix ? '' : known, b = {...st, level: i, step: s, pool: known, glow: 1200};
   if (st.g === 'learn') {
-    const ks = [...l.n]; b.prompts = []; const rep = ks.length > 3 ? 2 : 3;
-    ks.forEach(k => b.prompts.push(...Array(rep).fill(k))); b.prompts.push(...shuffle(ks, r), ...shuffle(ks, r)); b.pool = l.n; b.glow = 0;
+    const ks = [...l.n]; b.prompts = []; const rep = ks.length > 3 ? 2 : ks.length > 1 ? 5 : 3;
+    ks.forEach(k => b.prompts.push(...Array(rep).fill(k))); b.prompts.push(...shuffle(ks, r), ...shuffle(ks, r), ...(ks.length < 3 ? shuffle(ks, r) : [])); b.pool = l.n; b.glow = 0;
   } else if (st.g === 'row') {
-    if (st.d === 0) { const [a, c] = [l.n[0], l.n[1]], e = l.n[2] || a, f = l.n[3] || c; b.prompts = [a.repeat(4), c.repeat(4), ...(l.n.length > 2 ? [e.repeat(4)] : []), ...(l.n.length > 3 ? [f.repeat(4)] : []), a + a + c + c, a + c + a + c, c + a + e + f]; b.pool = l.n; b.glow = 0; }
-    else { const n = i < 4 ? 25 : 30; b.prompts = chunk(keyList(n, fresh, i === 0 ? '' : old, hard, r, st.d === 1 ? .7 : .45), 5); b.glow = st.d === 1 ? 400 : 1200; }
-  } else if (st.g === 'word') { b.prompts = st.d ? shuffle(l.w, r) : [...l.w]; if (!st.d && !l.pairs) b.prompts = b.prompts.flatMap(w => w.length < 5 && l.w.length < 9 ? [w, w] : [w]); b.glow = st.d ? 2200 : 900; }
-  else if (st.g === 'sent') { b.prompts = st.d ? shuffle(l.s, r) : [...l.s]; if (l.t === 'A story') b.prompts = [...l.s]; b.glow = st.d ? 2500 : 1200; }
-  else if (st.g === 'listen') { b.rounds = listenRounds(12, fresh, known, hard, r); b.glow = 4000; b.t = Math.round(11000 - 120 * i); }
-  else if (st.g === 'race') { b.prompts = l.s ? shuffle(l.s, r).slice(0, 2) : shuffle(l.w, r).slice(0, 6); b.per = Math.round((i < 13 ? 3300 : 2900 - 35 * (i - 13)) * (st.d ? 1 : 1.1)); b.glow = 1800; }
-  else if (l.w) { Object.assign(b, speed(i, st.d, Math.max(...l.w.map(w => w.length)))); b.tokens = shuffle(l.w, r).slice(0, 8); }
-  else { Object.assign(b, speed(i, st.d, 1)); b.tokens = keyList(st.d ? 18 : 14, fresh, i === 0 ? '' : old, hard, r, .6); }
+    if (st.d === 0) { const [a, c] = [l.n[0], l.n[1]], e = l.n[2] || a, f = l.n[3] || c; b.prompts = [a.repeat(4), c.repeat(4), ...(l.n.length > 2 ? [e.repeat(4)] : []), ...(l.n.length > 3 ? [f.repeat(4)] : []), a + a + c + c, a + c + a + c, c + a + e + f, c + c + a + a, e + f + e + f, a + c + c + a, f + e + c + a]; b.pool = l.n; b.glow = 0; }
+    else { const n = 45; b.prompts = chunk(keyList(n, fresh, i === 0 ? '' : old, hard, r, st.d === 1 ? .7 : .45), 5); b.glow = st.d === 1 ? 400 : 1200; }
+  } else if (st.g === 'word') { b.prompts = st.d ? again(l.w, Math.max(16, l.w.length), r) : [...l.w]; if (!st.d && !l.pairs) b.prompts = b.prompts.flatMap(w => w.length < 5 && l.w.length < 9 ? [w, w] : [w]); b.glow = st.d ? 2200 : 900; }
+  else if (st.g === 'sent') { b.prompts = st.d ? shuffle(l.s, r) : [...l.s]; if (l.ord) b.prompts = [...l.s]; b.glow = st.d ? 2500 : 1200; }
+  else if (st.g === 'listen') { b.rounds = listenRounds(18, fresh, known, hard, r); b.glow = 4000; b.t = Math.round(11000 - 120 * i); }
+  else if (st.g === 'race') { b.prompts = l.s ? shuffle(l.s, r).slice(0, i > 33 ? 2 : 4) : again(l.w, 12, r); b.per = Math.round((i < 13 ? 3300 : 2900 - 35 * (i - 13)) * (st.d ? 1 : 1.1)); b.glow = 1800; }
+  else if (l.w) { Object.assign(b, speed(i, st.d, Math.max(...l.w.map(w => w.length)))); b.tokens = again(l.w, 14, r); }
+  else { Object.assign(b, speed(i, st.d, 1)); b.tokens = keyList(st.d ? 36 : 28, fresh, i === 0 ? '' : old, hard, r, .6); }
   return b;
 }
+// n words, going round the list again when it runs out
+const again = (w, n, r) => { let a = []; while (a.length < n) { const q = shuffle(w, r); if (a.length && w.length > 1 && q[0] === a[a.length - 1]) q.push(q.shift()); a = a.concat(q); } return a.slice(0, n); };
 function listenRounds(n, fresh, known, hard, r) {
   return keyList(n, fresh, known, hard, r, .6).map(c => { const o = shuffle([...known].filter(x => x !== c && isLetterish(x)), r).slice(0, 2); return {c, opts: shuffle([c, ...o], r)}; });
 }
 // free play uses every key learned so far
-const FREE = ['rain', 'cone', 'pop', 'slide', 'peek', 'race', 'listen'];
+const FREE = ['rain', 'order', 'memo', 'path', 'race', 'listen'];
+const ORDERS = [4, 4, 4, 5, 5, 5, 6, 6], MEMO = [1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4], split = (a, l) => l.map(k => a.splice(0, k).join('')), sum = l => l.reduce((x, y) => x + y, 0);
 function buildFree(g, top, hard, r) {
   r = r || Math.random; const known = learned(top), b = {g, free: 1, level: -1, step: 0, pool: known, d: 1, name: 'Free play'}, sp = speed(Math.min(top, 24), 0, 1), ks = n => keyList(n, known, '', hard || [], r, 1);
-  if (g === 'race') return {...b, prompts: chunk(ks(24), 6), per: Math.round(2900 - 30 * top), glow: 1800};
-  if (g === 'listen') return {...b, rounds: listenRounds(12, known, known, hard || [], r), t: 9500 - 80 * top, glow: 4000};
-  return {...b, ...sp, play: g, g: 'play', glow: 1500, tokens: ks(g === 'cone' ? 14 : 20)};
+  if (g === 'race') return {...b, prompts: chunk(ks(42), 6), per: Math.round(2900 - 30 * top), glow: 1800};
+  if (g === 'listen') return {...b, rounds: listenRounds(18, known, known, hard || [], r), t: 9500 - 80 * top, glow: 4000};
+  if (g === 'order') return {...b, play: 'cone', orders: split([...ks(sum(ORDERS))], ORDERS), wait: Math.round(3400 - 45 * top), who: ['c1', 'bunny0', 'c2', 'robot0', 'pets0', 'c0', 'unicorn0', 'dragon0'], glow: 1500};
+  if (g === 'memo') { const m = top < 2 ? MEMO.map(k => Math.min(k, 3)) : MEMO; return {...b, sets: split([...ks(sum(m))], m)}; }
+  if (g === 'path') { const w = [...known].filter(isLetterish), hot = (hard || []).filter(c => w.includes(c)); return {...b, maps: 3, pace: Math.max(2600, 5200 - 70 * top), glow: 5000, draw: used => { const a = [...w, ...hot, ...hot].filter(c => !used.includes(c)); return pick(a.length ? a : [...'asdfjkl'], r); }}; }
+  return {...b, ...sp, play: g, g: 'play', glow: 1500, tokens: ks(36)};
 }
 // extra practice: mostly the hard keys, mixed with easy ones
 function buildTricky(hard, top, r) { r = r || Math.random; const known = learned(top); const a = []; for (let i = 0; i < 5; i++) { const h = hard[i % hard.length]; a.push(h.repeat(3) + pick([...known].filter(isLetterish), r) + h); } return {g: 'row', level: -2, step: 0, d: 0, name: 'Tricky keys', pool: uniq(known), prompts: [...a, ...chunk(keyList(10, hard, known, [], r, .7), 5)], glow: 0}; }
+// the stops that end a land: the big job, a bonus and the hidden photo. Y = the story, x = language
+const STOPS = ['job', 'bonus', 'pic'];
+function buildStop(Y, k, kind, x, r) { r = r || Math.random; const L = Y.LANDS[k], J = L[kind], known = learned(L.to - 1), xi = x === 'es' ? 0 : 1, abc = known.replace(/[^a-z]/g, '');
+  const b = {level: -3, step: 0, land: k, stop: kind, pool: known, d: 1, glow: 1800, name: kind, goal: J.goal}, text = J.w || J.s;
+  const quiz = (n, f) => ({...b, g: 'listen', quiz: 1, t: 15000, glow: 7000, rounds: Array.from({length: n}, f)}), ltr = n => shuffle(abc, r).slice(0, n);
+  if (kind === 'pic') return {...b, g: 'row', goal: {k: 'tiles', p: J[0]}, prompts: chunk(keyList(36, known, '', [], r, 1), 4)};
+  if (kind === 'job') {
+    if (k === 0) return {...b, g: 'row', way: 'home', letters: 1, prompts: chunk(keyList(50, known, '', [], r, 1), 5), per: 4000};
+    if (k === 1) { const bag = shuffle(Y.OWN, r); return quiz(16, (_, i) => { const t = bag[i % bag.length], o = shuffle([t, ...shuffle(Y.OWN.filter(y => y !== t), r).slice(0, 2)], r), c = ltr(3); return {c: c[o.indexOf(t)], opts: c, show: o.map(y => y[0]), ask: t[1]}; }); }
+    if (k === 3) return {...b, g: 'play', play: 'goose', max: 1, t: 7000, gap: 900, tokens: keyList(22, known, '', [], r, 1)};
+    return {...b, g: L.job.s ? 'sent' : k === 4 ? 'word' : 'race', prompts: [...text[xi]], per: 2900};
+  }
+  if (J.k === 'light') return {...b, g: 'row', way: 'light', prompts: chunk(keyList(40, known, '', [], r, 1), 5)};
+  if (J.k === 'build') return {...b, g: 'word', goal: {k: 'build', p: J.p}, prompts: [...J.w[xi]]};
+  if (J.k === 'stars') { const n = Y.FIG[J.fig].s.length, m = n < 10 ? n * 3 : n * 2; return {...b, g: 'row', goal: {k: 'stars', fig: J.fig}, prompts: chunk(keyList(m, known, '', [], r, 1), 4)}; }
+  if (J.k === 'odd') { const q = shuffle(Y.ODD, r); return quiz(12, (_, i) => { const e = [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(q[i])].map(y => y.segment), o = shuffle(e, r), c = ltr(4); return {c: c[o.indexOf(e[3])], opts: c, show: o}; }); }
+  if (J.k === 'next') { const q = shuffle(Y.NEXT, r), all = [...new Set(Y.NEXT.map(y => y.split('|')[1]))]; return quiz(12, (_, i) => { const [row, a] = q[i % q.length].split('|'), e = [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(row)].map(y => y.segment), o = shuffle([...new Set([a, ...e, ...shuffle(all, r)])].slice(0, 3), r), c = ltr(3); return {c: c[o.indexOf(a)], opts: c, show: o, row: [...e, '❓']}; }); }
+  let was = 0; return quiz(12, () => { let n; do n = 1 + Math.floor(r() * 9); while (n === was); was = n; const o = new Set([n]); while (o.size < 3) o.add(Math.max(1, Math.min(9, n + Math.floor(r() * 5) - 2)) === n ? 1 + Math.floor(r() * 9) : Math.max(1, Math.min(9, n + Math.floor(r() * 5) - 2))); return {c: String(n), opts: [...o].sort().map(String), row: Array(n).fill(pick(Y.COUNT, r))}; });
+}
 /* ---- scoring ---- */
+// words a minute: five keys make a word
+const wpm = (hit, sec) => sec > 0 ? Math.round(hit / 5 / (sec / 60)) : 0;
+const accuracy = (hit, bad) => hit + bad ? Math.floor(hit / (hit + bad) * 100) : 0;
 const percent = (hit, bad, lost) => hit + bad + lost ? Math.floor(hit / (hit + bad + lost) * 100) : 0;
 const stars = p => p >= 95 ? 3 : p >= 85 ? 2 : p >= PASS ? 1 : 0;
 const points = (run, missed) => missed ? 50 : 100 + Math.min(run, 10) * 10;
@@ -104,7 +150,7 @@ const points = (run, missed) => missed ? 50 : 100 + Math.min(run, 10) * 10;
 const same = (want, got) => /[A-Z]/.test(want) ? want === got : want === String(got).toLowerCase();
 /* ---- saving ---- */
 const num = (v, a, b) => Math.max(a, Math.min(b, Math.floor(+v) || 0));
-const newPlayer = (id, name, av) => ({id, name: name || '', av: av || 'c0', mode: 'girl', best: {}, hist: [], keys: {}, badges: {}, pts: 0, hits: 0, days: [], free: {}});
+const newPlayer = (id, name, av) => ({id, name: name || '', av: av || 'c0', mode: 'girl', best: {}, hist: [], keys: {}, badges: {}, pts: 0, hits: 0, days: [], free: {}, seen: [], stops: {}});
 function cleanPlayer(o, i) {
   const p = newPlayer(String(o && o.id || 'p' + i).replace(/\W/g, '').slice(0, 20) || 'p' + i); if (!o || typeof o !== 'object') return p;
   p.name = String(o.name || '').replace(/[<>&"]/g, '').slice(0, 16); p.av = /^[a-z]+\d?$/.test(o.av) ? o.av : 'c0'; p.mode = o.mode === 'boy' ? 'boy' : 'girl'; p.pts = num(o.pts, 0, 1e9); p.hits = num(o.hits, 0, 1e9);
@@ -112,20 +158,28 @@ function cleanPlayer(o, i) {
   for (const [k, v] of Object.entries(o.free || {})) if (FREE.includes(k)) p.free[k] = num(v, 0, 100);
   for (const [k, v] of Object.entries(o.keys || {})) if (k.length === 1 && FINGER[k] != null && Array.isArray(v)) p.keys[k] = [num(v[0], 0, 1e6), num(v[1], 0, 1e6)];
   for (const b of BADGES) if (o.badges && o.badges[b.id]) p.badges[b.id] = num(o.badges[b.id], 1, 1e14);
-  p.hist = (Array.isArray(o.hist) ? o.hist : []).slice(0, 200).map(h => ({t: num(h.t, 0, 1e14), l: Math.max(-2, Math.min(LEVELS.length - 1, Math.floor(+h.l) || 0)), s: num(h.s, 0, 9), g: /^[a-z]+$/.test(h.g) ? h.g : 'row', p: num(h.p, 0, 100), st: num(h.st, 0, 3), pts: num(h.pts, 0, 1e7), sec: num(h.sec, 0, 1e5)}));
-  p.days = (Array.isArray(o.days) ? o.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-60); return p;
+  p.hist = (Array.isArray(o.hist) ? o.hist : []).slice(0, 200).map(h => ({t: num(h.t, 0, 1e14), l: Math.max(-3, Math.min(LEVELS.length - 1, Math.floor(+h.l) || 0)), s: num(h.s, 0, 9), g: /^[a-z]+\d?$/.test(h.g) ? h.g : 'row', p: num(h.p, 0, 100), st: num(h.st, 0, 3), pts: num(h.pts, 0, 1e7), sec: num(h.sec, 0, 1e5), ...(h.w ? {w: num(h.w, 1, 400), a: num(h.a, 0, 100)} : {})}));
+  p.days = (Array.isArray(o.days) ? o.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-60); p.seen = (Array.isArray(o.seen) ? o.seen : []).filter(x => /^[a-z0-9]{2,12}$/.test(x)).slice(0, 60); for (const [k, v] of Object.entries(o.stops || {})) if (/^(job|bonus|pic)[0-7]$/.test(k)) p.stops[k] = num(v, 0, 100);
+  // a save from before the lands: lands already finished count as done
+  if (!o.stops) for (let k = 0; k < 8; k++) if (part(p, k * 5, k * 5 + 5)) p.stops['job' + k] = PASS;
+  return p;
 }
 function cleanSave(o) {
-  const s = {v: 2, cur: 0, voice: 'heart', music: true, open: false, players: []}; if (!o || typeof o !== 'object') o = {};
+  const s = {v: 2, vv: 2, at: 0, cur: 0, lang: 'es', vo: {es: 'alex', en: 'michael'}, music: true, open: false, players: []}; if (!o || typeof o !== 'object') o = {};
   s.players = (Array.isArray(o.players) ? o.players : []).slice(0, 8).map(cleanPlayer); if (!s.players.length) s.players = [newPlayer('p0', 'Player 1', 'c0')];
-  s.cur = num(o.cur, 0, s.players.length - 1); s.voice = ['heart', 'bella', 'michael'].includes(o.voice) ? o.voice : 'heart'; s.music = o.music !== false; s.open = o.open === true; return s;
+  s.cur = num(o.cur, 0, s.players.length - 1); s.lang = o.lang === 'en' ? 'en' : 'es'; const v = o.vv === 2 && o.vo || {en: o.voice === 'heart' ? '' : o.voice}; /* the brighter voices came with vv 2: start everyone on them */ if (['dora', 'alex'].includes(v.es)) s.vo.es = v.es; if (['heart', 'bella', 'michael'].includes(v.en)) s.vo.en = v.en; s.music = o.music !== false; s.at = num(o.at, 0, 1e14); s.open = o.open === true; return s;
 }
+const played = s => !!s && s.players.some(p => p.hist.length || Object.keys(p.best).length);
+function choose(here, file, last) { if (!file || !played(file)) return 'here'; if (!played(here)) return 'file'; if (here.at === file.at) return 'same'; const f = file.at > (last || 0), h = here.at > (last || 0); return last && f !== h ? (f ? 'file' : 'here') : 'ask'; }
 function levelInfo(p, i) {
   const b = steps(i).map((_, s) => p.best[i + '.' + s]), passed = b.map(x => x >= PASS), done = passed.every(Boolean), tried = b.filter(x => x != null);
   const pct = tried.length ? Math.floor(tried.reduce((a, x) => a + x, 0) / tried.length) : 0; let next = passed.indexOf(false); if (next < 0) next = 0;
   return {best: b, passed, done, pct, stars: done ? stars(pct) : 0, next, count: passed.filter(Boolean).length, total: b.length};
 }
-const levelOpen = (p, i, all) => all || i === 0 || levelInfo(p, i - 1).done;
+// a new land opens when the last big job is done. Levels already played stay open
+const landDone = (p, k) => p.stops['job' + k] >= PASS;
+const levelOpen = (p, i, all) => all || i === 0 || levelInfo(p, i).count > 0 || levelInfo(p, i - 1).done && (i % 5 !== 0 || landDone(p, i / 5 - 1));
+const stopOpen = (p, k, kind, all) => all || (kind === 'job' ? part(p, k * 5, k * 5 + 5) : landDone(p, k));
 const stepOpen = (p, i, s, all) => all || s === 0 || levelInfo(p, i).passed.slice(0, s).every(Boolean);
 const topDone = p => { let t = -1; for (let i = 0; i < LEVELS.length && levelInfo(p, i).done; i++) t = i; return t; };
 const totalStars = p => LEVELS.reduce((a, _, i) => a + levelInfo(p, i).stars, 0);
@@ -140,19 +194,22 @@ const BADGES = [
  {id: 'stars10', e: '🌟', n: '10 stars', d: 'Earn 10 stars', f: p => totalStars(p) >= 10}, {id: 'stars50', e: '🏆', n: '50 stars', d: 'Earn 50 stars', f: p => totalStars(p) >= 50},
  {id: 'home', e: '🏠', n: 'Home row hero', d: 'Finish the home row', f: p => part(p, 0, 7)}, {id: 'top', e: '⛰️', n: 'Top row hero', d: 'Finish the top row', f: p => part(p, 7, 13)}, {id: 'bottom', e: '🐠', n: 'Bottom row hero', d: 'Finish the bottom row', f: p => part(p, 13, 18)},
  {id: 'words', e: '📖', n: 'Word reader', d: 'Finish the words', f: p => part(p, 18, 24)}, {id: 'nums', e: '🔢', n: 'Number whiz', d: 'Finish the numbers', f: p => part(p, 24, 28)}, {id: 'sent', e: '✍️', n: 'Story writer', d: 'Finish sentences', f: p => part(p, 28, 32)},
+ {id: 'para', e: '📜', n: 'Paragraph pro', d: 'Finish the paragraphs', f: p => part(p, 34, 40)}, {id: 'wpm10', e: '🚗', n: '10 words a minute', d: 'Type 10 words a minute', f: (p, a) => a.w >= 10 && a.p >= PASS}, {id: 'wpm20', e: '🚀', n: '20 words a minute', d: 'Type 20 words a minute', f: (p, a) => a.w >= 20 && a.p >= PASS},
  {id: 'keys1000', e: '🎹', n: '1,000 keys', d: 'Hit 1,000 right keys', f: p => p.hits >= 1000}, {id: 'days3', e: '📅', n: '3 days', d: 'Play on 3 days', f: p => p.days.length >= 3}, {id: 'days10', e: '🗓️', n: '10 days', d: 'Play on 10 days', f: p => p.days.length >= 10},
  {id: 'fixed', e: '🔧', n: 'Key fixer', d: 'Get 3 stars on tricky keys', f: (p, a) => a.l === -2 && a.p >= 95}];
+['ant 🐜 Prudence', 'royal ⚖️ Justice', 'giant 🦁 Courage', 'goose 🥚 Self-control', 'roses 🌹 Faith', 'boat 🌈 Hope', 'road ❤️ Love', 'bell 🔔 Liberty'].forEach((x, k) => { const [id, e, n] = x.split(' '); BADGES.push({id, e, n, d: 'Finish the big job in land ' + (k + 1), v: 1, f: p => landDone(p, k)}); });
 // add one finished game. a = {l, s, g, hit, bad, lost, pts, best, sec, keys:{k:[right, wrong]}, t}
 function record(p, a) {
   const pc = percent(a.hit, a.bad, a.lost), st = stars(pc), t = a.t || Date.now(), was = a.l >= 0 && levelInfo(p, a.l).done, before = a.l >= 0 ? levelInfo(p, a.l).pct : 0;
-  p.hist.unshift({t, l: a.l, s: a.s, g: a.g, p: pc, st, pts: a.pts || 0, sec: a.sec || 0}); p.hist.length = Math.min(p.hist.length, 200);
-  if (a.l >= 0) { const k = a.l + '.' + a.s; p.best[k] = Math.max(p.best[k] || 0, pc); } else if (a.l === -1) p.free[a.g] = Math.max(p.free[a.g] || 0, pc);
+  p.hist.unshift({t, l: a.l, s: a.s, g: a.g, p: pc, st, pts: a.pts || 0, sec: a.sec || 0, ...(a.w ? {w: a.w, a: a.a} : {})}); p.hist.length = Math.min(p.hist.length, 200);
+  if (a.l >= 0) { const k = a.l + '.' + a.s; p.best[k] = Math.max(p.best[k] || 0, pc); } else if (a.l === -3) a.was = p.stops[a.g], p.stops[a.g] = Math.max(p.stops[a.g] || 0, pc); else if (a.l === -1) p.free[a.g] = Math.max(p.free[a.g] || 0, pc);
   for (const [k, [h, m]] of Object.entries(a.keys || {})) { const c = k.toLowerCase(); if (FINGER[c] == null) continue; const o = p.keys[c] || [0, 0]; let n = [o[0] + h, o[1] + m]; if (n[0] + n[1] > 40) n = n.map(x => Math.round(x / 2)); p.keys[c] = n; }
   p.pts += a.pts || 0; p.hits += a.hit; const d = dayOf(t); if (!p.days.includes(d)) p.days.push(d);
-  const q = {...a, p: pc}, badges = BADGES.filter(b => !p.badges[b.id] && b.f(p, q)); badges.forEach(b => p.badges[b.id] = t);
+  const q = {...a, p: pc}, firstTime = a.l === -3 && pc >= PASS && !(a.was >= PASS), badges = BADGES.filter(b => !p.badges[b.id] && b.f(p, q)); badges.forEach(b => p.badges[b.id] = t);
   const now = a.l >= 0 && levelInfo(p, a.l);
-  return {p: pc, stars: st, pass: st > 0, badges, levelDone: !!now && now.done && !was, level: now || null, better: !!now && now.pct > before};
+  return {p: pc, stars: st, pass: st > 0, badges, levelDone: !!now && now.done && !was, level: now || null, stopDone: firstTime, better: !!now && now.pct > before};
 }
-const api = {PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
+setLang('es');
+const api = {chunk, choose, played, ESW, ESS, BY, STOPS, setLang, landDone, stopOpen, PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, buildStop, wpm, accuracy, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KQ = api;
 })(typeof window === 'undefined' ? globalThis : window);
