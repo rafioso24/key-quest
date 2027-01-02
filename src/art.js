@@ -122,7 +122,7 @@ for(const[n,[g,c]]of Object.entries(GL)){out['s-'+n]=[1434,795,S(1434,795,SC[n](
 out.babyboy=[448,500,S(448,500,paper(strip(beast('#ff8a5c','#fff0b8','#a33b12','#31c3c0',1))),'-12 -18 224 250')];out.babygirl=[448,500,S(448,500,clay(strip(bun())),'-12 -18 224 250')];
 [['#7a4a2e','#2a1e22','#8f6fd0','#d9ccff'],['#ffdcc0','#d9622a','#2fa9a6','#c4f0ea'],['#f3c49c','#6b3c20','#f5a52a','#ffe3a0']].forEach(([skin,hair,dress,dress2],i)=>out['c'+i]=[448,500,S(448,500,felt(strip(girl({kind:'x',skin,hair,dress,dress2,trim:'#ffc53d'})),1.8),'-12 -18 224 250')]);
 eval(fs.readFileSync(path.join(__dirname,'art3.js'),'utf8'));
-eval(fs.readFileSync(path.join(__dirname,'dolls.js'),'utf8'));
+eval(['dolls.js','moves.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n'));
 module.exports=out;
 if(require.main===module)(async()=>{const{chromium}=require('/opt/node-tools/node_modules/playwright');const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1434,height:900}});const f=new RegExp(process.argv[2]||'.');const dir=path.join(__dirname,'../game/art');
  let tot=0;for(const[n,[w,h,s]]of Object.entries(out)){if(!f.test(n))continue;await pg.setContent(`<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@700&display=block"><style>*{margin:0}body{background:transparent}svg{display:block}</style>${s}`);await pg.evaluate(()=>document.fonts.ready);

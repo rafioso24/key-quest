@@ -27,10 +27,29 @@ const score=()=>{$('#pt').textContent=R.pts;const p=pct(),e=$('#pc');e.textConte
 const tally=(c,ok)=>{const o=R.keys[c]=R.keys[c]||[0,0];o[ok?0:1]++};
 const bar=f=>$('#lf i').style.width=Math.min(100,f*100)+'%';
 // the ballerina strikes a real ballet pose for each right key, and drops it after a wrong one
-const POSES=['plie','passe','arab','fifth','att','second','jete'];let pz=0;
-function pose(k){const s=KQI('ballet0');st.querySelectorAll('#hero img,#xg img,.xp img').forEach(i=>{if(i.getAttribute('src')!==s)return;const a=i.parentNode;a.querySelector('.pz')?.remove();i.style.visibility=k?'hidden':'';if(!k)return;if(getComputedStyle(a).position=='static')a.style.position='relative';const b=document.createElement('img');b.className='pz';b.alt='';b.src=KQI('bal-'+k);a.append(b)})}
-function good(c,miss){pose(POSES[pz++%7]);R.hit++;R.run++;R.best=Math.max(R.best,R.run);R.pts+=C.points(R.run,miss);tally(c,1);score();fx.hit(R.run);if(R.run%10==0){const w=['wow','super','great','cool'][R.run/10%4];yay(L({wow:'Wow!',super:'Super!',great:'Great!',cool:'Cool!'}[w]));return w}return''}
-function wrong(c){pose();R.bad++;R.run=0;tally(c,0);score();fx.no();mark(true);hop(H(),'shake')}
+/* real moves: each right key shows the next move of the character (moves.js). Things on wheels, wings or water move the whole drawing instead */
+const IDLE={i:0,t:0},CAR=/^(race|jeep|monster|trash|farm|police|toys0|train|bike|fire|build)/,AIR=/^(fly|balloon|toys1|space0|deep|sea|bird|crow|harbor)/,AN={
+ wheelie:[{},{rotate:'-16deg',translate:'0 -6%'},{rotate:'-12deg',translate:'0 -5%'},{}],bump:[{},{translate:'0 -14%',rotate:'5deg'},{translate:'0 0'},{translate:'0 -5%',rotate:'-3deg'},{}],rush:[{},{translate:'-8% 0',rotate:'-3deg'},{translate:'14% 0',rotate:'3deg'},{}],brake:[{},{rotate:'9deg',translate:'3% -4%'},{}],
+ swoop:[{},{translate:'6% 12%',rotate:'12deg'},{translate:'10% -14%',rotate:'-14deg'},{}],rise:[{},{translate:'0 -20%',rotate:'-8deg'},{}],rock:[{},{rotate:'12deg'},{rotate:'-12deg'},{rotate:'6deg'},{}],glide:[{},{translate:'16% -6%',rotate:'5deg'},{translate:'-5% 3%',rotate:'-4deg'},{}],
+ jump:[{},{translate:'0 4%'},{translate:'0 -24%'},{}],lean:[{},{rotate:'-13deg'},{rotate:'13deg'},{}],stomp:[{},{translate:'-4% -9%',rotate:'-8deg'},{translate:'0 0'},{translate:'4% -9%',rotate:'8deg'},{}],nod:[{},{rotate:'14deg',translate:'5% 0'},{},{rotate:'10deg',translate:'4% 0'},{}]},
+ AK={car:['wheelie','bump','rush','brake'],air:['swoop','rise','rock','glide'],own:['jump','lean','stomp','nod']};
+const mvOf=h=>{const e=window.KQM?.[h],m=(e?.m||[]).map(x=>/^bal-/.test(x)?x:`m-${h}-${x}`);return m.length>3?m:[...m,...AK[CAR.test(h)?'car':AIR.test(h)?'air':'own']]};
+let PZ={},PC={},PI={};
+// fetch a character's pictures before the first key
+function poses(){PZ={};PC={};PI={};clearTimeout(IDLE.t);if(TM.glass)return;const hs=new Set([TM.me,TM.eater,...TM.heroes].filter(Boolean));hs.forEach(h=>PZ[KQI(h)]=h);
+ const now=new Set([...st.querySelectorAll('#hero img,#xg img,.xp img')].map(i=>PZ[i.getAttribute('src')]).filter(Boolean));now.forEach(h=>{const e=window.KQM?.[h]||{};[...mvOf(h).filter(m=>!AN[m]),...(e.s?[`m-${h}-sad`]:[]),...(e.i?[`m-${h}-blink`,`m-${h}-look`]:[])].forEach(m=>{const i=PC[m]=new Image;i.src=KQI(m)})});rest()}
+// kind: 'go' = next move, 'sad' = a miss, 'yes' = a cheer at the end, 'blink' or 'look' = standing still, '' = stand
+function pose(kind){if(TM.glass)return;const was={};st.querySelectorAll('#hero img,#xg img,.xp img').forEach(i=>{const h=PZ[i.getAttribute('src')];if(!h||i.className=='pz')return;const a=i.parentNode,e=window.KQM?.[h]||{},l=mvOf(h);let m='',g=e.g;
+  if(kind=='go')m=was[h]??=l[(PI[h]=(PI[h]??-1)+1)%l.length];else if(kind=='yes')m=l.find(x=>/-(cheer|goal|gem|loot|done|land|wings|rear|proud|yes|crown|jete|hat|up|clap|jump|leap|lift|bow)$/.test(x))||l[0];
+  else if(kind=='sad'){m=e.s?`m-${h}-sad`:'';g=e.s}else if(kind&&e.i){m=`m-${h}-${kind}`;g=[1,0,0]}
+  a.querySelector('.pz')?.remove();i.style.visibility='';i.getAnimations().forEach(x=>x.id=='pz'&&x.cancel());if(!m)return;
+  if(AN[m]||!PC[m]?.complete||!PC[m].naturalWidth){if(!calm&&kind!='blink'&&kind!='look')i.animate(AN[m]||AN.jump,{duration:420,easing:'ease-in-out',id:'pz'});return}
+  const k=Math.min(i.offsetWidth/i.naturalWidth,i.offsetHeight/i.naturalHeight);if(!k)return;const H=i.naturalHeight*k,low=/100%$/.test(getComputedStyle(i).objectPosition)?i.offsetHeight:(i.offsetHeight+H)/2;
+  if(getComputedStyle(a).position=='static')a.style.position='relative';const b=document.createElement('img'),ht=H*g[0];b.className='pz'+(/^(blink|look)$/.test(kind)?' st':'');b.alt='';b.src=PC[m].src;b.style.cssText=`height:${ht}px;left:${i.offsetLeft+i.offsetWidth/2+g[2]*H}px;top:${i.offsetTop+low+g[1]*H-ht}px`;i.style.visibility='hidden';a.append(b)})}
+// nobody typing: stand, then blink and look toward the letters now and then
+function rest(ms=1900){clearTimeout(IDLE.t);if(calm||TM.glass)return;const my=over;IDLE.t=setTimeout(()=>{if(over!==my||!R?.on)return;const k=['','look','blink','','blink'][IDLE.i++%5];pose(k);rest(k=='blink'?150:k=='look'?1300:1700)},ms)}
+function good(c,miss){IDLE.i=0;pose('go');rest();R.hit++;R.run++;R.best=Math.max(R.best,R.run);R.pts+=C.points(R.run,miss);tally(c,1);score();fx.hit(R.run);if(R.run%10==0){const w=['wow','super','great','cool'][R.run/10%4];yay(L({wow:'Wow!',super:'Super!',great:'Great!',cool:'Cool!'}[w]));return w}return''}
+function wrong(c){IDLE.i=0;pose('sad');rest();R.bad++;R.run=0;tally(c,0);score();fx.no();mark(true);hop(H(),'shake')}
 /* ---- little animations ---- */
 const COL=['#ffc94a','#4fb3a9','#fff','#ff4f8b'];
 function bits(x,y,m=12){if(calm)return;for(let i=0;i<m;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${x}px;top:${y}px;background:${COL[i%4]}`;st.append(b);const a=i/m*6.28,d=50+Math.random()*90;b.animate([{transform:'scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+30}px) scale(.3)`,opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>b.remove()}}
@@ -152,14 +171,14 @@ function dress(b,th){if(b.level>=0&&!b.stop){const w=th.way,cap=w=='order';
 G.run=async(b,theme,title,cb,opt={})=>{stop();const my=over={};if(window.KQPR){await KQPR;if(over!==my)return}B=dress({...b},theme);TM=theme;done=cb;if(B.g=='play'&&!B.play)B.play=TM.games[B.d]||'rain';if(B.play=='cone'&&B.tokens?.[0].length>1)B.play='rain';
  R={on:true,hit:0,bad:0,lost:0,pts:0,run:0,best:0,keys:{}};pi=ci=typed=slots=0;G.slip=false;lane=-1;left=B.tokens?[...B.tokens]:[];n=left.length;A.wake();A.tune=A.pickTune(B.level,document.body.className,B.stop,B.land);A.restart();stage();setGoal();keys();score();bar(0);mark();$('#lv').textContent=title;
  const im=[...st.querySelectorAll('img')].map(i=>i.decode?.().catch(()=>{}));
- if(opt.teach){await place(opt.taught);if(over!==my)return}
+ poses();if(opt.teach){await place(opt.taught);if(over!==my)return}
  await ready(title,opt);if(over!==my)return;await Promise.race([Promise.all(im),wait(1500)]);if(over!==my)return;
  if(B.play=='cone'&&!KQX[B.x]){fx.bell();await H().animate([{transform:'translateX(140%)'},{transform:'none'}],{duration:calm?1:700,easing:'ease-out'}).finished;if(over!==my)return;const q=document.createElement('div');q.className='bub';q.textContent=L('Ice cream, please!');st.append(q);await wait(1500*G.ms);q.remove();if(over!==my)return}
- playing=true;document.activeElement?.blur?.();t0=performance.now();if(KQX[B.x]){XG=KQX[B.x](tools());mark()}else if(B.g=='play')spawn();else if(B.g=='listen')newRound();else{newPrompt();if(B.g=='race'){move();startRace()}}};
+ playing=true;document.activeElement?.blur?.();t0=performance.now();if(KQX[B.x]){XG=KQX[B.x](tools());mark();poses()}else if(B.g=='play')spawn();else if(B.g=='listen')newRound();else{newPrompt();if(B.g=='race'){move();startRace()}}};
 // what the three big free play games (free.js) may use
 const tools=()=>({th:TM,PIC:C.PIC,B,st,$,show,fx,pic,piece,sweet,good,wrong,mark,bar,finish,same:C.same,hero:TM.me||TM.heroes[0],token:()=>over,ms:x=>x*G.ms,hop:(e,k)=>hop(e||H(),k),bits:e=>{const[x,y]=mid(e);bits(x,y,10)},hold:a=>{hold=[a]},
  lost:(k,c)=>{R.lost+=k;R.run=0;if(c)tally(c,0);score();fx.miss()},newCone:k=>{n=k;slots=0;$('#cone').innerHTML=`<svg viewBox="0 0 300 480">${coneBase()}<g id="sc"></g><g id="fa"></g><g id="to"></g></svg>`},top:(o,p)=>{addPiece(o,p);const[x,y]=mid($('#cone'));bits(x,y-40,6);$('#cone').animate([{transform:'translateX(-50%) scale(1.06,.94)'},{transform:'translateX(-50%)'}],{duration:220})}});
-async function finish(){playing=false;[spawnT,nagT,hintT,lateT].forEach(clearTimeout);if(rival){rival.onfinish=null;rival.pause()}const my=over;R.on=false;const p=C.percent(R.hit,R.bad,R.lost),s=C.stars(p);mark();R.sec=Math.round((performance.now()-t0)/1000);
+async function finish(){playing=false;[spawnT,nagT,hintT,lateT].forEach(clearTimeout);if(rival){rival.onfinish=null;rival.pause()}const my=over;R.on=false;const p=C.percent(R.hit,R.bad,R.lost),s=C.stars(p);mark();clearTimeout(IDLE.t);pose(s?'yes':'sad');R.sec=Math.round((performance.now()-t0)/1000);
  if(s){fx.win();if(GL)await wait(450*G.ms);if(over!==my)return;goalDone();yay(L(B.g=='race'?'You win!':B.play=='cone'?'Yum!':'Yay!'));const[x,y]=mid(H());bits(x,y,26);const m=TM.glass?.2:1;H().animate([{transform:'none'},{transform:`translateY(${-20*m}%) rotate(${-6*m}deg)`},{transform:'none'},{transform:`translateY(${-20*m}%) rotate(${6*m}deg)`},{transform:'none'}],{duration:1000})}else fx.sad();
  await wait((s?(GL?2100:1200):R.beat?1500:700)*G.ms);if(over===my)done({hit:R.hit,bad:R.bad,lost:R.lost,pts:R.pts,best:R.best,keys:R.keys,sec:R.sec,...(['word','sent'].includes(B.g)||B.g=='race'&&/[a-z]{3}/i.test(B.prompts.join(''))&&!B.letters&&!B.free?{w:Math.max(1,C.wpm(R.hit,(performance.now()-t0)/1000)),a:C.accuracy(R.hit,R.bad)}:{})})}
 /* ---- hands on the home keys ---- */
