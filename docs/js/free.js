@@ -11,7 +11,7 @@ X.order=T=>{const{B,$,show,fx}=T;let o=-1,i=0,slip=false,ps=[],an=null,ok=false,
   setTimeout(()=>{if(T.token()===my)next()},T.ms(1450))};
  const next=()=>{o++;if(o>=B.orders.length)return T.finish();i=0;slip=false;const s=B.orders[o];T.newCone(s.length);ps=[...s].map((_,j)=>T.piece(j));$('#cone').getAnimations().forEach(a=>a.cancel());const h=H();h.getAnimations().forEach(a=>a.cancel());h.innerHTML=T.pic(B.who[o%B.who.length]);h.animate([{translate:'150% 0'},{translate:'0 0'}],{duration:T.ms(500),easing:'ease-out'});fx.bell();
   draw();e.firstElementChild.animate([{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:T.ms(300)});ok=true;T.mark();
-  an=e.querySelector('.pt i').animate([{width:'100%',background:'#58b866'},{background:'#ffc94a',offset:.55},{width:0,background:'#ef5a4c'}],{duration:T.ms(B.wait*s.length+2500),fill:'forwards'});T.hold(an);
+  if(!B.wait){e.querySelector('.pt').classList.add('no');return}an=e.querySelector('.pt i').animate([{width:'100%',background:'#58b866'},{background:'#ffc94a',offset:.55},{width:0,background:'#ef5a4c'}],{duration:T.ms(B.wait*s.length+2500),fill:'forwards'});T.hold(an);
   an.onfinish=()=>{if(!ok)return;T.lost(s.length-i,s[i]);done+=s.length-i;T.bar(done/all);leave(true)}};
  next();
  return{want:()=>ok?B.orders[o][i]:'',press(k){if(!ok)return;const s=B.orders[o],c=s[i];if(!T.same(c,k)){slip=true;T.wrong(c);e.querySelector('.nx')?.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:220});return}

@@ -127,11 +127,12 @@ function buildStop(Y, k, kind, x, r) { r = r || Math.random; const L = Y.LANDS[k
   const quiz = (n, f) => ({...b, g: 'listen', quiz: 1, t: 15000, glow: 7000, rounds: Array.from({length: n}, f)}), ltr = n => shuffle(abc, r).slice(0, n);
   if (kind === 'pic') return {...b, g: 'row', goal: {k: 'tiles', p: J[0]}, prompts: chunk(keyList(36, known, '', [], r, 1), 4)};
   if (kind === 'job') {
-    if (k === 0) return {...b, g: 'race', letters: 1, tempt: 1, prompts: chunk(keyList(50, known, '', [], r, 1), 5), per: 3000};
+    if (k === 0) return {...b, g: 'row', way: 'home', letters: 1, prompts: chunk(keyList(50, known, '', [], r, 1), 5), per: 4000};
     if (k === 1) { const bag = shuffle(Y.OWN, r); return quiz(16, (_, i) => { const t = bag[i % bag.length], o = shuffle([t, ...shuffle(Y.OWN.filter(y => y !== t), r).slice(0, 2)], r), c = ltr(3); return {c: c[o.indexOf(t)], opts: c, show: o.map(y => y[0]), ask: t[1]}; }); }
     if (k === 3) return {...b, g: 'play', play: 'goose', max: 1, t: 7000, gap: 900, tokens: keyList(22, known, '', [], r, 1)};
     return {...b, g: L.job.s ? 'sent' : k === 4 ? 'word' : 'race', prompts: [...text[xi]], per: 2900};
   }
+  if (J.k === 'light') return {...b, g: 'row', way: 'light', prompts: chunk(keyList(40, known, '', [], r, 1), 5)};
   if (J.k === 'build') return {...b, g: 'word', goal: {k: 'build', p: J.p}, prompts: [...J.w[xi]]};
   if (J.k === 'stars') { const n = Y.FIG[J.fig].s.length, m = n < 10 ? n * 3 : n * 2; return {...b, g: 'row', goal: {k: 'stars', fig: J.fig}, prompts: chunk(keyList(m, known, '', [], r, 1), 4)}; }
   if (J.k === 'odd') { const q = shuffle(Y.ODD, r); return quiz(12, (_, i) => { const e = [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(q[i])].map(y => y.segment), o = shuffle(e, r), c = ltr(4); return {c: c[o.indexOf(e[3])], opts: c, show: o}; }); }
@@ -209,6 +210,6 @@ function record(p, a) {
   return {p: pc, stars: st, pass: st > 0, badges, levelDone: !!now && now.done && !was, level: now || null, stopDone: firstTime, better: !!now && now.pct > before};
 }
 setLang('es');
-const api = {choose, played, ESW, ESS, BY, STOPS, setLang, landDone, stopOpen, PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, buildStop, wpm, accuracy, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
+const api = {chunk, choose, played, ESW, ESS, BY, STOPS, setLang, landDone, stopOpen, PASS, FINGER, PIC, LEVELS, PARTS, FREE, BADGES, learned, steps, speed, keyList, buildStep, buildFree, buildTricky, buildStop, wpm, accuracy, percent, stars, points, same, newPlayer, cleanPlayer, cleanSave, levelInfo, levelOpen, stepOpen, topDone, totalStars, tricky, record, dayOf};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KQ = api;
 })(typeof window === 'undefined' ? globalThis : window);

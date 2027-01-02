@@ -3,16 +3,16 @@
 (function (root) {
 const LANDS = [
 {id: 'ant', n: ['Pueblo Hormiga', 'Ant Town'], scene: 'ants', who: 'ant0', badge: '🐜',
- hi: ['¡Ayuda! Ya casi llega la nieve y la despensa está vacía. ¿Ayudamos a la hormiga?', 'Help! The snow is almost here, and the pantry is empty. Shall we help Ant?'],
- job: {n: ['¡Ya viene la nieve!', 'Here comes the snow!'], go: ['¡Llena la despensa antes de la nieve! No bailes todavía.', 'Fill the pantry before the snow! No dancing yet.'], fin: ['¡La despensa está llena!', 'The pantry is full!'], sad: ['¡Uy! La nieve llegó primero.', 'Uh oh! The snow got here first.'], scene: 'ants', heroes: ['ant0'], item: 'seed', goal: {k: 'fill', p: 'g-pantry'}, over: 's-antsnow', e: '❄️'},
- after: [['antsnow', 'ant0', '¡Llegó la nieve! La hormiga está calentita y tiene mucha comida.', 'The snow is here! Ant is warm and has lots of food.'], ['antsnow', 'hopper0', 'Toc, toc. ¡Brrr! El saltamontes tiene frío y hambre.', 'Knock, knock. Brrr! Grasshopper is cold and hungry.'], ['ants', 'ant0 hopper0', '«Pasa», dijo la hormiga. «¡Ahora sí, a bailar!»', '"Come in," said Ant. "Now we can dance!"'], ['ants', '', '¡Te preparaste a tiempo! Eso se llama prudencia.', 'You got ready in time! That is called prudence.']],
- bonus: {k: 'odd', n: ['¿Cuál no va?', 'Which one does not belong?'], go: ['Uno no va con los demás. Presiona su letra.', 'One does not belong. Press its letter.'], e: '🤔'},
+ hi: ['¡Hola! Soy la hormiga. Hoy va a llover. ¿Me ayudas con mis amigos?', 'Hi! I am Ant. Rain is coming today. Will you help me and my friends?'],
+ job: {n: ['¡Ya viene la lluvia!', 'Here comes the rain!'], go: ['¡Ya viene la lluvia! Lleva a los animalitos a la casa antes de que se mojen.', 'Here comes the rain! Get the animals into the house before they get wet.'], fin: ['¡Todos están en casa, sequitos!', 'Everyone is home and dry!'], sad: ['¡Uy! La lluvia llegó primero y se mojaron.', 'Uh oh! The rain got here first, and they all got wet.'], scene: 'ants', heroes: ['ant0'], item: 'seed', goal: {k: 'build', p: 'g-house'}, e: '🌧️'},
+ after: [['ants', 'ant0 pets0 bunny0', '¡Cuánta lluvia! Pero todos están en casa, calentitos.', 'So much rain! But everyone is warm at home.'], ['ants', 'hopper0', 'Toc, toc. ¡El saltamontes se quedó afuera y está mojado!', 'Knock, knock. Grasshopper stayed outside, and now he is wet!'], ['ants', 'ant0 hopper0', '«Pasa», dijo la hormiga. «¡Aquí cabemos todos!»', '"Come in," said Ant. "There is room for everyone!"'], ['ants', '', '¡Te preparaste a tiempo! Eso se llama prudencia.', 'You got ready in time! That is called prudence.']],
+ bonus: {k: 'light', n: ['Las luciérnagas', 'Fireflies'], go: ['¡Está muy oscuro! Enciende las luciérnagas.', 'It is so dark! Light up the fireflies.'], scene: 'night', heroes: ['ant0'], item: 'firefly', e: '✨'},
  pic: ['m-parthenon', '¡Es el Partenón!', 'It is the Parthenon!']},
 {id: 'royal', n: ['El Enredo Real', 'The Royal Mix-Up'], scene: 'queen', who: 'queen0', badge: '⚖️',
  hi: ['¡Qué enredo! El viento revolvió las cosas de todos en el castillo.', 'What a mix-up! The wind jumbled everyone\'s things in the castle.'],
  job: {n: ['¿De quién es?', 'Whose is it?'], go: ['Dale a cada quien lo suyo. Presiona la letra del dueño.', 'Give each thing back. Press the letter of its owner.'], fin: ['¡Todos tienen sus cosas!', 'Everyone has their things back!'], sad: ['¡Uy! Todavía hay cosas perdidas.', 'Uh oh! Some things are still lost.'], scene: 'queen', heroes: ['queen0'], item: 'queen', e: '👑'},
  after: [['queen', 'queen0 bunny0 knight0', 'La reina tiene su corona y el conejo tiene su zanahoria.', 'The queen has her crown, and the bunny has his carrot.'], ['queen', 'pirate0 cookies0', '«¡Gracias! Ya nadie está triste», dijeron todos.', '"Thank you! Nobody is sad now," they all said.'], ['queen', '', 'Cada quien tiene lo suyo. Eso se llama justicia.', 'Everyone has what is theirs. That is called justice.']],
- bonus: {k: 'next', n: ['¿Qué sigue?', 'What comes next?'], go: ['Mira el orden. ¿Qué sigue? Presiona su letra.', 'Look at the pattern. What comes next? Press its letter.'], e: '🧩'},
+ bonus: {k: 'stars', n: ['El cisne de estrellas', 'The swan in the stars'], go: ['Une las estrellas. ¿Qué pájaro es?', 'Join the stars. What bird is it?'], e: '🌟', fig: 'swan', after: [['night', '', '¡Es el Cisne! Lo puedes buscar en el cielo de verano.', 'It is Cygnus, the Swan! Look for it in the summer sky.']]},
  pic: ['m-jerusalem', '¡Es Jerusalén!', 'It is Jerusalem!']},
 {id: 'giant', n: ['El Valle del Gigante', "The Giant's Valley"], scene: 'valley', who: 'giant0', badge: '🦁',
  hi: ['¡Bum, bum, bum! Viene un gigante. El pastorcito no se esconde.', 'Boom, boom, boom! A giant is coming. The little shepherd does not hide.'],
@@ -24,13 +24,13 @@ const LANDS = [
  hi: ['Esta gansa pone huevos de oro, ¡pero solo uno a la vez!', 'This goose lays golden eggs, but only one at a time!'],
  job: {n: ['Un huevo a la vez', 'One egg at a time'], go: ['Espera el huevo y luego presiona su letra. ¡Sin prisa!', 'Wait for the egg, then press its letter. No rushing!'], fin: ['¡El nido está lleno de oro!', 'The nest is full of gold!'], sad: ['¡Uy! La gansa se asustó. Más despacio.', 'Uh oh! The goose got scared. Go slower.'], scene: 'farm', heroes: ['goose0'], item: 'goldegg', goal: {k: 'fill', p: 'g-nest'}, e: '🥚'},
  after: [['farm', 'goose0', 'La gansa está feliz porque supiste esperar.', 'The goose is happy because you knew how to wait.'], ['farm', '', 'Poco a poco, sin prisa. Eso se llama templanza.', 'Little by little, with no rush. That is called self-control.']],
- bonus: {k: 'stars', n: ['El cisne de estrellas', 'The swan in the stars'], go: ['Une las estrellas. ¿Qué pájaro es?', 'Join the stars. What bird is it?'], e: '🌟', fig: 'swan', after: [['night', '', '¡Es el Cisne! Lo puedes buscar en el cielo de verano.', 'It is Cygnus, the Swan! Look for it in the summer sky.']]},
+ bonus: {k: 'next', n: ['¿Qué sigue?', 'What comes next?'], go: ['Mira el orden. ¿Qué sigue? Presiona su letra.', 'Look at the pattern. What comes next? Press its letter.'], e: '🧩'},
  pic: ['m-pyramids', '¡Son las pirámides de Egipto!', 'They are the pyramids of Egypt!']},
 {id: 'roses', n: ['Rosas en Invierno', 'Roses in Winter'], scene: 'snowhill', who: 'rose0', badge: '🌹',
  hi: ['¿Rosas en la nieve? Nadie lo cree. ¡Vamos a ver!', 'Roses in the snow? Nobody believes it. Let\'s go see!'],
  job: {n: ['Rosas en la nieve', 'Roses in the snow'], go: ['Cada palabra hace crecer una rosa. ¡Llena el cerro!', 'Each word grows a rose. Fill the hill!'], fin: ['¡El cerro está lleno de rosas!', 'The hill is full of roses!'], sad: ['Faltan rosas. ¡Otra vez!', 'We need more roses. Try again!'], scene: 'snowhill', heroes: ['juan0'], item: 'saints', goal: {k: 'slots', p: 'roses'}, e: '🌹', w: [['rosa', 'nieve', 'cielo', 'flor', 'manto', 'luz', 'rojo', 'amor'], ['rose', 'snow', 'hill', 'flower', 'cloak', 'light', 'red', 'love']]},
  after: [['snowhill', 'juan0', 'Juan Diego juntó las rosas en su manto.', 'Juan Diego gathered the roses in his cloak.'], ['guad', 'guad0', 'Abrió el manto, ¡y ahí estaba la Virgen de Guadalupe!', 'He opened it, and there was Our Lady of Guadalupe!'], ['snowhill', '', 'Creíste antes de verlo. Eso se llama fe.', 'You believed before you could see. That is called faith.']],
- bonus: {k: 'stars', n: ['La Osa Mayor', 'The Big Dipper'], go: ['Une las estrellas para hallar el camino.', 'Join the stars to find the way.'], e: '🌟', fig: 'dipper', after: [['night', '', 'Parece un cucharón. ¡Y te ayuda a hallar el norte!', 'It looks like a big spoon. And it helps you find north!']]},
+ bonus: {k: 'odd', n: ['¿Cuál no va?', 'Which one does not belong?'], go: ['Uno no va con los demás. Presiona su letra.', 'One does not belong. Press its letter.'], e: '🤔'},
  pic: ['m-guadalupe', '¡Es la Basílica de Guadalupe!', 'It is the Basilica of Guadalupe!']},
 {id: 'boat', n: ['El Gran Barco', 'The Big Boat'], scene: 'harbor', who: 'g-ark', badge: '🌈',
  hi: ['¡Va a llover muchísimo! Hay que subir a los animales al barco.', 'It is going to rain and rain! Let\'s get the animals on the boat.'],
@@ -57,35 +57,35 @@ const END = [['¡Lo lograste! Todas las letras están en casa.', 'You did it! Al
 // the job in each level: how | picture | thing to carry (blank = the usual one) | Spanish | English | what pops out at the end
 // build = put it together, fill = fill it up, feed = it eats and grows, clear = chase it off, free = take the net away, go = get there
 const G = {
-girl: `build|g-cone||¡Arma un helado gigante!|Build a giant ice cream!
-build|g-crown||¡Arma la corona de la princesa!|Build the princess's crown!
-build|g-tutu||¡Haz el vestido de la bailarina!|Make the dancer's dress!
-fill|g-chest||¡Llena el cofre para ayudar al pueblo!|Fill the chest to help the town!
-fill|g-vase||¡Llena el florero!|Fill the vase!
-feed|g-bfly||¡Dale flores a la mariposa!|Feed the butterfly!
+girl: `build|g-cone||¡Arma un helado para cada amigo!|Make an ice cream for each friend!
+build|g-crown||¡Salta las piedras y junta las joyas!|Hop on the stones and get the jewels!
+build|g-tutu||¡Baila en cada luz!|Dance in every light!
+fill|g-chest||¡Dale una moneda a cada amigo!|Give a coin to each friend!
+build|g-bouquet||¡Haz un ramo de flores!|Make a bouquet of flowers!
+feed|g-bfly||¡La oruga come y se hace mariposa!|The caterpillar eats and turns into a butterfly!
 build|g-sandcastle||¡Haz un castillo de arena!|Build a sand castle!
-build|g-rainbow||¡Pinta el arcoíris con estrellas!|Light up the rainbow with stars!
+build|g-rainbow||¡Enciende las estrellas!|Light up the stars!
 fill|g-basket||¡Junta rosas para regalar!|Gather roses to give away!
-build|g-cross||¡Haz una cruz en el bosque!|Make a cross in the woods!
-build|g-bike||¡Arma la bicicleta!|Put the bike together!
-fill|g-jar||¡Llena el frasco de galletas!|Fill the cookie jar!
-build|g-necklace||¡Haz un collar de conchas!|Make a shell necklace!
-build|g-mush||¡Haz la casita del hada!|Build the fairy's house!
-build|g-icecastle||¡Haz un castillo de hielo!|Build an ice castle!
+build|g-cross||¡Limpia los vitrales para ver a los santos!|Wipe the windows to see the saints!
+build|g-bike||¡Ve en bicicleta hasta la meta!|Ride your bike to the finish!
+fill|g-jar||¡Dale galletas a cada amigo!|Give cookies to each friend!
+fill|g-chest||¡Busca tesoros en la arena!|Dig for treasure in the sand!
+build|g-mush||¡Enciende el jardín de las hadas!|Light up the fairy garden!
+build|g-icecastle||¡Patina hasta cada luz!|Skate to every light!
 feed|horse1|farm|¡Dale manzanas al caballo!|Feed the horse apples!
-feed|pets0|bone|¡Dale huesitos al perrito!|Feed the puppy!
-fill|g-table||¡Pon la mesa para el té!|Set the table for tea!
-build|g-dress||¡Cose un vestido de gala!|Sew a fancy dress!
-fill|g-jewelbox||¡Guarda los anillos en su caja!|Put the rings in their box!
-fill|g-post||¡Mete los aros en el poste!|Toss the rings on the post!
-build|g-hotair||¡Infla el globo!|Fill up the hot air balloon!
+feed|pets0|bone|¡Dale un hueso a cada animalito!|Give a bone to each pet!
+fill|g-table||¡Sirve el té a tus amigos!|Serve tea to your friends!
+build|g-dress||¡Pinta los vestidos!|Paint the dresses!
+fill|g-jewelbox||¡Guarda las joyas en su caja!|Put the jewels in their box!
+fill|g-post||¡Salta hasta el otro lado!|Jump to the other side!
+build|g-hotair||¡Sube el globo hasta el sol!|Fly the balloon up to the sun!
 fill|g-tree||¡Guarda bellotas en el árbol!|Hide acorns in the tree!
-feed|pets1||¡Cura al gatito con cariño!|Help the kitten feel better!
-build|g-painting||¡Pinta el cuadro!|Paint the picture!
-build|g-guitar||¡Llena la guitarra de música!|Fill the guitar with music!
+feed|pets1||¡Cura a cada animalito con cariño!|Help each pet feel better!
+build|g-painting||¡Pinta los cuadros!|Paint the pictures!
+build|g-guitar||¡Canta en cada luz!|Sing in every light!
 build|snow0||¡Haz un muñeco de nieve!|Build a snowman!
 feed|babygirl||¡Dale zanahorias al conejito!|Feed the bunny carrots!
-fill|g-box||¡Llena la caja de la pastelería!|Fill the bakery box!
+fill|g-box||¡Dale un pastelito a cada amigo!|Give a cupcake to each friend!
 fill|g-hive||¡Llena la colmena de miel!|Fill the hive with honey!
 build|g-tilma||¡Llena el manto de rosas!|Fill the cloak with roses!
 build|g-candles||¡Enciende las velas!|Light the candles!
@@ -99,33 +99,33 @@ build|g-flag||¡Haz la bandera!|Make the flag!
 build|g-cake||¡Haz el pastel de la fiesta!|Make the party cake!`,
 boy: `fill|g-nest||¡Lleva los huevos al nido!|Bring the eggs to the nest!|babyboy
 build|g-house|brick|¡Construye la casa!|Build the house!
-build|race2||¡Arma el auto de carreras!|Put the racecar together!
-fill|g-chest||¡Llena el cofre del tesoro!|Fill the treasure chest!
-clear|g-badship||¡Espanta al barco malo!|Chase away the bad ship!
-clear|g-villain||¡Atrapa al robot tramposo!|Stop the sneaky robot!
+build|race2||¡Maneja hasta la meta!|Drive to the finish line!
+fill|g-chest||¡Busca el tesoro en la arena!|Dig up the treasure!
+clear|g-badship||¡Espanta a los barcos malos!|Chase away the bad ships!
+clear|g-villain||¡Atrapa a los robots tramposos!|Stop the sneaky robots!
 feed|sea1|fishing|¡Dale pescado a la ballena!|Feed the hungry whale!
-feed|g-swimmer||¡Rescata al perrito con salvavidas!|Save the puppy with life rings!
-feed|g-giraffe||¡Dale hojas a la jirafa!|Feed the giraffe leaves!
+feed|g-swimmer||¡Ve en barco y rescata a los perritos!|Sail out and save the puppies!
+feed|g-giraffe||¡Dale hojas a cada animal!|Give leaves to each animal!
 build|toys1||¡Arma el dron!|Build the drone!
 fill|g-post||¡Mete las herraduras en el poste!|Toss horseshoes on the post!
 feed|sea2|jeep|¡Dale algas a la tortuga!|Feed the sea turtle!
 build|g-cabin||¡Construye la cabaña!|Build the log cabin!
 clear|g-storm||¡Espanta la tormenta!|Chase the storm away!|g-sun
-feed|dino2|meat|¡Dale de comer al dinosaurio!|Feed the baby dinosaur!
-build|space0||¡Arregla el cohete!|Fix the rocket!
+fill|g-cart|bone|¡Busca huesos de dinosaurio!|Dig up dinosaur bones!
+build|space0||¡Sube el cohete hasta la luna!|Fly the rocket up to the moon!
 clear|g-fire||¡Apaga el fuego!|Put out the fire!
-build|g-bridge|lumber|¡Haz el puente para el tren!|Build a bridge for the train!
-clear|dragon1||¡Defiende el castillo!|Guard the castle!
+build|train0||¡Arma el tren!|Hook up the train!
+build|g-castle2||¡Salta hasta el castillo!|Hop across to the castle!
 build|robot1||¡Arma el robot!|Build the robot!
 clear|g-junk||¡Aplasta los carros viejos!|Crush the junk cars!
-clear|g-robber||¡Detén al ladrón!|Stop the robber!
+clear|g-robber||¡Detén a los ladrones!|Stop the robbers!
 fill|g-goal||¡Mete goles!|Score goals!
 fill|g-glove||¡Atrapa las pelotas!|Catch the balls!
-fill|g-bucket||¡Llena la cubeta de peces!|Fill the bucket with fish!
+fill|g-bucket||¡Saca los peces del agua!|Pull the fish out of the water!
 build|g-smore||¡Haz un postre gigante!|Make a giant s'more!
-free|sea1||¡Libera a la ballena!|Free the whale!
+build|sea1||¡Ilumina el fondo del mar!|Light up the deep sea!
 clear|g-target||¡Tira al blanco!|Hit the target!
-fill|g-bin||¡Limpia el parque!|Clean up the park!
+feed|trash0||¡Recoge la basura del parque!|Pick up the trash in the park!
 fill|g-cart||¡Llena la carreta de manzanas!|Fill the cart with apples!
 feed|safari1|farm|¡Dale manzanas al elefante!|Feed the elephant apples!
 fill|g-minecart||¡Llena el carrito de gemas!|Fill the mine cart with gems!
