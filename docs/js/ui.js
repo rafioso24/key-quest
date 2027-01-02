@@ -7,7 +7,7 @@ const last={get v(){try{return+localStorage.getItem('kq.sync')||0}catch(e){retur
 const keep=()=>{S.at=Date.now();const ok=put();if(F.on){const at=S.at;F.write(JSON.stringify(S)).then(w=>{if(w)last.v=Math.max(last.v,at)})}return ok};
 const me=()=>S.players[S.cur],themes=()=>T[me().mode],esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const nom=p=>/^Player \d$/.test(p.name)?L('Player {0}',p.name.slice(7)):p.name||L('Player');
-const ICON={learn:'👆',row:'🔁',listen:'👂',play:'🎮',word:'📖',sent:'✏️',race:'🏁'},FI={rain:['Letter rain','🌧️'],cone:['Ice cream','🍦'],pop:['Pop','🫧'],slide:['Here they come','💨'],peek:['Peekaboo','🙈'],race:['Race','🏁'],listen:['Listen','👂']};
+const ICON={learn:'👆',row:'🔁',listen:'👂',play:'🎮',word:'📖',sent:'✏️',race:'🏁'},FI={rain:['Letter rain','🌧️'],cone:['Ice cream','🍦'],pop:['Pop','🫧'],slide:['Here they come','💨'],peek:['Peekaboo','🙈'],order:['Ice cream orders','🍦'],memo:['Memory','🧠'],path:['Treasure hunt','🗺️'],race:['Race','🏁'],listen:['Listen','👂']};
 const LOCK='<svg viewBox="0 0 24 24"><path d="M5 10V7a7 7 0 0 1 14 0v3h2v12H3V10zm4 0h6V7a3 3 0 0 0-6 0z" fill="#4a2b1f"/></svg>';
 const row=(s,pop)=>[1,2,3].map(i=>starI(i<=s).replace('<svg',`<svg style="animation-delay:${i*.35}s"`).replace('class="in"',pop?'class="in"':'')).join('');
 const thumb=t=>KQI('t-'+(t.scene=='butterfly'?'butterfly':t.heroes[0]+'-'+t.scene)),guide=()=>Y.GUIDE[me().mode];
@@ -74,7 +74,7 @@ function afterStop(k,q){const N=Y.LANDS[k],go=()=>q=='pic'?(k<7?enter(k*5+5):hom
  if(q=='bonus'&&N.bonus.k=='stars'&&N.bonus.fig!='flag'&&!pages[0].w.length)pages[0].big=`<div id="sky">${G.starMap(N.bonus.fig)}</div>`;
  tell(q=='job'&&k==7?[...pages,...ending()]:pages,go)}
 const photo=(f,name)=>({s:'library',w:[],t:pk(name)+' '+pk(f.d),say:'f-'+f.id,big:`<img class="ph1" src="${KQI(f.pic)}" alt="${esc(pk(f.n))}">`});
-function free(g){hm.hidden=true;shut();cur={f:g};const p=me(),top=Math.max(0,C.topDone(p)),l=themes(),n=Math.max(1,Math.min(l.length,top+2)),ok=l.slice(0,n).filter(t=>!t.glass||!['slide','race'].includes(g)),t=g=='cone'?T.girl[0]:ok[Math.floor(Math.random()*ok.length)]||l[0],b=C.buildFree(g,top,C.tricky(p));
+function free(g){hm.hidden=true;shut();cur={f:g};const p=me(),top=Math.max(0,C.topDone(p)),l=themes(),n=Math.max(1,Math.min(l.length,top+2)),ok=l.slice(0,n).filter(t=>!t.glass||!['race','memo','path'].includes(g)),t=g=='order'?T.girl[0]:ok[Math.floor(Math.random()*ok.length)]||l[0],b=C.buildFree(g,top,C.tricky(p));
  G.back=()=>home(false);G.again=()=>free(g);G.run(b,t,L(FI[g][0]),r=>result({...r,l:-1,s:0,g},()=>free(g)))}
 function trick(){const p=me(),h=C.tricky(p);if(!h.length)return home();hm.hidden=true;shut();cur={t:1};const top=Math.max(0,C.topDone(p),...h.map(k=>C.LEVELS.findIndex(l=>(l.n||'').includes(k))));const l=themes(),t=l[Math.min(top,7)];G.back=()=>home(false);G.again=trick;G.run(C.buildTricky(h,top),t,L('Tricky keys'),r=>result({...r,l:-2,s:0,g:'row'},trick))}
 /* ---- how it went ---- */

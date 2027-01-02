@@ -107,12 +107,16 @@ function listenRounds(n, fresh, known, hard, r) {
   return keyList(n, fresh, known, hard, r, .6).map(c => { const o = shuffle([...known].filter(x => x !== c && isLetterish(x)), r).slice(0, 2); return {c, opts: shuffle([c, ...o], r)}; });
 }
 // free play uses every key learned so far
-const FREE = ['rain', 'cone', 'pop', 'slide', 'peek', 'race', 'listen'];
+const FREE = ['rain', 'order', 'memo', 'path', 'race', 'listen'];
+const ORDERS = [4, 4, 4, 5, 5, 5, 6, 6], MEMO = [1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4], split = (a, l) => l.map(k => a.splice(0, k).join('')), sum = l => l.reduce((x, y) => x + y, 0);
 function buildFree(g, top, hard, r) {
   r = r || Math.random; const known = learned(top), b = {g, free: 1, level: -1, step: 0, pool: known, d: 1, name: 'Free play'}, sp = speed(Math.min(top, 24), 0, 1), ks = n => keyList(n, known, '', hard || [], r, 1);
   if (g === 'race') return {...b, prompts: chunk(ks(42), 6), per: Math.round(2900 - 30 * top), glow: 1800};
   if (g === 'listen') return {...b, rounds: listenRounds(18, known, known, hard || [], r), t: 9500 - 80 * top, glow: 4000};
-  return {...b, ...sp, play: g, g: 'play', glow: 1500, tokens: ks(g === 'cone' ? 24 : 36)};
+  if (g === 'order') return {...b, play: 'cone', orders: split([...ks(sum(ORDERS))], ORDERS), wait: Math.round(3400 - 45 * top), who: ['c1', 'bunny0', 'c2', 'robot0', 'pets0', 'c0', 'unicorn0', 'dragon0'], glow: 1500};
+  if (g === 'memo') { const m = top < 2 ? MEMO.map(k => Math.min(k, 3)) : MEMO; return {...b, sets: split([...ks(sum(m))], m)}; }
+  if (g === 'path') { const w = [...known].filter(isLetterish), hot = (hard || []).filter(c => w.includes(c)); return {...b, maps: 3, pace: Math.max(2600, 5200 - 70 * top), glow: 5000, draw: used => { const a = [...w, ...hot, ...hot].filter(c => !used.includes(c)); return pick(a.length ? a : [...'asdfjkl'], r); }}; }
+  return {...b, ...sp, play: g, g: 'play', glow: 1500, tokens: ks(36)};
 }
 // extra practice: mostly the hard keys, mixed with easy ones
 function buildTricky(hard, top, r) { r = r || Math.random; const known = learned(top); const a = []; for (let i = 0; i < 5; i++) { const h = hard[i % hard.length]; a.push(h.repeat(3) + pick([...known].filter(isLetterish), r) + h); } return {g: 'row', level: -2, step: 0, d: 0, name: 'Tricky keys', pool: uniq(known), prompts: [...a, ...chunk(keyList(10, hard, known, [], r, .7), 5)], glow: 0}; }
