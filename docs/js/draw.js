@@ -12,15 +12,18 @@ const scoop=(x,y,r,c,w=7)=>P(`M${x-r} ${y+r*.17}C${x-r*1.05} ${y-r} ${x+r*1.05} 
 const TOP={ // drawn in a 100 x 100 box
  cherry:P('M54 20Q62 2 84 4','none','stroke="#6b3a24" stroke-width="5" stroke-linecap="round"')+P('M78 6Q100 -4 99 18Q84 22 78 6Z','#4fc76a',S(5))+E(50,58,40,38,'#f0284f',S(6)),
  straw:P('M50 98C10 76 2 40 20 32Q50 20 80 32C98 40 90 76 50 98Z','#ff4f6d',S(6))+P('M50 34L24 22L42 20L50 4L58 20L76 22Z','#4fc76a',S(5)),
- cookie:E(50,52,43,42,'#e8a64f',S(6))+[[18,44],[82,42],[80,70],[20,72],[38,16],[64,17]].map(([x,y])=>E(x,y,5,5,'#7a3b1d')).join(''),
+ cookie:E(50,52,43,42,'#e8a64f',S(6))+[[23,42],[77,42],[75,70],[25,72],[39,24],[62,24],[50,82]].map(([x,y])=>E(x,y,5,5,'#7a3b1d')).join(''),
  star:P('M50 4L64 34L97 38L73 61L79 94L50 78L21 94L27 61L3 38L36 34Z','#ffc94a',S(6)),
  berry:E(50,54,42,41,'#5b7be0',S(6))+P('M34 20L44 26L50 16L57 26L67 20L62 34H39Z','#3d57b5',S(4)),
  candy:P('M14 30L2 16V82L14 68ZM86 30L98 16V82L86 68Z','#4fb3a9',S(5))+E(50,50,39,38,'#ff7fab',S(6))};
 const FL=['#ff7fab','#8ff0d8','#fff1c9','#b9a2f0','#ffb15c'],plate=E(50,56,27,27,'#fffaf3');
 const SP=[[150,262,84],[150,176,72],[150,102,58]],PL=[[90,234],[210,234],[150,300],[108,176],[196,170],[150,212],[122,98],[180,98],[150,150]];
-const coneBase=()=>P('M78 296L150 472L222 296Z','#f2b35c',S(8))+P('M98 312L176 408M146 306L204 352M202 312L124 408M154 306L96 352','none','stroke="#c77a2a" stroke-width="5" stroke-linecap="round"');
+const coneBase=()=>P('M78 296L150 472L222 296Z','#f2b35c',S(8))+P('M103 306L173 405M146 306L196 348M197 306L127 405M154 306L104 348','none','stroke="#c77a2a" stroke-width="5" stroke-linecap="round"');
 const face=E(-22,0,7,9,K)+E(22,0,7,9,K)+E(-20,-3,2.500,2.500,'#fff')+E(24,-3,2.500,2.500,'#fff')+P('M-10 8Q0 23 10 8Z','#e0265e',S(3.500))+E(-40,11,10,6,'#ff8fb5')+E(40,11,10,6,'#ff8fb5');
 const starI=f=>`<svg viewBox="0 0 100 100" class="${f?'in':''}">${P('M50 4L64 34L97 38L73 61L79 94L50 78L21 94L27 61L3 38L36 34Z',f?'#ffc94a':'#f1dce6',S(6))}</svg>`;
-window.KQD={K,FC,HF,HK,hands,big,scoop,TOP,FL,plate,SP,PL,coneBase,face,starI}})();
+window.KQD={YOU:'<svg class="you" viewBox="0 0 60 56" aria-hidden="true"><path d="M20 4h20v22h15L30 52 5 26h15z" fill="#ffc94a" stroke="#4a2b1f" stroke-width="5" stroke-linejoin="round"/></svg>',K,FC,HF,HK,hands,big,scoop,TOP,FL,plate,SP,PL,coneBase,face,starI}})();
 // where a picture lives: a file, or a bundle when the page is packed into few files
-window.KQI=n=>window.KQP?.[n]||`art/${n}.webp`;
+// pictures on buttons, for kids who cannot read yet
+const ICO={play:'<path d="M6 3.500l15 8.500-15 8.500z"/>',next:'<path d="M12.500 3l9 9-9 9v-5.500H3v-7h9.500z"/>',back:'<path d="M11.500 3l-9 9 9 9v-5.500H21v-7h-9.500z"/>',again:'<path d="M12 4V0l7 5.500L12 11V7a5.500 5.500 0 1 0 5.500 5.500h3A8.500 8.500 0 1 1 12 4z"/>',map:'<path d="M12 2L1 12h3v10h6v-7h4v7h6V12h3z"/>',hand:'<path d="M7 12V5a1.600 1.600 0 0 1 3.200 0v5h.6V3a1.600 1.600 0 0 1 3.200 0v7h.6V4.500a1.600 1.600 0 0 1 3.200 0V11h.5V7.500a1.500 1.500 0 0 1 3 0V15c0 5-3 8-7.300 8-4 0-5.500-2-7.500-5l-3-4.600c-1-1.700 1-3.100 2.300-1.900z"/>'};
+window.KQB=n=>`<svg class="bi2" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+window.KQI=n=>window.KQP?.[n]||`art/${n}.webp?v=${window.KQR||1}`;

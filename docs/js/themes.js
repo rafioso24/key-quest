@@ -3,7 +3,7 @@
 const T = {
 girl: `Ice cream shop|icecream|icecream|c0 c1 c2|cone cone|bit
 Princesses|princess|princess|princess0 c1|rain rain|petal
-Ballerinas|ballet|ballet|ballet0 c0|pop race|star
+Ballerinas|ballet|ballet|ballet0|pop race|star
 Queens|queen|queen|queen0 princess0|peek peek|spark
 Flowers|flowers|flowers|meadow0 flowers0|peek path|petal
 Butterflies|butterfly|flowers|flowers0 meadow0|pop memo|petal

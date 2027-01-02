@@ -160,32 +160,32 @@ const RHYME = {
 25: ['Cuatro, cinco, seis, ¡ya lo sé! Mis índices suben y yo teclearé.', 'Four, five, six, pick up sticks! Pointers know the number tricks!'],
 26: ['Siete, ocho, nueve y cero, ¡la mano derecha llega primero!', 'Seven, eight, nine, and zero! Your right hand is a hero!']};
 // how each letter sounds, and a picture word that starts with it
-const SND = `a|A, a, a. ¡Árbol!|🌳|árbol|apple|🍎
-b|Ba, be, bi, bo, bu. ¡Barco!|⛵|barco|bear|🐻
-c|Ca, co, cu. ¡Casa!|🏠|casa|cat|🐱
-d|Da, de, di, do, du. ¡Dedo!|☝️|dedo|dog|🐶
-e|E, e, e. ¡Elefante!|🐘|elefante|egg|🥚
-f|Fa, fe, fi, fo, fu. ¡Flor!|🌸|flor|fish|🐟
-g|Ga, go, gu. ¡Gato!|🐱|gato|goat|🐐
-h|La H no suena. ¡Huevo!|🥚|huevo|hat|👒
-i|I, i, i. ¡Iglesia!|⛪|iglesia|igloo|🧊
-j|Ja, je, ji, jo, ju. ¡Jirafa!|🦒|jirafa|juice|🧃
-k|Ka, ke, ki, ko, ku. ¡Kiwi!|🥝|kiwi|kite|🪁
-l|La, le, li, lo, lu. ¡Luna!|🌙|luna|lion|🦁
-m|Ma, me, mi, mo, mu. ¡Mano!|✋|mano|moon|🌙
-n|Na, ne, ni, no, nu. ¡Nube!|☁️|nube|nest|🪺
-o|O, o, o. ¡Oso!|🐻|oso|octopus|🐙
-p|Pa, pe, pi, po, pu. ¡Pato!|🦆|pato|pig|🐷
-q|Que, qui. ¡Queso!|🧀|queso|queen|👑
-r|Ra, re, ri, ro, ru. ¡Ratón!|🐭|ratón|rabbit|🐰
-s|Sa, se, si, so, su. ¡Sol!|☀️|sol|sun|☀️
-t|Ta, te, ti, to, tu. ¡Tortuga!|🐢|tortuga|turtle|🐢
-u|U, u, u. ¡Uva!|🍇|uva|umbrella|☂️
-v|Va, ve, vi, vo, vu. ¡Vaca!|🐮|vaca|violin|🎻
-w|Con W, ¡waffle!|🧇|waffle|whale|🐳
-x|Con X, ¡taxi!|🚕|taxi|fox|🦊
-y|Ya, ye, yo, yu. ¡Yoyo!|🪀|yoyo|yarn|🧶
-z|Za, zo, zu. ¡Zapato!|👞|zapato|zebra|🦓`.split('\n').map(x => x.split('|'));
+const SND = `a|La A. ¡Como en árbol!|🌳|árbol|apple|🍎
+b|La B. ¡Como en barco!|⛵|barco|bear|🐻
+c|La C. ¡Como en casa!|🏠|casa|cat|🐱
+d|La D. ¡Como en dedo!|☝️|dedo|dog|🐶
+e|La E. ¡Como en elefante!|🐘|elefante|egg|🥚
+f|La F. ¡Como en flor!|🌸|flor|fish|🐟
+g|La G. ¡Como en gato!|🐱|gato|goat|🐐
+h|La H. ¡Como en huevo!|🥚|huevo|hat|👒
+i|La I. ¡Como en iglesia!|⛪|iglesia|igloo|🧊
+j|La J. ¡Como en jirafa!|🦒|jirafa|juice|🧃
+k|La K. ¡Como en kiwi!|🥝|kiwi|kite|🪁
+l|La L. ¡Como en luna!|🌙|luna|lion|🦁
+m|La M. ¡Como en mano!|✋|mano|moon|🌙
+n|La N. ¡Como en nube!|☁️|nube|nest|🪺
+o|La O. ¡Como en oso!|🐻|oso|octopus|🐙
+p|La P. ¡Como en pato!|🦆|pato|pig|🐷
+q|La Q. ¡Como en queso!|🧀|queso|queen|👑
+r|La R. ¡Como en ratón!|🐭|ratón|rabbit|🐰
+s|La S. ¡Como en sol!|☀️|sol|sun|☀️
+t|La T. ¡Como en tortuga!|🐢|tortuga|turtle|🐢
+u|La U. ¡Como en uva!|🍇|uva|umbrella|☂️
+v|La V. ¡Como en vaca!|🐮|vaca|violin|🎻
+w|La W. ¡Como en waffle!|🧇|waffle|whale|🐳
+x|La X. ¡Como en taxi!|🚕|taxi|fox|🦊
+y|La Y. ¡Como en yoyo!|🪀|yoyo|yarn|🧶
+z|La Z. ¡Como en zapato!|👞|zapato|zebra|🦓`.split('\n').map(x => x.split('|'));
 const SOUND = Object.fromEntries(SND.map(([c, say, e, w, w2, e2]) => [c, {es: [w, e], en: [w2, e2], say}]));
 // things to find: five from the levels, one from the big job, and the hidden photo. [id, picture, big text, name, what to know]
 const F = [

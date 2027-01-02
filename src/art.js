@@ -58,14 +58,14 @@ const win=(s,dx,cols)=>`<clipPath id="a"><path d="${arch}"/></clipPath><g clip-p
 const roseG=(x,y,s,c,d)=>G(x,y,s,P('M-64 30C-86 54 -60 74 -36 56ZM64 30C86 54 60 74 36 56Z','#2f9e57',k(6))+[0,72,144,216,288].map(a=>E(0,-36,34,32,a%144?c:d,`transform="rotate(${a})" ${k(6)}`)).join('')+E(0,0,37,37,'#fff3d6',k(6)));
 /* ---- letter carriers, 100 x 100 with a light middle ---- */
 const mid=E(50,52,31,31,'#fffaf0'),I=n=>strip(IT[n]);
-const ITEM={bow:P('M50 50C20 10 -4 20 2 50C-4 84 20 92 50 54C80 92 104 84 98 50C104 20 80 10 50 50Z','#ef4f8b')+mid,
+const ITEM={bow:P('M42 58C32 76 24 88 14 98L30 96L36 106C46 92 52 76 54 60ZM58 58C68 76 76 88 86 98L70 96L64 106C54 92 48 76 46 60Z','#d93a76')+P('M46 46C26 24 2 20 -8 26C-4 40 -4 56 -8 70C4 76 28 70 46 54ZM54 46C74 24 98 20 108 26C104 40 104 56 108 70C96 76 72 70 54 54Z','#ef4f8b')+L('M36 46Q18 38 6 38M36 54Q20 58 6 60M64 46Q82 38 94 38M64 54Q80 58 94 60','#c9306a',3)+R(31,32,38,36,14,'#fff3f7'),
  cookie:E(50,50,48,47,'#e8a64f')+[[12,38],[88,36],[90,66],[14,68],[50,93],[34,10],[68,9]].map(([x,y])=>E(x,y,6,6,'#7a3b1d')).join('')+E(50,51,32,32,'#fff1d2'),
  wheel:E(50,50,48,48,'#3b3550')+E(50,50,39,39,'#ffc53d')+E(50,50,33,33,'#fffaf0'),
- cherry:L('M54 18Q62 0 84 2',K,6)+P('M78 4Q100 -6 99 16Q84 20 78 4Z','#4fc76a')+E(50,56,45,43,'#f0284f')+E(50,57,31,30,'#fffaf0'),
+ cherry:L('M46 44C48 22 60 2 84 -5','#6b4a2a',4.5)+P('M64 8C76 -2 98 4 107 22C90 30 70 26 64 8Z','#4fc76a')+L('M68 10Q84 14 98 20','#2f9a4c',2.5)+P('M46 42C56 34 82 38 82 68C82 92 62 104 46 104C30 104 10 92 10 68C10 38 36 34 46 42Z','#e0213f')+L('M19 62Q20 52 27 48','#ff8fa0',5)+E(46,72,22,21,'#fffaf0'),
  sign:P('M50 1L99 50L50 99L1 50Z','#ffc21a')+E(50,50,31,31,'#fffaf0'),
  tire:E(50,50,48,48,'#3b3550')+E(50,50,37,37,'#ef3b46')+E(50,50,32,32,'#fffaf0'),
  bubble:E(50,50,48,48,'#5fd0e0')+E(50,51,37,37,'#effcff')+E(26,22,9,6,'#fff','transform="rotate(-40 26 22)"'),
- web:P('M50 1L85 15L99 50L85 85L50 99L15 85L1 50L15 15Z','#17a394')+L('M50 1V99M1 50H99M15 15L85 85M85 15L15 85','#ffe07a',4)+E(50,50,33,33,'#fffaf0'),
+ web:(()=>{const n=8,pt=(r,i)=>[50+r*Math.cos((i+.5)*Math.PI*2/n),50+r*Math.sin((i+.5)*Math.PI*2/n)].map(v=>v.toFixed(1)).join(' ');return E(50,50,57,57,'#34467a')+Array.from({length:n},(_,i)=>L(`M50 50L${pt(56,i)}`,'#fff',2.6)).join('')+[30,40,50].map(r=>L('M'+pt(r,0)+Array.from({length:n},(_,i)=>{const a=(i+1)*Math.PI*2/n;return`Q${(50+r*.8*Math.cos(a)).toFixed(1)} ${(50+r*.8*Math.sin(a)).toFixed(1)} ${pt(r,i+1)}`}).join(''),'#fff',2.4)).join('')+E(50,50,21,21,'#fff')})(),
  bomb:L('M66 14Q80 -4 94 8','#c8823a',7)+E(94,9,7,7,'#ff8a3c')+E(50,54,46,45,'#3a4660')+E(50,55,32,31,'#fffaf0'),
  buoy:E(50,50,48,48,'#ef4a3c')+[0,90,180,270].map(a=>P('M40 4Q50 0 60 4L57 24Q50 22 43 24Z','#fff',`transform="rotate(${a+45} 50 50)"`)).join('')+E(50,50,32,32,'#fffaf0'),
  rose:G(50,54,.56,roseG(0,0,1,'#f0487f','#d42a66')),egg:I('egg'),coin:I('coin'),leaf:I('leaf'),bolt:I('bolt'),gem:I('gem'),shell:I('shell'),flower:I('flower'),star:I('star')};

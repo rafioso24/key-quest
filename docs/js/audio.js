@@ -1,12 +1,12 @@
 // recorded voice, sound effects and music
 (function(){
-const VO={es:{alex:'Alex',dora:'Dora'},en:{michael:'Michael',bella:'Bella',heart:'Hannah'}},NM={';':'semi','.':'dot',' ':'space'};
+const VO={es:{alex:'Alex',dora:'Dora'},en:{'en-alex':'Alex','en-dora':'Dora',michael:'Michael',bella:'Bella',heart:'Hannah'}},NM={';':'semi','.':'dot',' ':'space'};
 const A=window.KQA={VO,voice:'es-alex',music:true,quiet:false,said:[]};
 A.key=c=>NM[c]||c.toLowerCase();A.word=w=>'w-'+w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');A.theme=n=>'t-'+n.toLowerCase().replace(/[^a-z]+/g,'-');
 const clips={};const clip=k=>{const d=window.KQV?.[A.voice]?.[k],u=A.voice+k;if(!d)return null;if(!clips[u]){const a=new Audio('data:audio/mpeg;base64,'+d);a.preload='auto';clips[u]=a}return clips[u]};
 let now=null,turn=0;
-A.say=(...ks)=>{ks=ks.filter(Boolean);A.said=ks.slice();const t=++turn;if(now){now.pause();now.onended=null}const next=()=>{if(t!==turn||!ks.length||A.quiet)return;now=clip(ks.shift());if(!now)return next();now.currentTime=0;now.onended=next;now.play().catch(()=>{})};next()};
-A.load=()=>new Promise(r=>{const v=A.voice;if(window.KQV?.[v])return r();const e=document.createElement('script');e.src=`voice/${v}.js`;e.onload=()=>r();e.onerror=()=>r();document.head.append(e)});
+A.say=(...ks)=>{ks=ks.filter(Boolean);A.said=ks.slice();const t=++turn;if(now){now.pause();now.onended=null}const next=()=>{if(t!==turn||!ks.length||A.quiet)return;now=clip(ks.shift());if(!now)return next();now.currentTime=0;now.playbackRate=.86;/* a little slower, same pitch */now.onended=next;now.play().catch(()=>{})};next()};
+A.load=()=>new Promise(r=>{const v=A.voice;if(window.KQV?.[v])return r();const e=document.createElement('script');e.src=`voice/${v}.js?v=${window.KQR||1}`;e.onload=()=>r();e.onerror=()=>r();document.head.append(e)});
 let ac;const au=A.wake=()=>{try{ac=ac||new AudioContext;if(ac.state=='suspended')ac.resume();return ac}catch(e){}};
 const tone=(f,o={})=>{if(A.quiet)return;const a=au();if(!a)return;const{t=0,d=.2,ty='triangle',g=.16,to}=o,n=a.currentTime+t,os=a.createOscillator(),v=a.createGain();os.type=ty;os.frequency.setValueAtTime(f,n);if(to)os.frequency.exponentialRampToValueAtTime(to,n+d);v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(g,n+.012);v.gain.exponentialRampToValueAtTime(.0001,n+d);os.connect(v).connect(a.destination);os.start(n);os.stop(n+d+.02)};
 const SC=[523,587,659,784,880,1047,1175,1319];

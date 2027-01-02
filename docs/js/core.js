@@ -165,9 +165,9 @@ function cleanPlayer(o, i) {
   return p;
 }
 function cleanSave(o) {
-  const s = {v: 2, vv: 2, at: 0, cur: 0, lang: 'es', vo: {es: 'alex', en: 'michael'}, music: true, open: false, players: []}; if (!o || typeof o !== 'object') o = {};
+  const s = {v: 2, vv: 3, at: 0, cur: 0, lang: 'es', vo: {es: 'alex', en: 'en-alex'}, music: true, open: false, players: []}; if (!o || typeof o !== 'object') o = {};
   s.players = (Array.isArray(o.players) ? o.players : []).slice(0, 8).map(cleanPlayer); if (!s.players.length) s.players = [newPlayer('p0', 'Player 1', 'c0')];
-  s.cur = num(o.cur, 0, s.players.length - 1); s.lang = o.lang === 'en' ? 'en' : 'es'; const v = o.vv === 2 && o.vo || {en: o.voice === 'heart' ? '' : o.voice}; /* the brighter voices came with vv 2: start everyone on them */ if (['dora', 'alex'].includes(v.es)) s.vo.es = v.es; if (['heart', 'bella', 'michael'].includes(v.en)) s.vo.en = v.en; s.music = o.music !== false; s.at = num(o.at, 0, 1e14); s.open = o.open === true; return s;
+  s.cur = num(o.cur, 0, s.players.length - 1); s.lang = o.lang === 'en' ? 'en' : 'es'; const v = o.vv >= 2 && o.vo || {}; /* brighter Spanish voices came with vv 2, Spanish accents in English with vv 3: start everyone on them */ if (['dora', 'alex'].includes(v.es)) s.vo.es = v.es; if (o.vv >= 3 && ['en-alex', 'en-dora', 'heart', 'bella', 'michael'].includes(v.en)) s.vo.en = v.en; s.music = o.music !== false; s.at = num(o.at, 0, 1e14); s.open = o.open === true; return s;
 }
 const played = s => !!s && s.players.some(p => p.hist.length || Object.keys(p.best).length);
 function choose(here, file, last) { if (!file || !played(file)) return 'here'; if (!played(here)) return 'file'; if (here.at === file.at) return 'same'; const f = file.at > (last || 0), h = here.at > (last || 0); return last && f !== h ? (f ? 'file' : 'here') : 'ask'; }
