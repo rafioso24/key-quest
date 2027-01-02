@@ -22,7 +22,7 @@ h1{font:700 clamp(30px,6vw,52px)/1.1 var(--big)}
 .key.on{background:#ffc94a;animation:kg .5s ease-in-out infinite alternate}@keyframes kg{from{transform:none}to{transform:translateY(-9px) scale(1.1);box-shadow:0 11px 0 #0000001f,0 13px 15px #2b1a1059,0 0 0 8px rgba(255,255,255,.7)}}
 .key.dn{transform:translateY(6px);box-shadow:0 0 0 var(--k)}.key.bad{background:#ef8a72}
 .kr{position:relative}#hd{pointer-events:none;width:calc(var(--s)*10 + 54px);height:calc(var(--s)*1.5);margin-top:calc(var(--s)*-.34);overflow:hidden;z-index:2}#hd svg{width:100%;height:100%}
-.fg.on{animation:tap .55s ease-in-out infinite alternate}@keyframes tap{from{transform:translateY(7px)}to{transform:translateY(-9px)}}
+.fg.on{animation:tap .55s ease-in-out infinite alternate}@keyframes tap{from{transform:none}to{transform:translateY(-11px)}}.gl{fill:none;stroke:#ffc21a;stroke-width:74;stroke-linecap:round;stroke-linejoin:round;opacity:0}.fg.on .gl{opacity:1}
 .su .pop{width:min(100%,980px);gap:12px}.su h1{font-size:clamp(22px,3.3vw,36px)}.su svg{width:100%;height:auto;max-height:54vh;overflow:hidden}.bk{cursor:pointer}.bk.on{animation:bkg .55s ease-in-out infinite alternate}@keyframes bkg{from{transform:none}to{transform:translateY(-6px)}}.su p{font-size:clamp(18px,2.4vw,22px)}
 .ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto;background:rgba(60,35,25,.5)}
 .pop{background:#fff8ea;border:3px solid var(--ed);border-radius:40px;box-shadow:0 8px 0 #0000001f,0 10px 12px #2b1a1059;padding:24px clamp(16px,4vw,40px);width:min(100%,640px);text-align:center;display:grid;gap:16px;justify-items:center}
@@ -133,7 +133,7 @@ input[type=text]{font:800 20px var(--ui);color:var(--k);border:3px solid var(--e
 /* felt: one small wool tile, multiplied into every cloth surface */
 body,#hm,#kb,.pop,.sc:not(.land),.btn,.key,.chip,.pb,.md button,.cn,.ti,.big1,.talk,.cap,.wl,.wp,.pl,.nb,.bd,.sts div,.say1,.hm3,.wpm span,.lt.qo,.vb,.bub{background-image:var(--felt);background-size:180px;background-blend-mode:multiply}
 #kb{border-top:0;box-shadow:inset 0 3px 0 #0000001f,0 -4px 8px #2b1a1040}.key{border-color:#4a2b1f26}.key.on,.big1{border:3px dashed var(--sw)}
-#cone svg,#hd svg{filter:drop-shadow(0 3px 2px #2b1a1066)}
+#cone svg{filter:drop-shadow(0 3px 2px #2b1a1066)}
 /* calm stage: a few faint drifting things only */
 #amb{opacity:.45}
 /* ice cream orders, memory, treasure hunt */

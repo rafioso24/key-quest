@@ -16,19 +16,20 @@ const taken=new Set([...ANIMALS,...RIDES].map(x=>x[0]));
 const byName=a=>a.sort((x,y)=>(x[1]||'').localeCompare(y[1]||''));
 const SEC=[['people','People',PEOPLE],['animals','Animals and friends',ANIMALS],['rides','Vehicles, robots and things with faces',RIDES],['saints','Saints',SAINTS],['props','Props and places',byName(pre('g-',GN).filter(x=>!taken.has(x[0])))],['pieces','Letter pieces',byName(pre('i-',IN))],['cream','Ice cream, hands and stars',code.map(([k,n])=>['code-'+k,n])],['scenes','Backgrounds',byName(pre('s-',SN))]].map(([id,n,l])=>({id,n,l}));
 // every drawing must be named and on the page
-const have=new Set(SEC.flatMap(s=>s.l.map(x=>x[0])));const miss=files.filter(f=>!/^[tbm]-|^felt$/.test(f)&&!have.has(f)),bad=SEC.flatMap(s=>s.l.filter(([k,n])=>!n||(!k.startsWith('code-')&&!files.includes(k))));
+const have=new Set(SEC.flatMap(s=>s.l.map(x=>x[0])));const miss=files.filter(f=>!/^[tbm]-|^felt$|^hand/.test(f)&&!have.has(f)),bad=SEC.flatMap(s=>s.l.filter(([k,n])=>!n||(!k.startsWith('code-')&&!files.includes(k))));
 if(miss.length||bad.length){console.log('not on the page:',miss,'no name or no file:',bad);if(process.argv[3]!='force')process.exit(1)}
 const reg=fs.existsSync(REG)?JSON.parse(fs.readFileSync(REG)):[];SEC.forEach(s=>s.l.forEach(([k])=>reg.includes(k)||reg.push(k)));fs.writeFileSync(REG,JSON.stringify(reg));
 const use={};for(const m of['girl','boy'])T[m].forEach((t,i)=>new Set([...t.heroes,'i-'+t.item,'s-'+t.scene,...(t.goal&&t.goal.p?[t.goal.p]:[])]).forEach(k=>((use[k]??={girl:[],boy:[]})[m].push(i+1))));
 const where=k=>{const u=use[k];if(!u)return'';const f=(n,a)=>a.length?n+' '+(a.length>3?a.slice(0,3).join(', ')+'…':a.join(', ')):'';return[f('Girl level',u.girl),f('Boy level',u.boy)].filter(Boolean).join(' · ')};
 (async()=>{const b=await chromium.launch(),p=await b.newPage();
  await p.setContent('<canvas></canvas>');await p.addScriptTag({content:'window.KQL={t:x=>x,pick:x=>x[1]}'});for(const f of['core','draw'])await p.addScriptTag({path:path.join(__dirname,'../docs/js/'+f+'.js')});
+ await p.evaluate(h=>{window.KQP=h},Object.fromEntries(files.filter(f=>/^hand/.test(f)).map(f=>[f,'data:image/webp;base64,'+fs.readFileSync(A+f+'.webp').toString('base64')])));
  const DATA=[];
  for(const s of SEC){const wide=s.id=='scenes',cw=wide?560:400,ch=wide?310:400,cols=wide?3:5,per=wide?12:20;
   for(let i=0;i<s.l.length;i+=per){const part=s.l.slice(i,i+per),f=`${s.id}${i/per+1}.webp`,rows=Math.ceil(part.length/cols);
    const src=part.map(([k])=>k.startsWith('code-')?{c:k.slice(5)}:{u:'data:image/webp;base64,'+fs.readFileSync(A+k+'.webp').toString('base64')});
    const u=await p.evaluate(async([src,cw,ch,cols,rows])=>{const D=KQD,wrap=(vb,x)=>{const[, ,w,h]=vb.split(' ');return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w*2}" height="${h*2}">${x}</svg>`};
-    const code=c=>c=='hands'?D.big([]).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="470"'):c=='cone'?wrap('60 280 180 200',D.coneBase()):c=='score'?D.starI(1).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"'):c.startsWith('scoop')?wrap('-4 -4 108 108',D.scoop(50,56,48,D.FL[+c[5]],6)):wrap('-4 -4 108 108',D.TOP[c]);
+    const code=c=>c=='hands'?D.big([]).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="560"'):c=='cone'?wrap('60 280 180 200',D.coneBase()):c=='score'?D.starI(1).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"'):c.startsWith('scoop')?wrap('-4 -4 108 108',D.scoop(50,56,48,D.FL[+c[5]],6)):wrap('-4 -4 108 108',D.TOP[c]);
     const c=document.createElement('canvas');c.width=cols*cw;c.height=rows*ch;const g=c.getContext('2d');g.imageSmoothingQuality='high';
     for(let i=0;i<src.length;i++){const im=new Image;im.src=src[i].u||'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(code(src[i].c));try{await im.decode()}catch(e){throw Error('cannot draw '+src[i].c)}const k=Math.min(cw/im.width,ch/im.height,src[i].c?9:1.2),w=im.width*k,h=im.height*k;g.drawImage(im,(i%cols)*cw+(cw-w)/2,(i/cols|0)*ch+(ch-h)/2,w,h)}
     return c.toDataURL('image/webp',.86)},[src,cw,ch,cols,rows]);

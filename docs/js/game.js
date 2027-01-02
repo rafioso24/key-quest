@@ -11,7 +11,7 @@ const img=(c,cls)=>`<div class="${cls}" style="--y:${MID[TM.item]||51}%;--x:${MI
 const H=()=>$('#hero'),show=c=>c===' '?'␣':c.toUpperCase()==c||B.level>=18?c:c.toUpperCase();
 /* ---- keyboard and hands ---- */
 const HOME={0:'a',1:'s',2:'d',3:'f',5:'j',6:'k',7:'l',8:';'};
-const under=act=>{$('#hd').innerHTML=`<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${hands(26,act)}</svg>`};
+const under=act=>{const e=$('#hd');if(!e.firstChild)e.innerHTML=`<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="translate(0 -66)">${hands()}</g></svg>`;e.querySelectorAll('.fg').forEach(f=>f.classList.toggle('on',act.includes(f.dataset.f)))};
 function keys(){const p=B.pool,has=s=>[...s].some(c=>p.includes(c)),caps=/[A-Z]/.test((B.prompts||B.tokens||[]).join('')),r=has('1234567890')?4:has('zxcvbnm.,')||p.includes(' ')?3:has('qwertyuiop')?2:1;sticky=false;
  const k=c=>`<button tabindex="-1" class="key ${c=='f'||c=='j'?'bump':''} ${p.includes(c)?'':'dim'}" data-k="${c}" style="--c:${FC[C.FINGER[c]]||'#fff'}">${c.toUpperCase()}</button>`,row=(s,c)=>`<div class="kr ${c}">${[...s].map(k).join('')}</div>`,sh=x=>`<button tabindex="-1" class="key wide ${caps?'':'dim'}" data-k="Shift" data-s="${x}" style="--c:#ffb7c3">${L('shift')}</button>`;
  const e=$('#kb');e.className='r'+r;e.innerHTML=`<div class="kw">${r>3?row('1234567890','n'):''}${r>1?row('qwertyuiop','u'):''}${row('asdfghjkl;','')}${r>2?(caps?`<div class="kr sh">${sh('l')}${[...'zxcvbnm,.'].map(k).join('')}${sh('r')}</div>`:row('zxcvbnm,.','b')):''}${p.includes(' ')?`<button tabindex="-1" class="key spc" data-k=" " style="--c:#fff">${L('space')}</button>`:''}</div><div id="hd"></div>`;under([])}
